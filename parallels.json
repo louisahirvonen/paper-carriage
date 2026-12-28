@@ -1,0 +1,205 @@
+[
+  {
+    "id": "owning-up",
+    "field": "Aviation",
+    "problem": "People hide mistakes when admitting them is punished.",
+    "aiQuestion": "Should AI labs that report their own incidents get protection from penalties?",
+    "precedent": "Aviation Safety Reporting System",
+    "limits": "Pilots share the same skies and mostly similar aircraft. AI labs are competitors, and one incident can affect the public directly.",
+    "keywords": [
+      "incident report",
+      "reporting incidents",
+      "incident disclosure",
+      "near miss",
+      "whistleblower",
+      "incidents"
+    ],
+    "sources": [
+      {
+        "publisher": "NASA",
+        "url": "https://asrs.arc.nasa.gov/overview/summary.html"
+      },
+      {
+        "publisher": "NASA",
+        "url": "https://asrs.arc.nasa.gov/overview/immunity.html"
+      }
+    ]
+  },
+  {
+    "id": "proof-before-sale",
+    "field": "Medicines",
+    "problem": "A product can hurt people before anyone notices, so someone has to prove it is safe first.",
+    "aiQuestion": "Should a powerful model need approval before release?",
+    "precedent": "Drug approval in stages",
+    "limits": "A medicine stays the same after approval and treats a named condition. A model is updated often and has no single use.",
+    "keywords": [
+      "pre-release",
+      "before release",
+      "premarket",
+      "licensing",
+      "approval",
+      "pre-deployment",
+      "model release"
+    ],
+    "sources": [
+      {
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/patients/learn-about-drug-and-device-approvals/drug-development-process"
+      },
+      {
+        "publisher": "EMA",
+        "url": "https://www.ema.europa.eu/en/human-regulatory-overview/marketing-authorisation"
+      }
+    ]
+  },
+  {
+    "id": "inspectors-at-the-door",
+    "field": "Nuclear material",
+    "problem": "Promises between rivals are worth little unless an outsider can check them.",
+    "aiQuestion": "Who could verify what an AI lab or a country says about its models?",
+    "precedent": "IAEA safeguards",
+    "limits": "Nuclear material can be weighed and sealed. Model weights can be copied without a trace.",
+    "keywords": [
+      "verification",
+      "verify",
+      "auditing",
+      "audit",
+      "auditor",
+      "inspection",
+      "third-party",
+      "treaty"
+    ],
+    "sources": [
+      {
+        "publisher": "IAEA",
+        "url": "https://www.iaea.org/topics/basics-of-iaea-safeguards"
+      }
+    ]
+  },
+  {
+    "id": "who-pays",
+    "field": "Nuclear insurance",
+    "problem": "Some accidents are too large for any company or insurer to cover.",
+    "aiQuestion": "Who pays if an AI system causes a disaster?",
+    "precedent": "Price-Anderson Act",
+    "limits": "A reactor accident has a place and an operator. Harm from AI may have neither.",
+    "keywords": [
+      "liability",
+      "insurance",
+      "insurer",
+      "insurers",
+      "liable",
+      "damages",
+      "compensation"
+    ],
+    "sources": [
+      {
+        "publisher": "US Department of Energy",
+        "url": "https://www.energy.gov/gc/price-anderson-act"
+      },
+      {
+        "publisher": "IAEA",
+        "url": "https://www.iaea.org/topics/nuclear-liability-conventions"
+      }
+    ]
+  },
+  {
+    "id": "stress-tests",
+    "field": "Banking",
+    "problem": "Firms look healthy until the bad day comes, so the bad day has to be rehearsed.",
+    "aiQuestion": "Should the authorities run the tests on AI models, and publish the results?",
+    "precedent": "Bank stress tests",
+    "limits": "Bank tests rest on known losses from past crises. There is little agreement on which AI tests predict real harm.",
+    "keywords": [
+      "evaluation",
+      "evaluations",
+      "benchmark",
+      "red team",
+      "red-teaming",
+      "safety test",
+      "testing",
+      "safety case"
+    ],
+    "sources": [
+      {
+        "publisher": "US Federal Reserve",
+        "url": "https://www.federalreserve.gov/supervisionreg/dfa-stress-tests.htm"
+      },
+      {
+        "publisher": "European Central Bank",
+        "url": "https://www.bankingsupervision.europa.eu/activities/stresstests/html/index.en.html"
+      }
+    ]
+  },
+  {
+    "id": "pulling-it-back",
+    "field": "Food safety",
+    "problem": "A harmful product is already in thousands of homes across many countries.",
+    "aiQuestion": "Can a released AI model be recalled?",
+    "precedent": "Rapid Alert System for Food and Feed",
+    "limits": "Food can be taken off a shelf. A downloaded model cannot be taken back.",
+    "keywords": [
+      "recall",
+      "open weights",
+      "open-weight",
+      "withdraw",
+      "shut down",
+      "take down",
+      "rollback"
+    ],
+    "sources": [
+      {
+        "publisher": "European Commission",
+        "url": "https://food.ec.europa.eu/food-safety/rasff_en"
+      }
+    ]
+  },
+  {
+    "id": "keys-to-the-lab",
+    "field": "Dangerous pathogens",
+    "problem": "Researchers need the same material that an attacker wants.",
+    "aiQuestion": "Who should be allowed to use the most capable models?",
+    "precedent": "Federal Select Agent Program",
+    "limits": "A pathogen sits in a building with a door. Model access is a login that can be shared or stolen.",
+    "keywords": [
+      "vetted access",
+      "trusted access",
+      "safeguards",
+      "guardrails",
+      "restricted access",
+      "misuse",
+      "bioweapon",
+      "dual-use"
+    ],
+    "sources": [
+      {
+        "publisher": "US Federal Select Agent Program",
+        "url": "https://www.selectagents.gov/overview/index.htm"
+      }
+    ]
+  },
+  {
+    "id": "finding-the-cause",
+    "field": "Accident investigation",
+    "problem": "Those who caused an accident hold the evidence, and have reasons to explain it their way.",
+    "aiQuestion": "Who should investigate when an AI system fails?",
+    "precedent": "National Transportation Safety Board",
+    "limits": "A crash leaves wreckage and a flight recorder. A model’s failure may be impossible to repeat.",
+    "keywords": [
+      "investigation",
+      "investigate",
+      "investigates",
+      "root cause",
+      "post-mortem",
+      "accident",
+      "failure",
+      "failures"
+    ],
+    "sources": [
+      {
+        "publisher": "NTSB",
+        "url": "https://www.ntsb.gov/investigations/process/Pages/default.aspx"
+      }
+    ]
+  }
+]

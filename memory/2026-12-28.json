@@ -1,0 +1,884 @@
+[
+  {
+    "title": "Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+    "url": "https://federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change",
+    "publisher": "Federal Register",
+    "kind": "official",
+    "listedAt": "2026-12-07"
+  },
+  {
+    "title": "EU ban on AI ‘nudification' apps starts to apply",
+    "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+    "publisher": "European Commission",
+    "kind": "official",
+    "listedAt": "2026-12-02"
+  },
+  {
+    "title": "EDPS publishes Exit Report on its first AI regulatory sandbox pilot project",
+    "url": "https://edps.europa.eu/press-publications/press-news/news/2026/edps-publishes-exit-report-its-first-ai-regulatory-sandbox-pilot-project",
+    "publisher": "EDPS",
+    "kind": "official",
+    "listedAt": "2026-12-21"
+  },
+  {
+    "title": "Ny rapport: IMY vägleder för säker användning av modellagnostisk AI",
+    "url": "https://imy.se/nyheter/ny-rapport-imy-vagleder-for-saker-anvandning-av-modellagnostisk-ai",
+    "publisher": "IMY",
+    "kind": "official",
+    "listedAt": "2026-12-10"
+  },
+  {
+    "title": "IMY vägleder AI-projekt i vård och omsorg",
+    "url": "https://imy.se/nyheter/imy-vagleder-ai-projekt-i-vard-och-omsorg",
+    "publisher": "IMY",
+    "kind": "official",
+    "listedAt": "2026-09-03"
+  },
+  {
+    "title": "Technical primer: The monitorability of frontier AI systems",
+    "url": "https://aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems",
+    "publisher": "UK AI Security Institute",
+    "kind": "official",
+    "listedAt": "2026-12-02"
+  },
+  {
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "url": "https://metr.org/blog/2026-12-15-monitorability",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "Summary of METR's predeployment evaluation of Claude Mythos 5.2",
+    "url": "https://metr.org/blog/2026-11-09-claude-mythos-5-2",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-11-09"
+  },
+  {
+    "title": "A proposal for better informing the public about loss-of-control risks from frontier AI development",
+    "url": "https://metr.org/blog/2026-10-14-better-informing-the-public-about-loss-of-control-risks",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-10-14"
+  },
+  {
+    "title": "How an assessor could investigate alignment of unreleased AI models",
+    "url": "https://metr.org/blog/2026-10-14-alignment-assessment-proposal",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-10-14"
+  },
+  {
+    "title": "Chris Painter's testimony to the U.S. Senate on AI agent incidents",
+    "url": "https://metr.org/blog/2026-09-30-chris-painter-senate-testimony",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-09-30"
+  },
+  {
+    "title": "Summary of METR's predeployment evaluation of Claude Opus 5.5",
+    "url": "https://metr.org/blog/2026-09-22-claude-opus-5-5",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-09-22"
+  },
+  {
+    "title": "Summary of METR's predeployment evaluation of Claude Mythos 5.1",
+    "url": "https://metr.org/blog/2026-09-01-claude-mythos-5-1",
+    "publisher": "METR",
+    "kind": "research",
+    "listedAt": "2026-09-01"
+  },
+  {
+    "title": "Risk Bounds for Physical AI: Decision Ambiguity and Model Incompleteness",
+    "url": "https://arxiv.org/abs/2612.40347v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-24"
+  },
+  {
+    "title": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation",
+    "url": "https://arxiv.org/abs/2612.37084v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-22"
+  },
+  {
+    "title": "Closing the AI Trust Gap: An End-to-End Framework for Human-Centred Evaluation and Assurance",
+    "url": "https://arxiv.org/abs/2612.30974v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "Refusal Displacement: Open Questions in Measuring Cross-System AI Harm While Protecting Children's Privacy",
+    "url": "https://arxiv.org/abs/2612.24138v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "Ambiguity-Aware AI Auditing: A Risk-Based Governance Framework for Psychiatric Decision Support",
+    "url": "https://arxiv.org/abs/2612.23553v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "Aspirational Safety: Appraising OpenAI's Safety Case for Frontier AI Training",
+    "url": "https://arxiv.org/abs/2612.20208v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-12"
+  },
+  {
+    "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
+    "url": "https://arxiv.org/abs/2612.17306v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-10"
+  },
+  {
+    "title": "Societal and organisational drivers in AI safety",
+    "url": "https://arxiv.org/abs/2612.09242v2",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-05"
+  },
+  {
+    "title": "Orthogonal Scaling in Agentic AI: Why a 0.8B Small Language Model in the YPipe Full-Stack Neuro-Symbolic AI Platform Outperforms 70B-671B LLMs on Safety Guardrails",
+    "url": "https://arxiv.org/abs/2612.11826v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-04"
+  },
+  {
+    "title": "What a Model Evaluation Score Hides: Auditable Evidence from a Political-Questionnaire Study of Large Language Models",
+    "url": "https://arxiv.org/abs/2612.06496v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-03"
+  },
+  {
+    "title": "Evidence and Trends in AI Monitorability",
+    "url": "https://arxiv.org/abs/2612.03862v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-02"
+  },
+  {
+    "title": "VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks",
+    "url": "https://arxiv.org/abs/2612.01196v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-01"
+  },
+  {
+    "title": "Tailoring EU AI Act Requirements from a System's Documentation: Evaluating TERE4AI on Two Open Source Systems",
+    "url": "https://arxiv.org/abs/2611.41104v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-11-30"
+  },
+  {
+    "title": "Scaling Laws of Ensemble Uncertainty in Language Models",
+    "url": "https://arxiv.org/abs/2611.32801v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-11-24"
+  },
+  {
+    "title": "China’s military sought banned Nvidia chips for shadowy air base, records show",
+    "url": "https://cset.georgetown.edu/article/chinas-military-sought-banned-nvidia-chips-for-shadowy-air-base-records-show",
+    "publisher": "CSET",
+    "kind": "research",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "Trump ‘in the middle of China and Congress’ on AI issue, expert says",
+    "url": "https://cset.georgetown.edu/article/trump-in-the-middle-of-china-and-congress-on-ai-issue-expert-says",
+    "publisher": "CSET",
+    "kind": "research",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "AI chip export controls added to defense bill with days before possible shutdown; lawmakers whack Trump equity deals",
+    "url": "https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-shutdown-lawmakers-whack-trump-equity-deals",
+    "publisher": "CSET",
+    "kind": "research",
+    "listedAt": "2026-12-09"
+  },
+  {
+    "title": "Building Credible AI Safety Evaluation and Auditing: Workshop Summary Report",
+    "url": "https://hai.stanford.edu/policy/building-credible-ai-safety-evaluation-and-auditing-workshop-summary-report",
+    "publisher": "Stanford HAI",
+    "kind": "research",
+    "listedAt": "2026-12-16"
+  },
+  {
+    "title": "How can policymakers manage AI risks under uncertainty?",
+    "url": "https://wp.oecd.ai/how-can-policymakers-manage-ai-risks-under-uncertainty",
+    "publisher": "OECD.AI",
+    "kind": "research",
+    "listedAt": "2026-12-04"
+  },
+  {
+    "title": "Inside AI risk management: early insights from the HAIP 2.0 reporting framework",
+    "url": "https://wp.oecd.ai/inside-ai-risk-management-early-insights-from-the-haip-2-0-reporting-framework",
+    "publisher": "OECD.AI",
+    "kind": "research",
+    "listedAt": "2026-11-23"
+  },
+  {
+    "title": "Bridging frameworks: How HAIP 2.0 supports interoperability with the EU AI Act",
+    "url": "https://wp.oecd.ai/bridging-frameworks-how-haip-2-0-supports-interoperability-with-the-eu-ai-act",
+    "publisher": "OECD.AI",
+    "kind": "research",
+    "listedAt": "2026-09-30"
+  },
+  {
+    "title": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+    "url": "https://threatintel.co.nz/kinatico-cyber-incident-personal-information-of-320-individuals-accessed-after-ai-agent-activity",
+    "publisher": "threatintel.co.nz",
+    "kind": "press",
+    "listedAt": "2026-12-27"
+  },
+  {
+    "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+    "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429",
+    "publisher": "cyberscoop.com",
+    "kind": "press",
+    "listedAt": "2026-12-26"
+  },
+  {
+    "title": "An AI-run attack on 25 financial targets cost about $30, Microsoft says",
+    "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats",
+    "publisher": "thenextweb.com",
+    "kind": "press",
+    "listedAt": "2026-12-26"
+  },
+  {
+    "title": "US hospital group Orlando Health believes it has contained an AI attack",
+    "url": "https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
+    "publisher": "thenextweb.com",
+    "kind": "press",
+    "listedAt": "2026-12-26"
+  },
+  {
+    "title": "Coles breach believed to be Australia's first known AI-assisted hack, had wider impact than reported",
+    "url": "https://abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394",
+    "publisher": "abc.net.au",
+    "kind": "press",
+    "listedAt": "2026-12-26"
+  },
+  {
+    "title": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+    "url": "https://group-ib.com/blog/cybersuperman-ai-agent",
+    "publisher": "group-ib.com",
+    "kind": "press",
+    "listedAt": "2026-12-19"
+  },
+  {
+    "title": "Italian judge censured for using AI to help write rulings",
+    "url": "https://ft.com/content/ff6fa6e4-b69a-413f-be3f-40e61c688275",
+    "publisher": "ft.com",
+    "kind": "press",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "How Meesho lets AI clear low-risk pull requests",
+    "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "Managing frontier AI risk: From training to deployment",
+    "url": "https://openai.com/index/managing-frontier-ai-risk",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-11-18"
+  },
+  {
+    "title": "Supporting research on AI and children’s safety",
+    "url": "https://openai.com/index/children-first-declaration",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-11-12"
+  },
+  {
+    "title": "Gilbert + Tobin rethinks the business of law with AI",
+    "url": "https://openai.com/index/gilbert-tobin-sam-nickless",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-11-12"
+  },
+  {
+    "title": "Closing the AI guidance gap in education",
+    "url": "https://openai.com/index/closing-ai-guidance-gap-education",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-11-10"
+  },
+  {
+    "title": "Setting a new standard for responsible AI infrastructure",
+    "url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-11-05"
+  },
+  {
+    "title": "OpenAI and Poland’s NASK partner to advance AI safety and security",
+    "url": "https://openai.com/index/openai-nask-ai-safety-security-partnership",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-10-23"
+  },
+  {
+    "title": "Towards safety cases for frontier AI training",
+    "url": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-09-28"
+  },
+  {
+    "title": "Building standards for the next phase of AI",
+    "url": "https://openai.com/index/building-standards-next-phase-ai",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-09-21"
+  },
+  {
+    "title": "How law firm Gilbert + Tobin governs and scales AI with OpenAI",
+    "url": "https://openai.com/index/gilbert-tobin",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-09-01"
+  },
+  {
+    "title": "OpenAI supports California’s bill to advance youth AI safety",
+    "url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety",
+    "publisher": "OpenAI",
+    "kind": "company",
+    "listedAt": "2026-08-31"
+  },
+  {
+    "title": "Piloting a speed limit on AI self-improvement",
+    "url": "https://anthropic.com/news/piloting-a-speed-limit",
+    "publisher": "Anthropic",
+    "kind": "company",
+    "listedAt": "2026-12-21"
+  },
+  {
+    "title": "Expanding our safeguards on AI research",
+    "url": "https://anthropic.com/news/expanding-safeguards-ai-research",
+    "publisher": "Anthropic",
+    "kind": "company",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "Bringing real-time security oversight to AI agents",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+    "publisher": "Google DeepMind",
+    "kind": "company",
+    "listedAt": "2026-12-22"
+  },
+  {
+    "title": "Prohibited AI Practices under the AI Act",
+    "url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act",
+    "publisher": "Future of Life Institute",
+    "kind": "advocacy",
+    "listedAt": "2026-11-13"
+  },
+  {
+    "title": "AISN #85: US Midterms Favor Candidates Backing AI Regulation",
+    "url": "https://newsletter.safe.ai/p/aisn-85-us-midterms-favor-candidates",
+    "publisher": "Center for AI Safety",
+    "kind": "advocacy",
+    "listedAt": "2026-11-10"
+  },
+  {
+    "title": "AISN #81: Anthropic Researcher’s Resignation Propels AI Risk into the Public Eye",
+    "url": "https://newsletter.safe.ai/p/aisn-81-anthropic-researchers-resignation",
+    "publisher": "Center for AI Safety",
+    "kind": "advocacy",
+    "listedAt": "2026-09-15"
+  },
+  {
+    "title": "Overview of AI risks, in 23 questions",
+    "url": "https://cesia.org/en/publications/overview-of-ai-risks",
+    "publisher": "CeSIA",
+    "kind": "advocacy",
+    "listedAt": "2026-12-22"
+  },
+  {
+    "title": "AI containment failures are cyber incidents",
+    "url": "https://cesia.org/en/publications/ai-loss-of-control-cyber-incidents",
+    "publisher": "CeSIA",
+    "kind": "advocacy",
+    "listedAt": "2026-12-22"
+  },
+  {
+    "title": "Westminster and AI risk: Britain’s ambitions and their limits",
+    "url": "https://cesia.org/en/publications/westminster-ai-risk-policy",
+    "publisher": "CeSIA",
+    "kind": "advocacy",
+    "listedAt": "2026-10-22"
+  },
+  {
+    "title": "CeSIA assesses AI manipulation risks for the European Commission",
+    "url": "https://cesia.org/en/publications/cesia-assesses-ai-manipulation-risks-european-commission",
+    "publisher": "CeSIA",
+    "kind": "advocacy",
+    "listedAt": "2026-12-16"
+  },
+  {
+    "title": "CeSIA signs the Paris Call for AI Safety",
+    "url": "https://cesia.org/en/publications/paris-call-ai-safety-cesia",
+    "publisher": "CeSIA",
+    "kind": "advocacy",
+    "listedAt": "2026-11-10"
+  },
+  {
+    "title": "A risky bet on “AI”: Why CADA won’t deliver digital sovereignty, and what will",
+    "url": "https://edri.org/our-work/a-risky-bet-on-ai-why-cada-wont-deliver-digital-sovereignty-and-what-will",
+    "publisher": "EDRi",
+    "kind": "advocacy",
+    "listedAt": "2026-12-15"
+  },
+  {
+    "title": "Five Big Questions (and Zero Predictions) for the U.S. Privacy, AI, and Youth Online Safety Landscape in 2027",
+    "url": "https://fpf.org/blog/five-big-questions-and-zero-predictions-for-the-u-s-privacy-ai-and-youth-online-safety-landscape-in-2027",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-21"
+  },
+  {
+    "title": "FPF Roundtable Looks Inside AI Agents to Map Privacy Risks and Safeguards",
+    "url": "https://fpf.org/blog/fpf-roundtable-looks-inside-ai-agents-to-map-privacy-risks-and-safeguards",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "New FPF Report Examines State AI Legislative Landscape & What’s Ahead in 2027",
+    "url": "https://fpf.org/press-releases/new-fpf-report-examines-state-ai-legislative-landscape-whats-ahead-in-2027",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "The State of State AI: Legislative Approaches to AI in 2026",
+    "url": "https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-17"
+  },
+  {
+    "title": "Emergent Aging, Caregiving, and AgeTech Data Protection and AI Legislation in 2026",
+    "url": "https://fpf.org/blog/emergent-aging-caregiving-and-agetech-data-protection-and-ai-legislation-in-2026",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-14"
+  },
+  {
+    "title": "Legislative Restrictions for Chatbots in Mental Health Treatment Contexts",
+    "url": "https://fpf.org/blog/legislative-restrictions-for-chatbots-in-mental-health-treatment-contexts",
+    "publisher": "Future of Privacy Forum",
+    "kind": "analysis",
+    "listedAt": "2026-12-14"
+  },
+  {
+    "title": "Seven Lessons From 2026 on AI Deception and Detection",
+    "url": "https://techpolicy.press/seven-lessons-from-2026-on-ai-deception-and-detection",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-23"
+  },
+  {
+    "title": "Four States Sue to Halt 'High-Risk AI'",
+    "url": "https://techpolicy.press/four-states-sue-to-halt-high-risk-ai",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-20"
+  },
+  {
+    "title": "State Lawmakers Are Regulating Chatbots. Family Law Can Help Them Do More.",
+    "url": "https://techpolicy.press/state-lawmakers-are-regulating-chatbots-family-law-can-help-them-do-more",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-17"
+  },
+  {
+    "title": "Is EU Privacy Law Ready for Physical AI?",
+    "url": "https://techpolicy.press/is-eu-privacy-law-ready-for-physical-ai",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-14"
+  },
+  {
+    "title": "Turf Wars Await Senate Democrats' Proposed Joint Committee on AI",
+    "url": "https://techpolicy.press/turf-wars-await-senate-democrats-proposed-joint-committee-on-ai",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-13"
+  },
+  {
+    "title": "Researchers Map the Human Rights Risks of Large Language Models",
+    "url": "https://techpolicy.press/researchers-map-the-human-rights-risks-of-large-language-models",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-13"
+  },
+  {
+    "title": "When It Comes to AI, Congress Should Show Its Work",
+    "url": "https://techpolicy.press/when-it-comes-to-ai-congress-should-show-its-work",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-11"
+  },
+  {
+    "title": "The Frontier Model Forum Is Writing AI's Safety Rules. Who Checks Its Work?",
+    "url": "https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-10"
+  },
+  {
+    "title": "Companies Can’t Afford to Wait for Congress to Get it Right on AI Regulation",
+    "url": "https://techpolicy.press/companies-cant-afford-to-wait-for-congress-to-get-it-right-on-ai-regulation",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-09"
+  },
+  {
+    "title": "The European Parliament Takes a Step From 'AI First' Toward 'People First'",
+    "url": "https://techpolicy.press/the-european-parliament-takes-a-step-from-ai-first-toward-people-first",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-08"
+  },
+  {
+    "title": "Under the EU AI Act, AI Companies Still Decide What 'Fair' Means",
+    "url": "https://techpolicy.press/under-the-eu-ai-act-ai-companies-still-decide-what-fair-means",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-08"
+  },
+  {
+    "title": "Regulating AI Well Requires Paying Down Our Regulatory Debt",
+    "url": "https://techpolicy.press/regulating-ai-well-requires-paying-down-our-regulatory-debt",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-12-02"
+  },
+  {
+    "title": "AI Chatbots Need the Guardrails Social Media Never Got",
+    "url": "https://techpolicy.press/ai-chatbots-need-the-guardrails-social-media-never-got",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-30"
+  },
+  {
+    "title": "The Next Senate Leader Must Avoid Closed-Door Hearings on AI",
+    "url": "https://techpolicy.press/the-next-senate-leader-must-avoid-closed-door-hearings-on-ai",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-30"
+  },
+  {
+    "title": "The Dangerous Politics of AI Consciousness",
+    "url": "https://techpolicy.press/the-dangerous-politics-of-ai-consciousness",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-19"
+  },
+  {
+    "title": "Despite Huang Scandal, US-China AI Safety Dialogue Still Seems on Track",
+    "url": "https://techpolicy.press/despite-huang-scandal-us-china-ai-safety-dialogue-still-seems-on-track",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-13"
+  },
+  {
+    "title": "In the AI Era, Language is Now an Attack Surface",
+    "url": "https://techpolicy.press/in-the-ai-era-language-is-now-an-attack-surface",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-09"
+  },
+  {
+    "title": "A New Agenda for Tech Regulation Beyond AI",
+    "url": "https://techpolicy.press/a-new-agenda-for-tech-regulation-beyond-ai",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-09"
+  },
+  {
+    "title": "The Incident Report Is Becoming a Building Block of AI Governance",
+    "url": "https://techpolicy.press/the-incident-report-is-becoming-a-building-block-of-ai-governance",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-03"
+  },
+  {
+    "title": "How the EU AI Office Can See the Choices Behind Frontier Labs’ Safety Claims",
+    "url": "https://techpolicy.press/how-the-eu-ai-office-can-see-the-choices-behind-frontier-labs-safety-claims",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-11-02"
+  },
+  {
+    "title": "The Solution to AI’s Alignment Problem is Precise Guardrails on How We Use It",
+    "url": "https://techpolicy.press/the-solution-to-ais-alignment-problem-is-precise-guardrails-on-how-we-use-it",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-28"
+  },
+  {
+    "title": "Without an Exit Plan, AI Partnerships in Africa Risk Becoming the New Tied Aid",
+    "url": "https://techpolicy.press/without-an-exit-plan-ai-partnerships-risk-becoming-the-new-tied-aid",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-26"
+  },
+  {
+    "title": "A Congressional Commission on AI Risk is Overdue",
+    "url": "https://techpolicy.press/a-congressional-commission-on-ai-risk-is-overdue",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-23"
+  },
+  {
+    "title": "European Parliament Divided on How to Govern AI At Home and Abroad",
+    "url": "https://techpolicy.press/european-parliament-divided-on-how-to-govern-ai-at-home-and-abroad",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-22"
+  },
+  {
+    "title": "Age Checks, AI Regulation and Censorship Put Internet Freedom Under Pressure",
+    "url": "https://techpolicy.press/age-checks-ai-regulation-and-censorship-put-internet-freedom-under-pressure",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-22"
+  },
+  {
+    "title": "You Can’t Solve AI Risk Without Solving the AI Evidence Problem",
+    "url": "https://techpolicy.press/you-cant-solve-ai-risk-without-solving-the-ai-evidence-problem",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-21"
+  },
+  {
+    "title": "Is Europe Ready for Advanced AI? The Growing Debate Over Liability",
+    "url": "https://techpolicy.press/is-europe-ready-for-advanced-ai-the-growing-debate-over-liability",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-18"
+  },
+  {
+    "title": "UK Election Watchdog Develops AI System to Flag Deepfakes Within 3 Hours",
+    "url": "https://techpolicy.press/uk-election-watchdog-develops-ai-system-to-flag-deepfakes-within-3-hours",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-15"
+  },
+  {
+    "title": "Europe Wants to Regulate AI Friends. But How Do You Curb Dependency?",
+    "url": "https://techpolicy.press/europe-wants-to-regulate-ai-friends-but-how-do-you-curb-dependency",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-09"
+  },
+  {
+    "title": "It's Time to Regulate the AI Development Process",
+    "url": "https://techpolicy.press/its-time-to-regulate-the-ai-development-process",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-07"
+  },
+  {
+    "title": "UK Wants to Lead the World on AI Safety. It Can’t Decide Where To Start",
+    "url": "https://techpolicy.press/uk-wants-to-lead-the-world-on-ai-safety-it-cant-decide-where-to-start",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-07"
+  },
+  {
+    "title": "Russia’s AI Law Puts Control Ahead of Capability",
+    "url": "https://techpolicy.press/russias-ai-law-puts-control-ahead-of-capability",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-02"
+  },
+  {
+    "title": "Senate Hearing on 'Rogue AI: Securing the Homeland Against AI Agent Attacks'",
+    "url": "https://techpolicy.press/senate-hearing-on-rogue-ai-securing-the-homeland-against-ai-agent-attacks",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-01"
+  },
+  {
+    "title": "Senate Hearing Weighs Threats From Unrestrained AI Agents After OpenAI Hack",
+    "url": "https://techpolicy.press/senate-hearing-weighs-threats-from-unrestrained-ai-agents-after-openai-hack",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-01"
+  },
+  {
+    "title": "Taiwan's Election Needs a Deepfake Law That Works",
+    "url": "https://techpolicy.press/taiwans-election-needs-a-deepfake-law-that-works",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-10-01"
+  },
+  {
+    "title": "US Leadership on Open-Weight Models is Key to Global AI Safety",
+    "url": "https://techpolicy.press/us-leadership-on-openweight-models-is-key-to-global-ai-safety-",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-24"
+  },
+  {
+    "title": "Who Is AI Risk For? Centering People in the AI Risk Conversation",
+    "url": "https://techpolicy.press/who-is-ai-risk-for-centering-people-in-the-ai-risk-conversation",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-23"
+  },
+  {
+    "title": "US, China Psy-Op Accusations Signal Deep Distrust on AI Regulation",
+    "url": "https://techpolicy.press/us-china-psyop-accusations-signal-deep-distrust-on-ai-regulation",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-21"
+  },
+  {
+    "title": "California Leads the Way With New Slate of AI Bills",
+    "url": "https://techpolicy.press/california-leads-the-way-with-new-slate-of-ai-bills",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-15"
+  },
+  {
+    "title": "How Europe Can Escape a Captured AI Ecosystem",
+    "url": "https://techpolicy.press/how-europe-can-escape-a-captured-ai-ecosystem",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-14"
+  },
+  {
+    "title": "Virginia Eyes AI Chatbot Rules as Observable Risks Warrant Action",
+    "url": "https://techpolicy.press/virginia-eyes-ai-chatbot-rules-as-observable-risks-warrant-action",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-06"
+  },
+  {
+    "title": "Can the EU AI Act’s Transparency Rules Strengthen Democratic Resilience?",
+    "url": "https://techpolicy.press/can-the-eu-ai-acts-transparency-rules-strengthen-democratic-resilience",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-03"
+  },
+  {
+    "title": "What 12 State ‘Companion Bot’ Laws Demand of AI Providers",
+    "url": "https://techpolicy.press/what-12-state-companion-bot-laws-demand-of-ai-providers",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-01"
+  },
+  {
+    "title": "Germany's Draft Law on AI in Migration Raises Rights and Bias Concerns",
+    "url": "https://techpolicy.press/germanys-draft-law-on-ai-in-migration-raises-rights-and-bias-concerns",
+    "publisher": "Tech Policy Press",
+    "kind": "analysis",
+    "listedAt": "2026-09-01"
+  },
+  {
+    "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+    "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts",
+    "publisher": "Ars Technica",
+    "kind": "press",
+    "listedAt": "2026-12-23"
+  },
+  {
+    "title": "US AI regulations, from principles to (a lack of) actions",
+    "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action",
+    "publisher": "Ars Technica",
+    "kind": "press",
+    "listedAt": "2026-12-23"
+  },
+  {
+    "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+    "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
+    "publisher": "Ars Technica",
+    "kind": "press",
+    "listedAt": "2026-12-18"
+  },
+  {
+    "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+    "url": "https://theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+    "publisher": "The Verge",
+    "kind": "press",
+    "listedAt": "2026-12-23"
+  },
+  {
+    "title": "Britain’s safeguards against AI attacks are too weak | Letters",
+    "url": "https://theguardian.com/technology/2026/dec/27/britains-safeguards-against-ai-attacks-are-too-weak",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2026-12-27"
+  },
+  {
+    "title": "Trump says he will not veto bill to toughen controls on AI chip exports",
+    "url": "https://theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2026-12-28"
+  },
+  {
+    "title": "AI-generated words and images require human oversight | Letters",
+    "url": "https://theguardian.com/technology/2026/dec/27/ai-generated-images-and-words-still-require-human-oversight",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2026-12-27"
+  },
+  {
+    "title": "California’s new AI bills have federal implications",
+    "url": "https://transformernews.ai/p/california-state-ai-bills-have-federal-sb-27-antrhopic-risk-update-lutnick-bessent-bonta",
+    "publisher": "Transformer",
+    "kind": "press",
+    "listedAt": "2026-12-11"
+  },
+  {
+    "title": "Congress is on the verge of enabling AI mass surveillance",
+    "url": "https://transformernews.ai/p/congress-is-on-the-verge-of-enabling-fisa-702",
+    "publisher": "Transformer",
+    "kind": "press",
+    "listedAt": "2026-12-09"
+  },
+  {
+    "title": "How to govern self-improving AI",
+    "url": "https://transformernews.ai/p/how-to-govern-self-improving-ai",
+    "publisher": "Transformer",
+    "kind": "press",
+    "listedAt": "2026-12-07"
+  },
+  {
+    "title": "The strongest AI bills yet",
+    "url": "https://transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress",
+    "publisher": "Transformer",
+    "kind": "press",
+    "listedAt": "2026-12-04"
+  }
+]

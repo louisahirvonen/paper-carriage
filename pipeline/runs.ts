@@ -18,15 +18,13 @@ export async function saveRun(run: Run): Promise<void> {
   await Bun.write(pathOf(run.edition), `${JSON.stringify(runSchema.parse(run), null, 2)}\n`);
 }
 
-export async function loadPastStories(edition: string): Promise<PastStory[]> {
+export async function loadPastRuns(edition: string): Promise<Run[]> {
   const oldest = shiftDate(edition, -rememberedDays);
-  const past: PastStory[] = [];
-  for (const name of new Glob('*.json').scanSync(folder)) {
-    const run = runSchema.parse(await Bun.file(`${folder}/${name}`).json());
-    if (run.chosen && run.edition >= oldest && run.edition < edition) past.push(toPastStory(run.edition, run.chosen));
-  }
-  return past;
+  const runs = await Promise.all([...new Glob('*.json').scanSync(folder)].map(async (name) => runSchema.parse(await Bun.file(`${folder}/${name}`).json())));
+  return runs.filter((run) => run.edition >= oldest && run.edition < edition);
 }
+
+export const toPastStories = (runs: Run[]): PastStory[] => runs.flatMap(({ edition, chosen }) => (chosen ? [toPastStory(edition, chosen)] : []));
 
 export const toPastStory = (edition: string, { title, storylineId, items }: RunStory): PastStory => ({
   edition,

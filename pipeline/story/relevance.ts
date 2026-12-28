@@ -26,9 +26,12 @@ const strongMatch = 8;
 const matches = (text: string): number =>
   [governance, safety].reduce((sum, terms) => sum + new Set(text.toLowerCase().match(terms)).size, 0);
 
-export const isMainlyAboutAi = (item: Item): boolean => mentionsAi.test(item.title) || labsAndProducts.test(item.title);
+export const mentionsAny = (copy: string, keywords: string[]): boolean =>
+  keywords.some((keyword) => new RegExp(`\\b${keyword}(?:s|es)?\\b`, 'i').test(copy));
 
-export const isCommentary = (item: Item): boolean => commentary.test(item.title);
+export const isMainlyAboutAi = (item: Pick<Item, 'title'>): boolean => mentionsAi.test(item.title) || labsAndProducts.test(item.title);
+
+export const isCommentary = (item: Pick<Item, 'title'>): boolean => commentary.test(item.title);
 
 export const isOrdinaryCyberattack = (title: string, copy: string): boolean =>
   cyberattack.test(title) && !publicAuthority.test(copy) && !labsAndProducts.test(copy);

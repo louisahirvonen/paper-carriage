@@ -12,7 +12,8 @@
     "check": "bun run typecheck && bun run test && bun run build",
     "daily": "bun pipeline/commands/daily.ts",
     "backtest": "bun pipeline/commands/backtest.ts",
-    "sources:check": "bun pipeline/commands/checkSources.ts"
+    "sources:check": "bun pipeline/commands/checkSources.ts",
+    "ideas": "bun pipeline/commands/ideas.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",

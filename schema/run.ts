@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { slug, text } from './cards';
+import { memorySchema } from './memory';
 import { sourceKinds } from './trail';
 
 const story = z.object({
@@ -17,6 +18,7 @@ export const runSchema = z.object({
   itemsCollected: z.number().int().nonnegative(),
   failedSources: z.array(z.object({ id: slug, error: text })),
   chosen: story.nullable(),
+  deepDive: z.object({ parallelId: slug, because: memorySchema.min(1) }).nullable().default(null),
   runnersUp: z.array(story),
 });
 

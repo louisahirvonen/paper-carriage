@@ -1,7 +1,7 @@
 import type { Storyline } from '../../schema/storyline';
 import type { Item } from '../sources/item';
 import type { Candidate } from './group';
-import { isCommentary, isMainlyAboutAi, isOrdinaryCyberattack, relevanceOf } from './relevance';
+import { isCommentary, isMainlyAboutAi, isOrdinaryCyberattack, mentionsAny, relevanceOf } from './relevance';
 
 const hasFigure = /\d/;
 const hasDispute = /\b(accus|appeal|backlash|block|challeng|critici|delay|disput|fine[ds]\b|halt|investigat|lawsuit|oppos|overrul|reject|resist|su(?:e|es|ed|ing)\b|veto)/i;
@@ -36,7 +36,7 @@ export function scoreStory(group: Candidate[], storylines: Storyline[]): Story {
 
   const items = [lead, ...group.filter((candidate) => candidate !== lead)].map(({ item }) => item);
   const copy = items.map((item) => `${item.title} ${item.summary}`).join(' ');
-  const storyline = storylines.find(({ keywords }) => keywords.some((keyword) => new RegExp(`\\b${keyword}(?:s|es)?\\b`, 'i').test(copy)));
+  const storyline = storylines.find(({ keywords }) => mentionsAny(copy, keywords));
   const publishers = Math.min(new Set(items.map((item) => item.source.publisher)).size, maximumPublishers);
 
   const strengths: Reasons = {

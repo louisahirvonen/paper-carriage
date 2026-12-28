@@ -18,7 +18,10 @@ bun run dev
 | `trails/`, `days/` | All content, as JSON |
 | `sources.yaml` | Where stories are looked for |
 | `storylines.json` | Ongoing topics and the words that mark them |
+| `parallels.json` | Other fields that already faced an AI question, used for deep dives |
 | `runs/` | What each daily run found and chose |
+| `memory/` | Headlines and links of relevant items, kept to spot long-running questions |
+| `ideas/` | Unchecked parallels suggested by a model |
 | `pipeline/` | The daily pipeline: collecting and choosing |
 | `schema/` | The content model and its rules, shared by the site and the daily pipeline |
 | `site/components/cards/` | One component per card type |
@@ -36,6 +39,17 @@ Every evening a workflow reads the sources, groups items about the same event, s
 | `bun run daily` | One run. Does nothing if the edition is already done |
 | `bun run backtest` | Replays the last two weeks without saving anything |
 | `bun run sources:check` | Tests every source |
+| `bun run ideas` | Asks for new parallels. Needs a llama.cpp server at `MODEL_URL` |
+
+On a quiet day the run picks a deep dive instead: the parallel in `parallels.json` that the most publishers have touched on in the last two weeks.
+
+Every week a second workflow asks a small open model, running on GitHub's own machine, for new parallels:
+
+1. It reads the specialist headlines in `memory/` and names questions that several of them share.
+2. It restates each question without mentioning AI, then names institutions in other fields that dealt with it.
+3. Code rejects any institution without a matching Wikipedia article and an official link, and compares specialist with press attention.
+
+Suggestions land in `ideas/`. None is used until someone checks it and adds it to `parallels.json`.
 
 Scoring weights are in `pipeline/story/score.ts` and relevance words in `pipeline/story/relevance.ts`.
 
