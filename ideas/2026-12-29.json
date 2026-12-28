@@ -1,0 +1,528 @@
+{
+  "edition": "2026-12-29",
+  "model": "Gemma 4 12B",
+  "ideas": [
+    {
+      "question": "Who is legally responsible for damages caused by autonomous AI agents in physical spaces?",
+      "problem": "Who is at fault when a machine causes physical harm or property damage?",
+      "seenIn": [
+        {
+          "title": "Risk Bounds for Physical AI: Decision Ambiguity and Model Incompleteness",
+          "url": "https://arxiv.org/abs/2612.40347v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-24"
+        },
+        {
+          "title": "Is EU Privacy Law Ready for Physical AI?",
+          "url": "https://techpolicy.press/is-eu-privacy-law-ready-for-physical-ai",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-12-14"
+        },
+        {
+          "title": "Is Europe Ready for Advanced AI? The Growing Debate Over Liability",
+          "url": "https://techpolicy.press/is-europe-ready-for-advanced-ai-the-growing-debate-over-liability",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-10-18"
+        }
+      ],
+      "specialistPublishers": 2,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Maritime Law",
+          "institution": "Hague–Visby Rules",
+          "lesson": "It establishes a regime of strict liability and defined carrier responsibilities for cargo damage caused by mechanical failures in transit.",
+          "limits": "The Rules do not establish strict liability; they explicitly provide for carrier exemptions and require only a standard of 'due diligence' rather than absolute responsibility.",
+          "evidence": "The carrier's duties are not \"strict\", but require only a reasonable standard of professionalism and care",
+          "reference": "https://en.wikipedia.org/wiki/Hague%E2%80%93Visby_Rules",
+          "officialLinks": [
+            "https://id.loc.gov/authorities/n2010023880"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": 1
+        },
+        {
+          "field": "Product Liability",
+          "institution": "Consumer Product Safety Act",
+          "lesson": "It creates a framework where manufacturers are held liable for design or manufacturing defects that cause physical injury to users.",
+          "limits": "The article describes a regulatory framework for safety standards and recalls rather than a legal framework for establishing manufacturer liability in civil damages.",
+          "evidence": "act gives CPSC the power to develop safety standards and pursue recalls for products that present unreasonable or substantial risks of injury or death to",
+          "reference": "https://en.wikipedia.org/wiki/Consumer_Product_Safety_Act",
+          "officialLinks": [
+            "https://www.cpsc.gov/",
+            "https://www.cpsc.gov/cpsia.pdf",
+            "https://www.gpo.gov/fdsys/pkg/STATUTE-86/pdf/STATUTE-86-Pg1207.pdf",
+            "https://www.govinfo.gov/content/pkg/COMPS-384/uslm/COMPS-384.xml"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Tort Law",
+          "institution": "Respondeat superior",
+          "lesson": "This doctrine holds an employer or principal legally responsible for the actions of an agent acting within the scope of their authority.",
+          "limits": "The doctrine addresses the liability of humans (agents/servants) acting on behalf of a principal, not the liability of autonomous machines.",
+          "evidence": null,
+          "reference": "https://en.wikipedia.org/wiki/Respondeat_superior",
+          "officialLinks": [
+            "https://www.fjc.gov/sites/default/files/2017/Securities_Litigation_Pocket_Guide.pdf"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        }
+      ]
+    },
+    {
+      "question": "Which specific entity is authorized to verify the internal safety claims made by frontier labs?",
+      "problem": "Who is responsible for checking if a company's safety promises are actually true?",
+      "seenIn": [
+        {
+          "title": "Aspirational Safety: Appraising OpenAI's Safety Case for Frontier AI Training",
+          "url": "https://arxiv.org/abs/2612.20208v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-12"
+        },
+        {
+          "title": "The Frontier Model Forum Is Writing AI's Safety Rules. Who Checks Its Work?",
+          "url": "https://techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-12-10"
+        },
+        {
+          "title": "How the EU AI Office Can See the Choices Behind Frontier Labs’ Safety Claims",
+          "url": "https://techpolicy.press/how-the-eu-ai-office-can-see-the-choices-behind-frontier-labs-safety-claims",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-11-02"
+        }
+      ],
+      "specialistPublishers": 2,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Maritime Law",
+          "institution": "Lloyd's Register",
+          "lesson": "It issues independent certifications and classification standards to verify that a ship's construction and safety systems meet rigorous engineering requirements.",
+          "limits": "The article describes Lloyd's Register as a service provider for clients rather than a public regulatory body, and it does not explicitly mention 'independent' certifications.",
+          "evidence": "helping its clients (including by validation, certification, and accreditation) to improve the safety and performance of complex projects",
+          "reference": "https://en.wikipedia.org/wiki/Lloyd%27s_Register",
+          "officialLinks": [
+            "https://trove.nla.gov.au/people/1188251",
+            "https://id.loc.gov/authorities/n82079393"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Food Safety",
+          "institution": "Hazard Analysis Critical Control Point",
+          "lesson": "This systematic preventive approach requires companies to identify specific points in production where safety risks occur and verify their mitigation controls.",
+          "limits": "HACCP is a methodology for risk management and internal process design rather than a regulatory body or independent agency responsible for external verification.",
+          "evidence": "HACCP plans allow both industry and government to allocate their resources efficiently by establishing and auditing safe food production practices.",
+          "reference": "https://en.wikipedia.org/wiki/Hazard_Analysis_Critical_Control_Point",
+          "officialLinks": [
+            "https://www2a.cdc.gov/phlp/docs/US%20FDA_CFSAN_Food%20Safet.pdf",
+            "https://www.cfsan.fda.gov/~dms/juicgu10.html",
+            "https://vm.cfsan.fda.gov/~dms/hret-toc.html",
+            "https://www.who.int/water_sanitation_health/dwq/GDWQ2004web.pdf"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Pharmacology",
+          "institution": "Good manufacturing practice",
+          "lesson": "These regulations require companies to prove their production processes consistently produce products meeting quality standards through rigorous internal and external audits.",
+          "limits": "GMP describes the standards and requirements for manufacturing processes rather than the specific oversight mechanism or body responsible for verifying a company's promises.",
+          "evidence": "GMP is typically ensured through the effective use of a quality management system (QMS).",
+          "reference": "https://en.wikipedia.org/wiki/Good_manufacturing_practice",
+          "officialLinks": [
+            "https://www.ecfr.gov/cgi-bin/text-idx?node=pt21.4.210#se21.4.210_11",
+            "https://www.fda.gov/food/guidanceregulation/guidancedocumentsregulatoryinformation/dietarysupplements/ucm238182.htm",
+            "https://www.fda.gov/Drugs/DevelopmentApprovalProcess/Manufacturing/ucm169105.htm",
+            "https://www.fda.gov/Food/GuidanceRegulation/CGMP/default.htm"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Architecture",
+          "institution": "Building code",
+          "lesson": "Local authorities enforce standardized safety requirements that must be verified by certified third-party inspectors before a structure is permitted to operate.",
+          "limits": "The article describes building codes as standards and laws, but does not explicitly state that they require 'certified third-party inspectors' as the primary enforcement mechanism.",
+          "evidence": "compliance with Building Regulations is monitored by building control bodies, either Approved Inspectors or Local Authority Building Control departments.",
+          "reference": "https://en.wikipedia.org/wiki/Building_code",
+          "officialLinks": [
+            "https://www.npt.gov.uk/default.aspx?page=478",
+            "https://www.northampton.gov.uk/info/200011/building-control/1719/building-control---regularisation-charges",
+            "https://www.nyc.gov/html/dob/html/model/model.shtml",
+            "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201720180SB721"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "question": "Who pays for the continuous monitoring of AI systems once they are deployed in public infrastructure?",
+      "problem": "Who is responsible for the ongoing maintenance and safety checks of public utilities once they are built?",
+      "seenIn": [
+        {
+          "title": "Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+          "url": "https://federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change",
+          "publisher": "Federal Register",
+          "kind": "official",
+          "listedAt": "2026-12-07"
+        },
+        {
+          "title": "Technical primer: The monitorability of frontier AI systems",
+          "url": "https://aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems",
+          "publisher": "UK AI Security Institute",
+          "kind": "official",
+          "listedAt": "2026-12-02"
+        },
+        {
+          "title": "Evidence and Trends in AI Monitorability",
+          "url": "https://arxiv.org/abs/2612.03862v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-02"
+        },
+        {
+          "title": "Regulating AI Well Requires Paying Down Our Regulatory Debt",
+          "url": "https://techpolicy.press/regulating-ai-well-requires-paying-down-our-regulatory-debt",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-12-02"
+        }
+      ],
+      "specialistPublishers": 4,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Urban Planning",
+          "institution": "Right of way",
+          "lesson": "This legal framework assigns perpetual maintenance obligations to municipal authorities or private entities to ensure public pathways remain safe and accessible.",
+          "limits": "A right of way is a legal status or physical route, not a specific legal framework or contract that dictates maintenance obligations.",
+          "evidence": "In some jurisdictions, utility companies may by law have a general easement to access certain areas when necessary to construct and maintain their networks.",
+          "reference": "https://en.wikipedia.org/wiki/Right_of_way",
+          "officialLinks": [
+            "https://www.seattle.gov/transportation/projects-and-programs/programs/bridges-stairs-and-other-structures/stairway-maintenance-program",
+            "https://www.doeni.gov.uk/index/information/foi/.../publications-details.htm?"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Environmental Law",
+          "institution": "Superfund",
+          "lesson": "It designates 'Potentially Responsible Parties' who must fund and oversee the long-term monitoring and cleanup of hazardous waste sites.",
+          "limits": "Superfund addresses historical hazardous waste contamination rather than the ongoing maintenance and safety of active public utilities.",
+          "evidence": "The program is administered by the Environmental Protection Agency (EPA) and is designed to pay for investigating and cleaning up sites contaminated with hazardous substances.",
+          "reference": "https://en.wikipedia.org/wiki/Superfund",
+          "officialLinks": [
+            "https://www.atsdr.cdc.gov/cercla/",
+            "https://sis.nlm.nih.gov/",
+            "https://toxnet.nlm.nih.gov/",
+            "https://www.epa.gov/superfund/20years/ch3pg1.htm"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        },
+        {
+          "field": "Public Health",
+          "institution": "Water safety plan",
+          "lesson": "It mandates a continuous risk-assessment framework where operators must perform ongoing monitoring of water quality at every stage of distribution.",
+          "limits": "The Water Safety Plan is a methodological framework for risk management rather than a legal mandate or regulatory body that enforces maintenance.",
+          "evidence": "operational monitoring, in order to identify control measures in the drinking water system",
+          "reference": "https://en.wikipedia.org/wiki/Water_safety_plan",
+          "officialLinks": [
+            "https://www.dwi.gov.uk/guidance/Guide%20to%20wsp.pdf",
+            "https://apps.who.int/iris/handle/10665/75141",
+            "https://www.gov.uk/government/publications/hot-and-cold-water-supply-storage-and-distribution-systems-for-healthcare-premises",
+            "https://www.who.int/entity/water_sanitation_health/dwq/gdwq0506.pdf"
+          ],
+          "fit": 4,
+          "dropped": null,
+          "rank": null
+        }
+      ]
+    },
+    {
+      "question": "What specific criteria determine when an AI model's risk level justifies a government intervention?",
+      "problem": "When does a person's behavior become dangerous enough to require outside authority to step in?",
+      "seenIn": [
+        {
+          "title": "EU ban on AI ‘nudification' apps starts to apply",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+          "publisher": "European Commission",
+          "kind": "official",
+          "listedAt": "2026-12-02"
+        },
+        {
+          "title": "Ambiguity-Aware AI Auditing: A Risk-Based Governance Framework for Psychiatric Decision Support",
+          "url": "https://arxiv.org/abs/2612.23553v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-15"
+        },
+        {
+          "title": "How can policymakers manage AI risks under uncertainty?",
+          "url": "https://wp.oecd.ai/how-can-policymakers-manage-ai-risks-under-uncertainty",
+          "publisher": "OECD.AI",
+          "kind": "research",
+          "listedAt": "2026-12-04"
+        },
+        {
+          "title": "Prohibited AI Practices under the AI Act",
+          "url": "https://artificialintelligenceact.eu/prohibited-ai-practices-under-the-ai-act",
+          "publisher": "Future of Life Institute",
+          "kind": "advocacy",
+          "listedAt": "2026-11-13"
+        },
+        {
+          "title": "Four States Sue to Halt 'High-Risk AI'",
+          "url": "https://techpolicy.press/four-states-sue-to-halt-high-risk-ai",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-12-20"
+        }
+      ],
+      "specialistPublishers": 5,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Maritime Law",
+          "institution": "Law of the sea",
+          "lesson": "It establishes specific geographic boundaries and navigational rights to prevent maritime collisions and environmental disasters before they occur.",
+          "limits": "The Law of the Sea is a framework for state sovereignty and resource rights rather than a specific regulatory mechanism for individual behavioral safety or collision prevention.",
+          "evidence": "It concerns matters such as navigational rights, sea mineral claims, and coastal waters jurisdiction.",
+          "reference": "https://en.wikipedia.org/wiki/Law_of_the_sea",
+          "officialLinks": [
+            "https://oceanservice.noaa.gov/facts/lawofsea.html",
+            "https://www.jagcnet.army.mil/DOCLIBS/MILITARYLAWREVIEW.NSF/20a66345129fe3d885256e5b00571830/b3197adca4437e4d85256e5b0057ee6a/$FILE/MLR%2027-100-82%2019781001.pdf",
+            "https://lod.nl.go.kr/resource/KSH1998018486",
+            "https://catalog.archives.gov/id/10637040"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Public Health",
+          "institution": "Quarantine",
+          "lesson": "It mandates the restriction of movement based on the biological potential for transmission rather than an individual's conscious desire to cause harm.",
+          "limits": "The article describes quarantine as a public health tool for biological containment rather than a philosophical framework for determining the threshold of dangerous behavior.",
+          "evidence": "a restriction on the movement of people, animals, and goods which is intended to prevent the spread of disease or pests.",
+          "reference": "https://en.wikipedia.org/wiki/Quarantine",
+          "officialLinks": [
+            "https://nla.gov.au/nla.news-page7203",
+            "https://www.phila.gov/Health/Commissioner/History/ContagiousDiseaseControl.html",
+            "https://id.ndl.go.jp/auth/ndlna/00565503",
+            "https://www.cdc.gov/quarantine/specificlawsregulations.html"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": 2
+        },
+        {
+          "field": "Architecture",
+          "institution": "Building code",
+          "lesson": "It preemptively restricts structural designs to ensure public safety, regardless of whether a specific building is currently failing.",
+          "limits": "Building codes are regulatory standards for physical structures and engineering, not a mechanism for evaluating the behavioral threshold of individual human actions.",
+          "evidence": "The main purpose of building codes is to protect public health, safety and general welfare as they relate to the construction and occupancy of buildings",
+          "reference": "https://en.wikipedia.org/wiki/Building_code",
+          "officialLinks": [
+            "https://www.npt.gov.uk/default.aspx?page=478",
+            "https://www.northampton.gov.uk/info/200011/building-control/1719/building-control---regularisation-charges",
+            "https://www.nyc.gov/html/dob/html/model/model.shtml",
+            "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201720180SB721"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        }
+      ]
+    },
+    {
+      "question": "Who owns the data used to train",
+      "problem": "Who has the right to use someone's personal information or work for their own purposes?",
+      "seenIn": [
+        {
+          "title": "Multigenerational dynamics of safety mechanism contamination in cross-border AI distillation",
+          "url": "https://arxiv.org/abs/2612.37084v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-22"
+        },
+        {
+          "title": "Tailoring EU AI Act Requirements from a System's Documentation: Evaluating TERE4AI on Two Open Source Systems",
+          "url": "https://arxiv.org/abs/2611.41104v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-11-30"
+        },
+        {
+          "title": "Emergent Aging, Caregiving, and AgeTech Data Protection and AI Legislation in 2026",
+          "url": "https://fpf.org/blog/emergent-aging-caregiving-and-agetech-data-protection-and-ai-legislation-in-2026",
+          "publisher": "Future of Privacy Forum",
+          "kind": "analysis",
+          "listedAt": "2026-12-14"
+        }
+      ],
+      "specialistPublishers": 2,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Intellectual Property",
+          "institution": "Fair use",
+          "lesson": "It allows limited use of copyrighted material for transformative purposes like criticism, news reporting, or research without explicit permission.",
+          "limits": "The problem concerns personal information (privacy/data protection), while fair use specifically governs the use of copyrighted creative works.",
+          "evidence": null,
+          "reference": "https://en.wikipedia.org/wiki/Fair_use",
+          "officialLinks": [
+            "https://www.alrc.gov.au/publications/4-case-fair-use-australia/reviews-have-considered-fair-use",
+            "https://www.gov.uk/guidance/exceptions-to-copyright",
+            "https://www.ca9.uscourts.gov/datastore/opinions/2006/05/16/0356559.pdf",
+            "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        },
+        {
+          "field": "Agricultural Policy",
+          "institution": "Plant Variety Protection Act of 1970",
+          "lesson": "It grants exclusive rights to breeders for new plant varieties while balancing public access to essential agricultural genetic resources.",
+          "limits": "The PVPA regulates intellectual property rights for botanical varieties rather than the ownership or usage of human personal information.",
+          "evidence": "The PVPA gives breeders up to 25 years of exclusive control over new, distinct, uniform, and stable sexually reproduced or tuber-propagated plant varieties.",
+          "reference": "https://en.wikipedia.org/wiki/Plant_Variety_Protection_Act_of_1970",
+          "officialLinks": [
+            "https://www.ams.usda.gov/about-ams/programs-offices/science-technology-program",
+            "https://www.congress.gov/bill/91st-congress/senate-bill/3070"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        }
+      ]
+    },
+    {
+      "question": "Which government body has the final authority to certify an AI system as 'safe' for healthcare?",
+      "problem": "Who is the official person or group responsible for giving the final stamp of approval on a new medical tool?",
+      "seenIn": [
+        {
+          "title": "Ny rapport: IMY vägleder för säker användning av modellagnostisk AI",
+          "url": "https://imy.se/nyheter/ny-rapport-imy-vagleder-for-saker-anvandning-av-modellagnostisk-ai",
+          "publisher": "IMY",
+          "kind": "official",
+          "listedAt": "2026-12-10"
+        },
+        {
+          "title": "Ambiguity-Aware AI Auditing: A Risk-Based Governance Framework for Psychiatric Decision Support",
+          "url": "https://arxiv.org/abs/2612.23553v1",
+          "publisher": "arXiv",
+          "kind": "research",
+          "listedAt": "2026-12-15"
+        },
+        {
+          "title": "Legislative Restrictions for Chatbots in Mental Health Treatment Contexts",
+          "url": "https://fpf.org/blog/legislative-restrictions-for-chatbots-in-mental-health-treatment-contexts",
+          "publisher": "Future of Privacy Forum",
+          "kind": "analysis",
+          "listedAt": "2026-12-14"
+        },
+        {
+          "title": "How the EU AI Office Can See the Choices Behind Frontier Labs’ Safety Claims",
+          "url": "https://techpolicy.press/how-the-eu-ai-office-can-see-the-choices-behind-frontier-labs-safety-claims",
+          "publisher": "Tech Policy Press",
+          "kind": "analysis",
+          "listedAt": "2026-11-02"
+        }
+      ],
+      "specialistPublishers": 4,
+      "pressItems": 0,
+      "parallels": [
+        {
+          "field": "Maritime Law",
+          "institution": "Lloyd's Register",
+          "lesson": "It establishes a private non-governmental body to certify ship seaworthiness through rigorous technical standards and class surveys.",
+          "limits": "The institution is a maritime classification society for ships, not a regulatory body for medical tools.",
+          "evidence": null,
+          "reference": "https://en.wikipedia.org/wiki/Lloyd%27s_Register",
+          "officialLinks": [
+            "https://trove.nla.gov.au/people/1188251",
+            "https://id.loc.gov/authorities/n82079393"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        },
+        {
+          "field": "Food Safety",
+          "institution": "Codex Alimentarius",
+          "lesson": "It provides international food standards to ensure safety and quality through harmonized global regulatory frameworks.",
+          "limits": "The Codex Alimentarius governs food safety and standards, not the approval of medical tools.",
+          "evidence": null,
+          "reference": "https://en.wikipedia.org/wiki/Codex_Alimentarius",
+          "officialLinks": [
+            "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3725665",
+            "https://pubmed.ncbi.nlm.nih.gov/23781843",
+            "https://id.loc.gov/authorities/n2002134568"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        },
+        {
+          "field": "Pharmacology",
+          "institution": "Good manufacturing practice",
+          "lesson": "It mandates that products are consistently produced and controlled according to quality standards to ensure safety.",
+          "limits": "Good manufacturing practice is a set of procedural standards for production, not the specific regulatory body or official person responsible for the final stamp of approval.",
+          "evidence": "Those agencies control the authorization and licensing of the manufacture and sale of food and beverages, cosmetics, pharmaceutical products, dietary supplements, and medical devices.",
+          "reference": "https://en.wikipedia.org/wiki/Good_manufacturing_practice",
+          "officialLinks": [
+            "https://www.ecfr.gov/cgi-bin/text-idx?node=pt21.4.210#se21.4.210_11",
+            "https://www.fda.gov/food/guidanceregulation/guidancedocumentsregulatoryinformation/dietarysupplements/ucm238182.htm",
+            "https://www.fda.gov/Drugs/DevelopmentApprovalProcess/Manufacturing/ucm169105.htm",
+            "https://www.fda.gov/Food/GuidanceRegulation/CGMP/default.htm"
+          ],
+          "fit": 3,
+          "dropped": null,
+          "rank": null
+        },
+        {
+          "field": "Architecture",
+          "institution": "Building code",
+          "lesson": "Local authorities enforce strict structural and fire safety requirements before issuing a certificate of occupancy for new buildings.",
+          "limits": "The problem asks about the approval of medical tools, but the institution and article describe regulations for construction and buildings.",
+          "evidence": null,
+          "reference": "https://en.wikipedia.org/wiki/Building_code",
+          "officialLinks": [
+            "https://www.npt.gov.uk/default.aspx?page=478",
+            "https://www.northampton.gov.uk/info/200011/building-control/1719/building-control---regularisation-charges",
+            "https://www.nyc.gov/html/dob/html/model/model.shtml",
+            "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201720180SB721"
+          ],
+          "fit": 1,
+          "dropped": "Unrelated, or contradicted by its article",
+          "rank": null
+        }
+      ]
+    }
+  ]
+}
