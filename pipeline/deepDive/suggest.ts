@@ -3,6 +3,7 @@ import type { Idea } from '../../schema/idea';
 import type { MemoryItem } from '../../schema/memory';
 import type { Ask } from '../model';
 import { isCommentary, mentionsAny } from '../story/relevance';
+import { contains, wordCount } from '../verify/text';
 import type { Reference } from './wikipedia';
 
 const questionsAsked = 6;
@@ -51,12 +52,9 @@ const fitNeeded = 4;
 const shortestQuoteWords = 5;
 const longestQuoteWords = 25;
 
-const comparable = (text: string): string =>
-  text.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
-
 export function isQuotedFrom(article: string, quote: string): boolean {
-  const words = quote.trim().split(/\s+/).length;
-  return words >= shortestQuoteWords && words <= longestQuoteWords && comparable(article).includes(comparable(quote));
+  const words = wordCount(quote);
+  return words >= shortestQuoteWords && words <= longestQuoteWords && contains(article, quote);
 }
 
 const aboutTechnology = /\b(AI|artificial|algorithms?|models?|software|computers?|data|digital|technolog\w*|chatbots?)\b/i;

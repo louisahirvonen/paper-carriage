@@ -41,9 +41,12 @@ async function isAllowed(url: string): Promise<boolean> {
   return (await robots.get(origin)!).isAllowed(url, userAgent) ?? true;
 }
 
-export async function fetchText(url: string, { ignoreRobots = false } = {}): Promise<string> {
+export async function fetchAllowed(url: string, { ignoreRobots = false } = {}): Promise<Response> {
   if (!ignoreRobots && !(await isAllowed(url))) throw new FetchError('Disallowed by robots.txt');
   const response = await request(url);
   if (!response.ok) throw new FetchError(`HTTP ${response.status}`);
-  return response.text();
+  return response;
 }
+
+export const fetchText = async (url: string, options?: { ignoreRobots?: boolean }): Promise<string> =>
+  (await fetchAllowed(url, options)).text();

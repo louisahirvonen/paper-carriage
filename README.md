@@ -22,7 +22,7 @@ bun run dev
 | `runs/` | What each daily run found and chose |
 | `memory/` | Headlines and links of relevant items, kept to spot long-running questions |
 | `ideas/` | Unchecked parallels suggested by a model |
-| `pipeline/` | The daily pipeline: collecting and choosing |
+| `pipeline/` | The daily pipeline: collecting, choosing and fact checking |
 | `schema/` | The content model and its rules, shared by the site and the daily pipeline |
 | `site/components/cards/` | One component per card type |
 | `site/client/` | Browser code: navigation, answers, reading history |
