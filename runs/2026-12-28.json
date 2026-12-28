@@ -1,0 +1,215 @@
+{
+  "edition": "2026-12-28",
+  "startedAt": "2026-12-28T09:20:09.361Z",
+  "finishedAt": "2026-12-28T09:20:15.045Z",
+  "itemsCollected": 87,
+  "failedSources": [],
+  "chosen": {
+    "title": "Coles breach believed to be Australia's first known AI-assisted hack, had wider impact than reported",
+    "storylineId": null,
+    "score": 6,
+    "reasons": {
+      "source": 0,
+      "publishers": 2.5,
+      "relevance": 2,
+      "storyline": 0,
+      "figure": 0.5,
+      "dispute": 1,
+      "commentary": 0
+    },
+    "items": [
+      {
+        "title": "Coles breach believed to be Australia's first known AI-assisted hack, had wider impact than reported",
+        "url": "https://www.abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394",
+        "publisher": "abc.net.au",
+        "kind": "press",
+        "publishedAt": null
+      },
+      {
+        "title": "COLES INVESTIGATING CYBER SECURITY INCIDENT",
+        "url": "https://www.colesgroup.com.au/DownloadFile.axd?file=%2FReport%2FComNews%2F20261116%2F03161766.pdf",
+        "publisher": "colesgroup.com.au",
+        "kind": "press",
+        "publishedAt": null
+      },
+      {
+        "title": "Coles Group investigates cybersecurity incident",
+        "url": "https://www.drinkstrade.com.au/news/coles-group-investigates-cybersecurity-incident/",
+        "publisher": "drinkstrade.com.au",
+        "kind": "press",
+        "publishedAt": null
+      },
+      {
+        "title": "Supermarket group Coles investigates cybersecurity incident but provides little detail",
+        "url": "https://www.abc.net.au/news/2026-11-16/coles-investigates-cybersecurity-breach-but-little-detail/107390824",
+        "publisher": "abc.net.au",
+        "kind": "press",
+        "publishedAt": null
+      },
+      {
+        "title": "Coles launches investigation into cyber incident",
+        "url": "https://ia.acs.org.au/article/2026/coles-launches-investigation-into-cyber-incident.html",
+        "publisher": "ia.acs.org.au",
+        "kind": "press",
+        "publishedAt": null
+      }
+    ]
+  },
+  "runnersUp": [
+    {
+      "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+      "storylineId": null,
+      "score": 5.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 2,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0
+      },
+      "items": [
+        {
+          "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+          "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
+          "publisher": "cyberscoop.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Ivanti ITSM incident: Nomios SOC findings and guidance",
+          "url": "https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/",
+          "publisher": "nomios.co.uk",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Ivanti ITSM cloud incident: Entra app access via shared secrets",
+          "url": "https://expel.com/blog/ivanti-itsm-incident-entra-app-access/",
+          "publisher": "expel.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+      "storylineId": null,
+      "score": 4.67,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0
+      },
+      "items": [
+        {
+          "title": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+          "url": "https://www.threatintel.co.nz/kinatico-cyber-incident-personal-information-of-320-individuals-accessed-after-ai-agent-activity/",
+          "publisher": "threatintel.co.nz",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Kinatico response to cyber incident",
+          "url": "https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf",
+          "publisher": "announcements.asx.com.au",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Kinatico closes investigation into cyber incident",
+          "url": "https://announcements.asx.com.au/asxpdf/20261202/pdf/077d1y0h51fk4p.pdf",
+          "publisher": "announcements.asx.com.au",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Australian companies grapple with cyber breaches in 2026",
+          "url": "https://www.reuters.com/legal/litigation/australian-cyber-breaches-mount-2026-2026-12-18/",
+          "publisher": "reuters.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "US hospital group Orlando Health believes it has contained an AI attack",
+      "storylineId": null,
+      "score": 4.67,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0
+      },
+      "items": [
+        {
+          "title": "US hospital group Orlando Health believes it has contained an AI attack",
+          "url": "https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
+          "publisher": "thenextweb.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Cyber incident disables Orlando Health network, forcing manual record keeping",
+          "url": "https://www.wftv.com/news/local/cyber-incident-disables-orlando-health-network-forcing-manual-record-keeping/7T4JAMP22RGVDEIOSFGAZ7IP6A/",
+          "publisher": "wftv.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Orlando Health cyberattack disrupts care, patient claims, as lawsuits allege data theft",
+          "url": "https://www.fox35orlando.com/news/orlando-health-cyberattack-disrupts-care-patient-claims-lawsuits-allege-data-theft",
+          "publisher": "fox35orlando.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "An AI-run attack on 25 financial targets cost about $30, Microsoft says",
+      "storylineId": null,
+      "score": 4.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 2,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 0,
+        "commentary": 0
+      },
+      "items": [
+        {
+          "title": "An AI-run attack on 25 financial targets cost about $30, Microsoft says",
+          "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats",
+          "publisher": "thenextweb.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "publisher": "microsoft.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Microsoft Details Agentic Attack Costs and Operational Failures",
+          "url": "https://www.unite.ai/microsoft-details-agentic-attack-costs-and-operational-failures/",
+          "publisher": "unite.ai",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    }
+  ]
+}
