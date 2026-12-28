@@ -89,6 +89,10 @@ test('product news is not relevant', () => {
   expect(relevanceOf(item({ title: 'New AI music app launches' }))).toBe(0);
 });
 
+test('a prosecution over smuggled AI chips is relevant', () => {
+  expect(relevanceOf(item({ title: 'Singapore charges company in AI chip smuggling case' }))).toBeGreaterThan(0);
+});
+
 describe('edition dates', () => {
   test('every evening slot belongs to the next morning in Stockholm', () => {
     for (const time of ['2026-12-27T19:23Z', '2026-12-27T21:47Z', '2026-12-28T00:11Z', '2026-12-28T05:00Z']) {

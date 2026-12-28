@@ -7,7 +7,7 @@ const startsWithAny = (stems: string[]) => new RegExp(`\\b(?:${stems.join('|')})
 const governance = startsWithAny([
   'laws?\\b', 'lawsuit', 'lawmaker', 'legislat', 'bills?\\b', 'AI Act', 'regulat', 'enforce', 'court', 'judges?\\b', 'su(?:e|es|ed|ing)\\b',
   'ban(?:s|ned)?\\b', 'fine[ds]\\b', 'penalt', 'commission', 'parliament', 'congress', 'senat', 'veto', 'treaty', 'export control',
-  'watchdog', 'guidance', 'standards?\\b', 'sandbox', 'liab', 'oversight', 'tillsyn', 'förordning', 'vägled', 'sanktion',
+  'watchdog', 'guidance', 'standards?\\b', 'sandbox', 'liab', 'oversight', 'illegal', 'smuggl', 'prosecut', 'indict', 'chip export', 'tillsyn', 'förordning', 'vägled', 'sanktion',
 ]);
 const safety = startsWithAny([
   'safety', 'safeguard', 'guardrail', 'danger', 'harm', 'misuse', 'attack', 'intrusion', 'incident', 'breach', 'escap', 'evad', 'decept',
