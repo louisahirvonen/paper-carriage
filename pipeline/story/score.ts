@@ -1,13 +1,13 @@
 import type { Storyline } from '../../schema/storyline';
 import type { Item } from '../sources/item';
 import type { Candidate } from './group';
-import { isCommentary, isMainlyAboutAi, relevanceOf } from './relevance';
+import { isCommentary, isMainlyAboutAi, isOrdinaryCyberattack, relevanceOf } from './relevance';
 
 const hasFigure = /\d/;
 const hasDispute = /\b(accus|appeal|backlash|block|challeng|critici|delay|disput|fine[ds]\b|halt|investigat|lawsuit|oppos|overrul|reject|resist|su(?:e|es|ed|ing)\b|veto)/i;
 const maximumPublishers = 4;
 
-const weights = { source: 3, publishers: 2.5, relevance: 4, storyline: 1.5, figure: 0.5, dispute: 1, commentary: -3 } as const;
+const weights = { source: 3, publishers: 2.5, relevance: 4, storyline: 1.5, figure: 0.5, dispute: 1, commentary: -3, cyberattack: -3 } as const;
 
 const sourceStrength: Record<Item['source']['kind'], number> = {
   official: 1,
@@ -47,6 +47,7 @@ export function scoreStory(group: Candidate[], storylines: Storyline[]): Story {
     figure: Number(hasFigure.test(copy)),
     dispute: Number(hasDispute.test(copy)),
     commentary: Number(isCommentary(lead.item)),
+    cyberattack: Number(isOrdinaryCyberattack(lead.item.title, copy)),
   };
   const reasons = Object.fromEntries(
     Object.entries(strengths).map(([name, strength]) => [name, Math.round(strength * weights[name as keyof Reasons] * 100) / 100]),

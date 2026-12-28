@@ -52,6 +52,14 @@ describe('choosing', () => {
     expect(ranked.map((story) => story.items.length)).toEqual([2]);
   });
 
+  test('ranks a cyberattack lower unless a regulator, law or AI lab is involved', async () => {
+    const attack = { title: 'AI-assisted attack on a shop', kind: 'official' as const };
+    const scoreOf = async (summary: string) => (await choose([item({ ...attack, summary })])).ranked[0]!.score;
+    const ordinary = await scoreOf('Customer records were taken.');
+    expect(await scoreOf('The privacy commissioner is looking into it.')).toBeGreaterThan(ordinary);
+    expect(await scoreOf('Anthropic says its model was used.')).toBeGreaterThan(ordinary);
+  });
+
   test('never chooses a single press report, a lone preprint or a passing mention of AI', async () => {
     const copy = { title: ruling.title, summary: ruling.summary };
     expect((await choose([item({ ...copy, kind: 'press' })])).chosen).toBeNull();

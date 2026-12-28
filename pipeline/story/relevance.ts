@@ -16,6 +16,10 @@ const safety = startsWithAny([
 const commentary =
   /\b(letters?|editorial|opinion|podcast|manifesto|predictions?|lessons|webinar|roundtable|seminars?|round-?up|most[- ]read|year in review|\d{4} review|what to expect|(?:\w+ )?questions\b.*|\d+ charts)\b/i;
 
+const cyberattack = /\b(cyber[- ]?(?:attack|incident|breach|security incident)|hack(?:s|ed|ers?|ing)?\b|(?:data |security )?breach|ransomware|intrusion|break-in|breaks into|attack)/i;
+const publicAuthority =
+  /\b(regulators?|regulations?|laws?|legislation|lawmakers?|bill|AI Act|parliament|congress|senate|minister|commissioner|watchdog|data protection authority)\b/i;
+
 const titleWeight = 2;
 const strongMatch = 8;
 
@@ -25,6 +29,9 @@ const matches = (text: string): number =>
 export const isMainlyAboutAi = (item: Item): boolean => mentionsAi.test(item.title) || labsAndProducts.test(item.title);
 
 export const isCommentary = (item: Item): boolean => commentary.test(item.title);
+
+export const isOrdinaryCyberattack = (title: string, copy: string): boolean =>
+  cyberattack.test(title) && !publicAuthority.test(copy) && !labsAndProducts.test(copy);
 
 export function relevanceOf(item: Item): number {
   if (!mentionsAi.test(`${item.title} ${item.summary}`)) return 0;
