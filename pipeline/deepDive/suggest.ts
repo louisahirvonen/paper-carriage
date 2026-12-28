@@ -116,13 +116,16 @@ export async function suggestIdeas(memory: MemoryItem[], tools: Tools): Promise<
     const seenIn = [...new Set(headlines)].flatMap((number) => specialist[number - 1] ?? []);
     const specialistPublishers = new Set(seenIn.map((item) => item.publisher)).size;
     if (seenIn.length < itemsNeeded || specialistPublishers < publishersNeeded) continue;
-
-    const { problem } = await tools.ask({ schema: problemSchema, instructions: problemInstructions, material: question });
-    if (aboutTechnology.test(problem)) continue;
-    const parallels = await findParallels(question, problem, tools);
-    if (!parallels.length) continue;
-    const pressItems = press.filter((item) => mentionsAny(item.title, keywords.map(RegExp.escape))).length;
-    ideas.push({ question, problem, seenIn, specialistPublishers, pressItems, parallels });
+    try {
+      const { problem } = await tools.ask({ schema: problemSchema, instructions: problemInstructions, material: question });
+      if (aboutTechnology.test(problem)) continue;
+      const parallels = await findParallels(question, problem, tools);
+      if (!parallels.length) continue;
+      const pressItems = press.filter((item) => mentionsAny(item.title, keywords.map(RegExp.escape))).length;
+      ideas.push({ question, problem, seenIn, specialistPublishers, pressItems, parallels });
+    } catch (error) {
+      console.error(`Skipped “${question}”:`, error instanceof Error ? error.message : error);
+    }
   }
   return ideas.sort((a, b) => b.specialistPublishers - b.pressItems - (a.specialistPublishers - a.pressItems));
 }

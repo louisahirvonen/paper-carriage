@@ -17,6 +17,7 @@ export const createModel =
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(timeoutMs),
+        timeout: false,
         body: JSON.stringify({
           messages: [
             { role: 'system', content: instructions },
