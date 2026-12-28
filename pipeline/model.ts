@@ -4,15 +4,21 @@ const attempts = 2;
 const timeoutMs = 20 * 60_000;
 const maximumTokens = 2_500;
 
-const replySchema = z.object({ choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1) });
+const replySchema = z.object({
+  choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1),
+  usage: z.object({ prompt_tokens: z.number(), completion_tokens: z.number() }).optional(),
+});
+
+export type Reply = { seconds: number; tokensRead: number; tokensWritten: number; valid: boolean };
 
 export type Ask = <Schema extends z.ZodType>(request: { schema: Schema; instructions: string; material: string }) => Promise<z.infer<Schema>>;
 
 export const createModel =
-  (baseUrl: string): Ask =>
+  (baseUrl: string, onReply: (reply: Reply) => void = () => {}): Ask =>
   async ({ schema, instructions, material }) => {
     let failure: unknown;
     for (let attempt = 1; attempt <= attempts; attempt++) {
+      const startedAt = Date.now();
       const response = await fetch(`${baseUrl}/v1/chat/completions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -30,9 +36,15 @@ export const createModel =
         }),
       });
       if (!response.ok) throw new Error(`The model server answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
+      const { choices, usage } = replySchema.parse(await response.json());
+      const report = (valid: boolean) =>
+        onReply({ seconds: (Date.now() - startedAt) / 1000, tokensRead: usage?.prompt_tokens ?? 0, tokensWritten: usage?.completion_tokens ?? 0, valid });
       try {
-        return schema.parse(JSON.parse(replySchema.parse(await response.json()).choices[0]!.message.content));
+        const reply = schema.parse(JSON.parse(choices[0]!.message.content));
+        report(true);
+        return reply;
       } catch (error) {
+        report(false);
         failure = error;
       }
     }

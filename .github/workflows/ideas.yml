@@ -16,11 +16,6 @@ on:
 permissions:
   contents: read
 
-env:
-  MODEL: ${{ inputs.model || 'gemma' }}
-  LLAMA_VERSION: b13745
-  LLAMA_SHA256: faa70f6bcc7fbe3c4682aa8a584fe9a5d77d3f43d37617eb3d7c8652f7d423a3
-
 jobs:
   suggest:
     runs-on: ubuntu-latest
@@ -35,27 +30,9 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - name: Start the model
-        run: |
-          case "$MODEL" in
-            qwen)
-              name='Qwen3.5 9B'
-              file=unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
-              sha256=03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8 ;;
-            gemma)
-              name='Gemma 4 12B'
-              file=unsloth/gemma-4-12b-it-GGUF/resolve/fc034cfff751157913579611efad8462ac1be606/gemma-4-12b-it-Q4_K_M.gguf
-              sha256=0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42 ;;
-          esac
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 -o llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA_VERSION/llama-$LLAMA_VERSION-bin-ubuntu-x64.tar.gz" &
-          curl -fsSL --retry 3 -o model.gguf "https://huggingface.co/$file"
-          wait
-          printf '%s  %s\n' "$LLAMA_SHA256" llama.tar.gz "$sha256" model.gguf | sha256sum -c
-          mkdir llama && tar -xzf llama.tar.gz -C llama --strip-components=1
-          nohup llama/llama-server -m model.gguf --host 127.0.0.1 --port 8080 -c 16384 --parallel 1 --jinja > server.log 2>&1 &
-          timeout 180 sh -c 'until curl -fs http://127.0.0.1:8080/health; do sleep 2; done'
-          echo "MODEL_NAME=$name" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/start-model
+        with:
+          model: ${{ inputs.model || 'gemma' }}
       - run: bun run ideas
       - if: failure()
         run: tail -50 "$RUNNER_TEMP/server.log"

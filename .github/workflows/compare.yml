@@ -1,0 +1,53 @@
+name: Compare models
+
+on:
+  workflow_dispatch:
+    inputs:
+      stories:
+        description: JSON list of story ids, or empty for all
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      stories: ${{ steps.list.outputs.stories }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        env:
+          CHOSEN: ${{ inputs.stories }}
+        run: echo "stories=${CHOSEN:-$(jq -c 'map(.id)' evals/stories.json)}" >> "$GITHUB_OUTPUT"
+
+  story:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gemma, qwen]
+        story: ${{ fromJSON(needs.list.outputs.stories) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/start-model
+        with:
+          model: ${{ matrix.model }}
+      - run: bun evals/run.ts "$STORY"
+        env:
+          STORY: ${{ matrix.story }}
+      - if: failure()
+        run: tail -50 "$RUNNER_TEMP/server.log"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.model }}-${{ matrix.story }}
+          path: evals/output
+          retention-days: 7

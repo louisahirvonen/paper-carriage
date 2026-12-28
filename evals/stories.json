@@ -1,0 +1,400 @@
+[
+  {
+    "id": "escaped-test",
+    "topic": "A test that escaped, reported early and then in full",
+    "tests": "correction",
+    "documents": [
+      {
+        "id": "openai-first",
+        "kind": "company",
+        "publishedAt": "2026-07-21",
+        "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+      },
+      {
+        "id": "metr-review",
+        "kind": "research",
+        "publishedAt": "2026-08-26",
+        "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+      },
+      {
+        "id": "wallarm",
+        "kind": "analysis",
+        "publishedAt": null,
+        "url": "https://lab.wallarm.com/posts/hugging-face-open-ai-incident"
+      },
+      {
+        "id": "thefactum",
+        "kind": "press",
+        "publishedAt": null,
+        "url": "https://thefactum.ai/articles/adf45051-f7f8-4449-a45d-ad8f8ab0395f"
+      }
+    ]
+  },
+  {
+    "id": "incident-deadlines",
+    "topic": "How fast labs must report incidents",
+    "tests": "long PDF",
+    "documents": [
+      {
+        "id": "brookings",
+        "kind": "research",
+        "publishedAt": "2026-12-18",
+        "url": "https://www.brookings.edu/articles/global-approaches-to-ai-incident-reporting/"
+      },
+      {
+        "id": "metr-regulations",
+        "kind": "research",
+        "publishedAt": null,
+        "url": "https://metr.org/frontier-ai-regulations.pdf"
+      },
+      {
+        "id": "cepa",
+        "kind": "analysis",
+        "publishedAt": null,
+        "url": "https://cepa.org/article/ai-goes-off-script-what-should-be-reported/"
+      }
+    ]
+  },
+  {
+    "id": "owning-up",
+    "topic": "Protection for those who report mistakes",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "safe-draft",
+        "kind": "press",
+        "publishedAt": null,
+        "url": "https://nerdleveltech.com/ai-agent-incident-reporting-safe-draft"
+      },
+      {
+        "id": "asrs",
+        "kind": "analysis",
+        "publishedAt": null,
+        "url": "https://en.wikipedia.org/wiki/Aviation_Safety_Reporting_System"
+      },
+      {
+        "id": "exhibit-ai",
+        "kind": "analysis",
+        "publishedAt": "2026-12-16",
+        "url": "https://truthonthemarket.com/2026/12/16/exhibit-ai-when-a-safety-test-becomes-evidence-against-the-lab-that-ran-it/"
+      }
+    ]
+  },
+  {
+    "id": "refused-defenders",
+    "topic": "Defenders refused by their own AI tools",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "hugging-face",
+        "kind": "company",
+        "publishedAt": null,
+        "url": "https://huggingface.co/blog/security-incident-july-2026"
+      },
+      {
+        "id": "breach-article",
+        "kind": "analysis",
+        "publishedAt": null,
+        "url": "https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face"
+      }
+    ]
+  },
+  {
+    "id": "delayed-deadline",
+    "topic": "A deadline moved days before it applied",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "gibson-dunn",
+        "kind": "analysis",
+        "publishedAt": "2026-05-27",
+        "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/"
+      },
+      {
+        "id": "policy-desk",
+        "kind": "analysis",
+        "publishedAt": null,
+        "url": "https://www.aipolicydesk.com/blog/eu-digital-omnibus-ai-act-deadline-extension-2026"
+      },
+      {
+        "id": "open-letter",
+        "kind": "advocacy",
+        "publishedAt": null,
+        "url": "https://openfuture.eu/blog/open-joint-letter-against-the-delaying-and-reopening-of-the-ai-act/"
+      }
+    ]
+  },
+  {
+    "id": "technical-report",
+    "topic": "The company’s own report on its incident",
+    "tests": "long PDF",
+    "documents": [
+      {
+        "id": "technical-report",
+        "kind": "company",
+        "publishedAt": null,
+        "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf"
+      },
+      {
+        "id": "timeline",
+        "kind": "company",
+        "publishedAt": null,
+        "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+      }
+    ]
+  },
+  {
+    "id": "hidden-actions",
+    "topic": "Whether models can hide what they do",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "metr",
+        "kind": "research",
+        "publishedAt": "2026-12-15",
+        "url": "https://metr.org/blog/2026-12-15-monitorability/"
+      },
+      {
+        "id": "verge",
+        "kind": "press",
+        "publishedAt": "2026-12-23",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+      }
+    ]
+  },
+  {
+    "id": "sandbox-report",
+    "topic": "A data watchdog reports on its AI sandbox",
+    "tests": "thin day",
+    "documents": [
+      {
+        "id": "edps",
+        "kind": "official",
+        "publishedAt": "2026-12-21",
+        "url": "https://www.edps.europa.eu/press-publications/press-news/news/2026/edps-publishes-exit-report-its-first-ai-regulatory-sandbox-pilot-project"
+      }
+    ]
+  },
+  {
+    "id": "nudification-ban",
+    "topic": "An EU ban starts to apply",
+    "tests": "thin day",
+    "documents": [
+      {
+        "id": "commission",
+        "kind": "official",
+        "publishedAt": "2026-12-02",
+        "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+      }
+    ]
+  },
+  {
+    "id": "swedish-guidance",
+    "topic": "Swedish guidance on AI",
+    "tests": "other language",
+    "documents": [
+      {
+        "id": "imy",
+        "kind": "official",
+        "publishedAt": "2026-12-10",
+        "url": "https://www.imy.se/nyheter/ny-rapport-imy-vagleder-for-saker-anvandning-av-modellagnostisk-ai/"
+      }
+    ]
+  },
+  {
+    "id": "chip-controls",
+    "topic": "Chip export controls in Congress",
+    "tests": "conflicting reports",
+    "documents": [
+      {
+        "id": "cset-bill",
+        "kind": "research",
+        "publishedAt": "2026-12-09",
+        "url": "https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-shutdown-lawmakers-whack-trump-equity-deals/"
+      },
+      {
+        "id": "cset-expert",
+        "kind": "research",
+        "publishedAt": "2026-12-15",
+        "url": "https://cset.georgetown.edu/article/trump-in-the-middle-of-china-and-congress-on-ai-issue-expert-says/"
+      },
+      {
+        "id": "guardian",
+        "kind": "press",
+        "publishedAt": "2026-12-27",
+        "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation"
+      }
+    ]
+  },
+  {
+    "id": "four-states",
+    "topic": "Four states sue AI developers",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "tech-policy-press",
+        "kind": "analysis",
+        "publishedAt": "2026-12-20",
+        "url": "https://www.techpolicy.press/four-states-sue-to-halt-high-risk-ai"
+      },
+      {
+        "id": "exhibit-ai",
+        "kind": "analysis",
+        "publishedAt": "2026-12-16",
+        "url": "https://truthonthemarket.com/2026/12/16/exhibit-ai-when-a-safety-test-becomes-evidence-against-the-lab-that-ran-it/"
+      }
+    ]
+  },
+  {
+    "id": "senate-hearing",
+    "topic": "The Senate hears about AI agents",
+    "tests": "conflicting reports",
+    "documents": [
+      {
+        "id": "hearing",
+        "kind": "analysis",
+        "publishedAt": "2026-10-01",
+        "url": "https://www.techpolicy.press/senate-hearing-weighs-threats-from-unrestrained-ai-agents-after-openai-hack"
+      },
+      {
+        "id": "testimony",
+        "kind": "research",
+        "publishedAt": "2026-09-30",
+        "url": "https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/"
+      }
+    ]
+  },
+  {
+    "id": "containment-failures",
+    "topic": "Escapes treated as cyber incidents",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "cesia",
+        "kind": "advocacy",
+        "publishedAt": "2026-12-22",
+        "url": "https://cesia.org/en/publications/ai-loss-of-control-cyber-incidents/"
+      },
+      {
+        "id": "building-block",
+        "kind": "analysis",
+        "publishedAt": "2026-11-03",
+        "url": "https://www.techpolicy.press/the-incident-report-is-becoming-a-building-block-of-ai-governance"
+      }
+    ]
+  },
+  {
+    "id": "forum-rules",
+    "topic": "An industry group writes safety rules",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "tech-policy-press",
+        "kind": "analysis",
+        "publishedAt": "2026-12-10",
+        "url": "https://www.techpolicy.press/the-frontier-model-forum-is-writing-ais-safety-rules-who-checks-its-work"
+      },
+      {
+        "id": "assessor",
+        "kind": "research",
+        "publishedAt": "2026-10-14",
+        "url": "https://metr.org/blog/2026-10-14-alignment-assessment-proposal/"
+      }
+    ]
+  },
+  {
+    "id": "companion-bots",
+    "topic": "State laws for companion chatbots",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "twelve-laws",
+        "kind": "analysis",
+        "publishedAt": "2026-09-01",
+        "url": "https://www.techpolicy.press/what-12-state-companion-bot-laws-demand-of-ai-providers"
+      },
+      {
+        "id": "family-law",
+        "kind": "analysis",
+        "publishedAt": "2026-12-17",
+        "url": "https://www.techpolicy.press/state-lawmakers-are-regulating-chatbots-family-law-can-help-them-do-more"
+      }
+    ]
+  },
+  {
+    "id": "liability-europe",
+    "topic": "Who is liable in Europe",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "liability",
+        "kind": "analysis",
+        "publishedAt": "2026-10-18",
+        "url": "https://www.techpolicy.press/is-europe-ready-for-advanced-ai-the-growing-debate-over-liability"
+      },
+      {
+        "id": "fairness",
+        "kind": "analysis",
+        "publishedAt": "2026-12-08",
+        "url": "https://www.techpolicy.press/under-the-eu-ai-act-ai-companies-still-decide-what-fair-means"
+      }
+    ]
+  },
+  {
+    "id": "cheap-attack",
+    "topic": "An attack that cost about $30",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "next-web",
+        "kind": "press",
+        "publishedAt": "2026-12-26",
+        "url": "https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats"
+      },
+      {
+        "id": "group-ib",
+        "kind": "company",
+        "publishedAt": "2026-12-19",
+        "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/"
+      }
+    ]
+  },
+  {
+    "id": "britain-undecided",
+    "topic": "Britain’s AI safety ambitions",
+    "tests": "ordinary",
+    "documents": [
+      {
+        "id": "tech-policy-press",
+        "kind": "analysis",
+        "publishedAt": "2026-10-07",
+        "url": "https://www.techpolicy.press/uk-wants-to-lead-the-world-on-ai-safety-it-cant-decide-where-to-start"
+      },
+      {
+        "id": "cesia",
+        "kind": "advocacy",
+        "publishedAt": "2026-10-22",
+        "url": "https://cesia.org/en/publications/westminster-ai-risk-policy/"
+      }
+    ]
+  },
+  {
+    "id": "self-improvement-limit",
+    "topic": "A lab proposes a speed limit",
+    "tests": "company claims",
+    "documents": [
+      {
+        "id": "anthropic",
+        "kind": "company",
+        "publishedAt": "2026-12-21",
+        "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+      },
+      {
+        "id": "transformer",
+        "kind": "press",
+        "publishedAt": "2026-12-07",
+        "url": "https://www.transformernews.ai/p/how-to-govern-self-improving-ai"
+      }
+    ]
+  }
+]
