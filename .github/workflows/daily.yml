@@ -1,0 +1,65 @@
+name: Daily
+
+on:
+  schedule:
+    - cron: '23 19 * * *'
+    - cron: '47 21 * * *'
+    - cron: '11 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  FAILURE_TITLE: Daily run failed
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/cache@v6
+        with:
+          path: .cache/models
+          key: models-${{ hashFiles('pipeline/story/embeddings.ts') }}
+      - run: bun install --frozen-lockfile
+      - run: bun run daily
+        env:
+          GH_TOKEN: ''
+      - name: Save the run
+        run: |
+          git add runs
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Save the daily run'
+          git pull --rebase
+          git push
+      - name: Close the failure issue
+        run: |
+          for issue in $(gh issue list --search "in:title \"$FAILURE_TITLE\"" --json number --jq '.[].number'); do
+            gh issue close "$issue" --comment 'The latest run worked.'
+          done
+      - name: Report the failure
+        if: failure()
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          issue=$(gh issue list --search "in:title \"$FAILURE_TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again: $run_url"
+          else
+            gh issue create --title "$FAILURE_TITLE" --body "$run_url"
+          fi

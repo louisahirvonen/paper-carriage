@@ -16,12 +16,33 @@ bun run dev
 | Folder | What it holds |
 |---|---|
 | `trails/`, `days/` | All content, as JSON |
+| `sources.yaml` | Where stories are looked for |
+| `storylines.json` | Ongoing topics and the words that mark them |
+| `runs/` | What each daily run found and chose |
+| `pipeline/` | The daily pipeline: collecting and choosing |
 | `schema/` | The content model and its rules, shared by the site and the daily pipeline |
 | `site/components/cards/` | One component per card type |
 | `site/client/` | Browser code: navigation, answers, reading history |
 | `site/lib/` | Build-time helpers |
 | `site/art/` | Drawings |
 | `tests/` | Tests for the schema, content and logic |
+
+## The daily run
+
+Every evening a workflow reads the sources, groups items about the same event, scores them in code and saves its choice for the next morning's edition in `runs/`. Nothing is written or published from it yet. If a run fails, it opens an issue and closes it after the next good one.
+
+| Command | What it does |
+|---|---|
+| `bun run daily` | One run. Does nothing if the edition is already done |
+| `bun run backtest` | Replays the last two weeks without saving anything |
+| `bun run sources:check` | Tests every source |
+
+Scoring weights are in `pipeline/story/score.ts` and relevance words in `pipeline/story/relevance.ts`.
+
+A source in `sources.yaml` has a `kind` (official, research, company, press, advocacy or analysis) and optionally a `role`:
+
+- `supporting`: can back up a story but not lead one, such as unreviewed preprints.
+- `aggregator`: lists other publishers' articles, so each item is credited to the site it links to. Its feed gives the date an article was listed, so no publication date is recorded.
 
 ## Add a story
 

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ai-act-enforcement",
+    "title": "Enforcing the EU AI Act",
+    "keywords": [
+      "AI Act",
+      "AI Office",
+      "Digital Omnibus"
+    ],
+    "openQuestions": [
+      "Will the Commission open a formal case against OpenAI or Anthropic?",
+      "Does the testing exemption cover an escaped test?"
+    ]
+  },
+  {
+    "id": "incident-reporting",
+    "title": "Reporting AI incidents",
+    "keywords": [
+      "incident report",
+      "report incidents",
+      "reporting incidents",
+      "incident notification",
+      "safety incident",
+      "whistleblower"
+    ],
+    "openQuestions": [
+      "Will labs that report get legal protection?",
+      "What did labs report after New York’s deadline took effect?"
+    ]
+  },
+  {
+    "id": "access-to-powerful-models",
+    "title": "Access to powerful models",
+    "keywords": [
+      "export control",
+      "open weights",
+      "open-weight",
+      "vetted access",
+      "trusted access",
+      "safeguards",
+      "guardrails",
+      "chip export"
+    ],
+    "openQuestions": [
+      "Will labs give defenders vetted access to models that refuse security work?"
+    ]
+  }
+]

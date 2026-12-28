@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strictest",
-  "include": [".astro/types.d.ts", "schema", "site", "tests", "astro.config.ts"],
-  "compilerOptions": { "types": ["astro/client", "bun"], "exactOptionalPropertyTypes": false, "noPropertyAccessFromIndexSignature": false }
+  "include": [".astro/types.d.ts", "pipeline", "schema", "site", "tests", "astro.config.ts"],
+  "compilerOptions": { "types": ["astro/client", "bun"], "allowSyntheticDefaultImports": true, "exactOptionalPropertyTypes": false, "noPropertyAccessFromIndexSignature": false }
 }

@@ -37,6 +37,7 @@ Don't:
 - `bun run dev`: local site
 - `bun run check`: type-check, tests and build. Run before every commit.
 - `bun test tests/trail.test.ts`: one test file
+- `bun run daily`, `bun run backtest`, `bun run sources:check`: see README
 
 ## Code
 

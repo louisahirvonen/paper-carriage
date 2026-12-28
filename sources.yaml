@@ -1,0 +1,40 @@
+- { id: federal-register, publisher: Federal Register, kind: official, type: federal-register, url: "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22&order=newest&per_page=40&fields%5B%5D=title&fields%5B%5D=html_url&fields%5B%5D=publication_date&fields%5B%5D=abstract" }
+- { id: eu-digital-strategy, publisher: European Commission, kind: official, type: feed, url: "https://digital-strategy.ec.europa.eu/en/rss.xml" }
+- { id: eu-press-corner, publisher: European Commission, kind: official, type: feed, url: "https://ec.europa.eu/commission/presscorner/api/rss?language=en" }
+- { id: european-parliament, publisher: European Parliament, kind: official, type: feed, url: "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml" }
+- { id: edpb, publisher: EDPB, kind: official, type: feed, url: "https://www.edpb.europa.eu/feed/news_en" }
+- { id: edps, publisher: EDPS, kind: official, type: feed, url: "https://www.edps.europa.eu/feed/news_en" }
+- { id: imy, publisher: IMY, kind: official, type: feed, url: "https://www.imy.se/nyheter/rss/" }
+- { id: cnil, publisher: CNIL, kind: official, type: feed, url: "https://www.cnil.fr/en/rss.xml" }
+- { id: uk-news, publisher: UK Government, kind: official, type: feed, url: "https://www.gov.uk/search/news-and-communications.atom?keywords=%22artificial+intelligence%22&order=updated-newest" }
+- { id: uk-policy, publisher: UK Government, kind: official, type: feed, url: "https://www.gov.uk/search/policy-papers-and-consultations.atom?keywords=%22artificial+intelligence%22&order=updated-newest" }
+- { id: aisi, publisher: UK AI Security Institute, kind: official, type: sitemap, url: "https://www.aisi.gov.uk/sitemap.xml", paths: ["/blog/", "/research/"] }
+- { id: nist, publisher: NIST, kind: official, type: feed, url: "https://www.nist.gov/news-events/news/rss.xml" }
+- { id: gao, publisher: US GAO, kind: official, type: feed, url: "https://www.gao.gov/rss/reports.xml" }
+
+- { id: metr, publisher: METR, kind: research, type: feed, url: "https://metr.org/feed.xml" }
+- { id: arxiv, publisher: arXiv, kind: research, type: feed, documentedApi: true, role: supporting, url: "https://export.arxiv.org/api/query?search_query=%28cat:cs.CY+OR+cat:cs.AI%29+AND+%28abs:%22AI+regulation%22+OR+abs:%22AI+safety%22+OR+abs:%22AI+governance%22+OR+abs:%22AI+Act%22%29&sortBy=submittedDate&sortOrder=descending&max_results=40" }
+- { id: cset, publisher: CSET, kind: research, type: feed, url: "https://cset.georgetown.edu/feed/" }
+- { id: stanford-hai, publisher: Stanford HAI, kind: research, type: sitemap, url: "https://hai.stanford.edu/sitemap.xml", paths: ["/news/", "/policy/"] }
+- { id: oecd-ai, publisher: OECD.AI, kind: research, type: feed, url: "https://wp.oecd.ai/feed/" }
+- { id: ai-incident-database, publisher: AI Incident Database, kind: press, type: feed, role: aggregator, url: "https://incidentdatabase.ai/rss.xml" }
+- { id: redwood, publisher: Redwood Research, kind: research, type: feed, url: "https://blog.redwoodresearch.org/feed" }
+
+- { id: openai, publisher: OpenAI, kind: company, type: feed, url: "https://openai.com/news/rss.xml" }
+- { id: anthropic, publisher: Anthropic, kind: company, type: sitemap, url: "https://www.anthropic.com/sitemap.xml", paths: ["/news/", "/research/"] }
+- { id: deepmind, publisher: Google DeepMind, kind: company, type: feed, url: "https://deepmind.google/blog/rss.xml" }
+
+- { id: eu-ai-act-newsletter, publisher: Future of Life Institute, kind: advocacy, type: feed, url: "https://artificialintelligenceact.eu/feed/" }
+- { id: ai-safety-newsletter, publisher: Center for AI Safety, kind: advocacy, type: feed, url: "https://newsletter.safe.ai/feed" }
+- { id: cesia, publisher: CeSIA, kind: advocacy, type: sitemap, url: "https://cesia.org/sitemap.xml", paths: ["/en/publications/"] }
+- { id: edri, publisher: EDRi, kind: advocacy, type: feed, url: "https://edri.org/feed/" }
+
+- { id: cepa, publisher: CEPA, kind: analysis, type: feed, url: "https://cepa.org/feed/" }
+- { id: fpf, publisher: Future of Privacy Forum, kind: analysis, type: feed, url: "https://fpf.org/feed/" }
+- { id: tech-policy-press, publisher: Tech Policy Press, kind: analysis, type: feed, url: "https://www.techpolicy.press/rss/feed.xml" }
+
+- { id: ars-technica, publisher: Ars Technica, kind: press, type: feed, url: "https://arstechnica.com/ai/feed/" }
+- { id: technology-review, publisher: MIT Technology Review, kind: press, type: feed, url: "https://www.technologyreview.com/topic/artificial-intelligence/feed/" }
+- { id: the-verge, publisher: The Verge, kind: press, type: feed, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+- { id: guardian, publisher: The Guardian, kind: press, type: feed, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss" }
+- { id: transformer, publisher: Transformer, kind: press, type: feed, url: "https://www.transformernews.ai/feed" }
