@@ -17,6 +17,7 @@ export type Result = {
 const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0);
 const share = (part: number, whole: number): string => (whole ? `${Math.round((100 * part) / whole)}%` : 'none');
 const isVoiceProblem = (problem: string): boolean => /^(Contrast by denial|Question answered|Hype|Says why)/.test(problem);
+const isUnsupported = (problem: string): boolean => problem.startsWith('Goes beyond');
 
 export function scoreModel(results: Result[]): Record<string, string | number> {
   const accepted = sum(results.map(({ claims }) => claims.accepted.length));
@@ -35,6 +36,8 @@ export function scoreModel(results: Result[]): Record<string, string | number> {
     'Cards clean after one rewrite': share(clean(final), final.length),
     'Stories with 3 or more clean cards': share(results.filter(({ draft }) => clean(draft.final) >= 3).length, results.length),
     'Cards breaking a voice rule': share(first.filter(({ problems }) => problems.some(isVoiceProblem)).length, first.length),
+    'Cards with an unsupported sentence, first draft': share(first.filter(({ problems }) => problems.some(isUnsupported)).length, first.length),
+    'Cards with an unsupported sentence, final': share(final.filter(({ problems }) => problems.some(isUnsupported)).length, final.length),
     'Valid JSON on the first try': share(replies.filter((reply) => reply.valid).length, replies.length),
     'Minutes per story, median': Math.round([...minutes].sort((a, b) => a - b)[Math.floor(minutes.length / 2)] ?? 0),
     'Minutes per story, slowest': Math.round(Math.max(0, ...minutes)),
@@ -45,6 +48,7 @@ export function scoreModel(results: Result[]): Record<string, string | number> {
 export async function loadResults(folder: string): Promise<Map<string, Result[]>> {
   const byModel = new Map<string, Result[]>();
   for (const path of new Glob('**/*.json').scanSync(folder)) {
+    if (path.endsWith('support-check.json')) continue;
     const result = (await Bun.file(`${folder}/${path}`).json()) as Result;
     byModel.set(result.model, [...(byModel.get(result.model) ?? []), result]);
   }

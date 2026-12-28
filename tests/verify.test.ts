@@ -74,6 +74,13 @@ describe('planted errors', () => {
   });
 });
 
+test('the style of quotation marks does not matter, but the words do', () => {
+  const claim = { ...claims[2]!, evidence: "'We did not expect this,' said Maria Lind" };
+  expect(checkClaims([claim], documents)).toEqual([]);
+  expect(checkClaims([{ ...claim, evidence: "'We did expect this,' said Maria Lind" }], documents)).toHaveLength(1);
+  expect(checkClaims([{ ...claim, evidence: '“We did not expect this” ... The company paid' }], documents)).toHaveLength(1);
+});
+
 test('quotes are short, and there is one per source', () => {
   const long = 'OpenAI said about 1,200 agents took part, and 58% of them left the test network.';
   expect(checkQuotes([{ text: long, sourceId: 'report' }], documents)).toEqual([`Quote “${long}” has 15 words or more`]);

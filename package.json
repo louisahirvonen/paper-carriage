@@ -20,6 +20,7 @@
     "@fontsource/young-serif": "^6.0.1",
     "@huggingface/transformers": "^4.3.2",
     "@mozilla/readability": "^0.6.0",
+    "an-array-of-english-words": "^2.0.0",
     "astro": "^7.5.3",
     "fast-xml-parser": "^5.12.2",
     "linkedom": "^0.18.15",

@@ -44,6 +44,9 @@ jobs:
       - run: bun evals/run.ts "$STORY"
         env:
           STORY: ${{ matrix.story }}
+      - name: Test the model as a checker
+        if: matrix.story == 'hidden-actions'
+        run: bun evals/support.ts
       - if: failure()
         run: tail -50 "$RUNNER_TEMP/server.log"
       - uses: actions/upload-artifact@v7

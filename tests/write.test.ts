@@ -3,6 +3,10 @@ import type { Ask } from '../pipeline/model';
 import type { Documents } from '../pipeline/verify/claims';
 import { writeDraft } from '../pipeline/write/draft';
 import { extractClaims } from '../pipeline/write/extract';
+import { sentenceCase } from '../pipeline/verify/copy';
+import { headingWords } from '../pipeline/verify/headingWords';
+import { findUnsupported } from '../pipeline/verify/support';
+import { closestExcerpt } from '../pipeline/verify/text';
 import { trimDocument } from '../pipeline/write/trim';
 import { loadStories } from '../evals/stories';
 
@@ -32,9 +36,43 @@ test('claims without real evidence are rejected', async () => {
   expect(rejected).toHaveLength(1);
 });
 
+const verdicts = (...supported: boolean[]) => ({ verdicts: supported.map((value) => ({ added: value ? '' : 'a cause', supported: value })) });
+
 test('a draft with problems is rewritten once', async () => {
   const wrong = card('The agency found nine faults.');
-  const { first, final } = await writeDraft(replying([{ cards: [good, good, wrong] }, { cards: [good, good, good] }]), 'Topic', [claim], new Set());
+  const allSupported = verdicts(true, true, true, true, true, true);
+  const replies = [{ cards: [good, good, wrong] }, allSupported, { cards: [good, good, good] }, allSupported];
+  const { first, final } = await writeDraft(replying(replies), 'Topic', [claim], new Set());
   expect(first.map(({ problems }) => problems.length)).toEqual([0, 0, 1]);
   expect(final.every(({ problems }) => problems.length === 0)).toBe(true);
+});
+
+test('a sentence that goes beyond its claims is reported on its own card', async () => {
+  const passages = [{ sentences: ['Three faults were found.'], claims: [claim.text] }, { sentences: ['Three faults.', 'Haste caused them.'], claims: [claim.text] }];
+  expect(await findUnsupported(replying([verdicts(true, true, false)]), passages)).toEqual([[], ['Goes beyond its claims: “Haste caused them.” (a cause)']]);
+  expect(findUnsupported(replying([verdicts(true, true)]), passages)).rejects.toThrow();
+});
+
+test('long evidence is checked whole and stored short', async () => {
+  const sentence = `${'Some opening words come first here. '.repeat(5)}The agency found three faults on 4 May.`;
+  const long: Documents = new Map([['report', { text: sentence, publishedAt: null }]]);
+  const { accepted } = await extractClaims(replying([{ claims: [{ text: claim.text, evidence: sentence }] }]), 'Topic', long);
+  expect(accepted[0]!.evidence.split(' ')).toHaveLength(25);
+  expect(accepted[0]!.evidence).toContain('The agency found three faults');
+  const altered = await extractClaims(replying([{ claims: [{ text: claim.text, evidence: sentence.replace('4 May', '5 May') }] }]), 'Topic', long);
+  expect(altered.accepted).toEqual([]);
+  expect(closestExcerpt('Three faults.', claim.text, 25)).toBe('Three faults.');
+});
+
+test('title case is undone without hiding a name', () => {
+  const ordinary = new Set(['monitor', 'performance', 'act', 'review']);
+  expect(sentenceCase('Monitor Performance Review', '', ordinary)).toBe('Monitor performance review');
+  expect(sentenceCase('The AI Act Review', 'The AI Act applies.', ordinary)).toBe('The AI Act review');
+  expect(sentenceCase('Review by Erik Berg', '', ordinary)).toBe('Review by Erik Berg');
+});
+
+test('a name in the story stays a name in a heading, even when it is also a word', () => {
+  const words = headingWords(['The agency questioned Anthropic about its test.'], new Set());
+  expect(words.has('evolution')).toBe(true);
+  expect(words.has('anthropic')).toBe(false);
 });
