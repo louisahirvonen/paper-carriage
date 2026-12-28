@@ -14,7 +14,10 @@
     "release": "bun pipeline/commands/release.ts",
     "backtest": "bun pipeline/commands/backtest.ts",
     "sources:check": "bun pipeline/commands/checkSources.ts",
-    "ideas": "bun pipeline/commands/ideas.ts"
+    "ideas": "bun pipeline/commands/ideas.ts",
+    "read": "bun pipeline/commands/read.ts",
+    "draft:check": "bun pipeline/commands/checkDraft.ts",
+    "drafts": "git -C drafts pull --ff-only && astro dev --mode drafts --port 4322"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",

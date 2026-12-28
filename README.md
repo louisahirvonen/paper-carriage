@@ -23,6 +23,7 @@ bun run dev
 | `runs/` | What each daily run found and chose |
 | `memory/` | Headlines and links of relevant items, kept to spot long-running questions |
 | `ideas/` | Unchecked parallels suggested by a model |
+| `writer/` | Instructions for the scheduled writer |
 | `pipeline/` | The daily pipeline: collecting, choosing and fact checking |
 | `schema/` | The content model and its rules, shared by the site and the daily pipeline |
 | `site/components/cards/` | One component per card type |
@@ -60,6 +61,18 @@ A source in `sources.yaml` has a `kind` (official, research, company, press, adv
 
 - `supporting`: can back up a story but not lead one, such as unreviewed preprints.
 - `aggregator`: lists other publishers' articles, so each item is credited to the site it links to. Its feed gives the date an article was listed, so no publication date is recorded.
+
+## Daily drafts
+
+A scheduled task follows `writer/WRITER.md` each morning: it reads the sources behind the latest run, writes a story, checks it and has it read by someone who sees only the text. Drafts are saved in a separate private repository. Nothing in it is published from here.
+
+To read them in the site's design, clone that repository once into `drafts/` and run `bun run drafts`.
+
+| Command | What it does |
+|---|---|
+| `bun run read <url>` | Saves the text of a page in a temporary folder |
+| `bun run draft:check <file>` | Reads every source again and compares the story with it. `--text` prints only the words |
+| `bun run drafts` | Fetches the newest drafts and opens them locally |
 
 ## Add a story
 

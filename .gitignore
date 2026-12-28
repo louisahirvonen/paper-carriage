@@ -6,3 +6,4 @@ dist/
 .claude/
 .cache
 evals/output
+drafts/
