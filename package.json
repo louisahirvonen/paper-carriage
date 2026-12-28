@@ -17,7 +17,7 @@
     "ideas": "bun pipeline/commands/ideas.ts",
     "read": "bun pipeline/commands/read.ts",
     "draft:check": "bun pipeline/commands/checkDraft.ts",
-    "drafts": "git -C drafts pull --ff-only && astro dev --mode drafts --port 4322"
+    "drafts": "git -C drafts pull --ff-only && astro build --mode drafts --outDir .cache/drafts && astro preview --outDir .cache/drafts --port 4323 --open"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
