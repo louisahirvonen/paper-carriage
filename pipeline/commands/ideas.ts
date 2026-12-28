@@ -4,10 +4,10 @@ import { suggestIdeas } from '../deepDive/suggest';
 import { findReference, readArticle } from '../deepDive/wikipedia';
 import { editionFor } from '../edition';
 import { loadMemory } from '../memory';
-import { createModel } from '../model';
+import { createModel, localServer } from '../model';
 import { escapeMarkdown, summarise } from './summary';
 
-const { MODEL_URL: url = 'http://127.0.0.1:8080', MODEL_NAME: model = 'unnamed' } = process.env;
+const { MODEL_URL: url, MODEL_NAME: model = 'unnamed' } = process.env;
 
 type Parallel = Idea['parallels'][number];
 
@@ -26,7 +26,7 @@ const describeOther = ({ parallel }: { parallel: Parallel }): string =>
 
 const edition = editionFor(new Date());
 const ideas = await suggestIdeas(await loadMemory(edition), {
-  ask: createModel(url),
+  ask: createModel(localServer(url)),
   findReference,
   readArticle,
   avoid: (await loadParallels()).map((parallel) => parallel.precedent),

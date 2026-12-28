@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises';
-import { createModel, type Reply } from '../pipeline/model';
+import { createModel, type Reply, serverFrom } from '../pipeline/model';
 import { readDocument } from '../pipeline/sources/document';
 import { findOutdated } from '../pipeline/verify/claims';
 import { ordinaryWordsIn } from '../pipeline/verify/facts';
@@ -7,7 +7,7 @@ import { writeDraft } from '../pipeline/write/draft';
 import { extractClaims, type SourceDocuments } from '../pipeline/write/extract';
 import { type EvalStory, loadStories } from './stories';
 
-const { MODEL_URL: url = 'http://127.0.0.1:8080', MODEL_NAME: model = 'unnamed' } = process.env;
+const { MODEL_NAME: model = 'unnamed' } = process.env;
 const output = 'evals/output';
 
 async function readAll(story: EvalStory): Promise<{ documents: SourceDocuments; unread: string[] }> {
@@ -27,7 +27,7 @@ const story = (await loadStories()).find(({ id }) => id === process.argv[2]);
 if (!story) throw new Error(`Unknown story: ${process.argv[2]}`);
 
 const replies: Reply[] = [];
-const ask = createModel(url, (reply) => replies.push(reply));
+const ask = createModel(serverFrom(process.env), (reply) => replies.push(reply));
 const { documents, unread } = await readAll(story);
 if (!documents.size) throw new Error(`No document could be read: ${unread.join('; ')}`);
 
