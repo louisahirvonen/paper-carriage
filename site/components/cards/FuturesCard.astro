@@ -1,0 +1,28 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'futures'>; trail: Trail };
+const { card, trail } = Astro.props;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <div class="panels is-futures">
+      {
+        card.data.futures.map((future) => (
+          <div>
+            <h3>{future.title}</h3>
+            <Prose paragraphs={future.body} />
+            <p><b>Watch for</b> {future.watchFor}</p>
+          </div>
+        ))
+      }
+    </div>
+    <Prose paragraphs={card.after} />
+  </div>
+</CardFrame>

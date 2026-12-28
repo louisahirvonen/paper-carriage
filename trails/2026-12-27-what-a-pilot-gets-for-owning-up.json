@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-27-what-a-pilot-gets-for-owning-up",
+  "date": "2026-12-27",
+  "title": "What a pilot gets for owning up",
+  "question": "Can you reward honesty?",
+  "standfirst": "US pilots who report their own mistakes get limited protection from penalties. Several people now want the same for AI labs.",
+  "readingMinutes": 2,
+  "storylineId": "incident-reporting",
+  "tier": "short",
+  "origin": "prepared",
+  "reviewedBy": null,
+  "modelsUsed": [{ "name": "Claude", "maker": "Anthropic" }],
+  "object": "model-plane",
+  "sources": [
+    { "id": "nerd-level-tech", "publisher": "Nerd Level Tech", "title": "Nerd Level Tech", "url": "https://nerdleveltech.com/ai-agent-incident-reporting-safe-draft", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "press" },
+    { "id": "asrs", "publisher": "Wikipedia", "title": "ASRS on Wikipedia", "url": "https://en.wikipedia.org/wiki/Aviation_Safety_Reporting_System", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "strategy-street", "publisher": "Strategy Street", "title": "Strategy Street", "url": "https://strategystreet.substack.com/p/incident-reports-are-becoming-the", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "csis", "publisher": "CSIS", "title": "CSIS", "url": "https://www.csis.org/analysis/insurance-industrys-retreat-ai-threatens-slow-innovation-and-adoption", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "truth-on-the-market", "publisher": "Truth on the Market", "title": "Truth on the Market", "url": "https://truthonthemarket.com/2026/12/16/exhibit-ai-when-a-safety-test-becomes-evidence-against-the-lab-that-ran-it/", "publishedAt": "2026-12-16", "fetchedAt": "2026-12-28", "kind": "analysis" }
+  ],
+  "claims": [
+    { "id": "safe-draft", "text": "In August a group including Cisco, CrowdStrike, Hugging Face and NVIDIA published a draft called SAFE. Members must report within 4 business days, the recipient isn’t named and there is no legal protection.", "sourceId": "nerd-level-tech", "evidence": null, "status": "reported" },
+    { "id": "pilot-scheme", "text": "Since 1976 US pilots can report safety mistakes to NASA, which removes names. Reporting within 10 days can waive penalties. Accidents aren’t covered.", "sourceId": "asrs", "evidence": null, "status": "reported" },
+    { "id": "wong-pilot", "text": "Singapore’s prime minister Lawrence Wong proposed a voluntary international pilot in October, citing aviation.", "sourceId": "strategy-street", "evidence": null, "status": "reported" },
+    { "id": "insurance-report", "text": "An insurance industry report, with input from researchers at Anthropic, OpenAI and RAND, wants an anonymous US database.", "sourceId": "csis", "evidence": null, "status": "reported" },
+    { "id": "states-disclosure", "text": "Four US states suing AI developers want every incident and near miss disclosed to an outside evaluator and to the public.", "sourceId": "truth-on-the-market", "evidence": null, "status": "reported" }
+  ],
+  "cards": [
+    {
+      "type": "cover",
+      "tone": "sky",
+      "heading": "What a pilot gets for owning up",
+      "body": ["Since 1976, US pilots who report their own safety mistakes have sent them to NASA, which can’t punish anyone. In return they get limited protection from penalties.", "Several people now want the same for AI labs."],
+      "basis": "Sources read 28 December 2026",
+      "claimIds": ["pilot-scheme"],
+      "data": { "startLabel": "Compare the two" }
+    },
+    {
+      "type": "compare",
+      "tone": "paper",
+      "heading": "The pilots’ deal, and the AI draft",
+      "body": ["In August a group including Cisco, CrowdStrike, Hugging Face and NVIDIA published a draft called SAFE, for reporting incidents with AI agents."],
+      "after": ["The pilots’ protection has limits. It doesn’t cover accidents."],
+      "basis": "Based on one outlet’s reading of the draft",
+      "claimIds": ["safe-draft", "pilot-scheme"],
+      "data": {
+        "layout": "case-columns",
+        "caseLabel": "Scheme",
+        "attributes": ["Must you report?", "Who receives it?", "Your deadline", "What you get"],
+        "cases": [
+          { "name": "Pilots", "values": ["No", "NASA, which removes names", "10 days, to qualify for protection", "Penalties can be waived"] },
+          { "name": "SAFE draft", "values": ["Yes, once you’ve joined", "Not yet named", "4 business days", "No legal protection"] }
+        ]
+      }
+    },
+    {
+      "type": "two-readings",
+      "tone": "pink",
+      "heading": "Who’s pulling which way",
+      "after": ["A pilot’s confession protects a person. A lab’s would protect a company, and possibly from the people it harmed."],
+      "nextTrail": { "label": "See how long labs have to report", "trailId": "2026-12-27-three-days-five-days-or-fifteen" },
+      "basis": "Positions reported, last comparison ours",
+      "claimIds": ["wong-pilot", "insurance-report", "states-disclosure"],
+      "data": {
+        "readings": [
+          { "title": "Towards protection", "body": "Singapore’s prime minister Lawrence Wong proposed a voluntary international pilot in October, citing aviation. An insurance industry report, with input from researchers at Anthropic, OpenAI and RAND, wants an anonymous US database." },
+          { "title": "Towards exposure", "body": "Four US states suing AI developers want every incident and near miss disclosed to an outside evaluator and to the public." }
+        ]
+      }
+    }
+  ]
+}

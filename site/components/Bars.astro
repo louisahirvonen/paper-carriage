@@ -1,0 +1,21 @@
+---
+import type { BarItem } from '../../schema/cards';
+import { markColours } from '../lib/colours';
+import { formatNumber } from '../lib/guess';
+
+type Props = { items: BarItem[]; unit: string; title?: string | undefined };
+const { items, unit, title } = Astro.props;
+const largest = Math.max(...items.map((item) => item.value));
+---
+
+<div class="bars" role="group" aria-label={title ?? `Values in ${unit}`}>
+  {title && <b>{title}</b>}
+  {
+    items.map((item) => (
+      <div class="bar">
+        <span>{item.label}</span>
+        <i style={`--length:${(item.value / largest) * 80}%;--bar:${markColours[item.mark]}`}>{formatNumber(item.value)}</i>
+      </div>
+    ))
+  }
+</div>

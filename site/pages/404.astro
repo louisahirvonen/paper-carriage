@@ -1,0 +1,8 @@
+---
+import Page from '../layouts/Page.astro';
+import { path } from '../lib/paths';
+---
+
+<Page title="No such carriage" description="This page doesn’t exist.">
+  <p>This page doesn’t exist. <a href={path('/#shelf')}>The shelf</a> lists everything that does.</p>
+</Page>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" aria-label="A closed box with a small doorway cut in its side. A trail of dots leads out of it towards a lit building.">
+<path d="M0 330H480V420H0z" fill="#c93315"/>
+<path d="M330 330V120l70-34 70 34v210z" fill="#1c1413"/>
+<path d="M400 86l70 34v210h-70z" fill="#3a2623"/>
+<g fill="#ffd94d">
+<path d="M346 146h16v20h-16zM374 146h16v20h-16zM346 186h16v20h-16zM374 226h16v20h-16zM346 266h16v20h-16zM414 146h16v20h-16zM442 186h16v20h-16zM414 226h16v20h-16zM442 266h16v20h-16z"/>
+</g>
+<path d="M388 330v-40h24v40z" fill="#fff"/>
+<path d="M30 180l100-44 110 44v164l-110 40-100-40z" fill="#8f200b"/>
+<path d="M30 180l100 44v160l-100-40z" fill="#ffc4d6"/>
+<path d="M130 224l110-44v164l-110 40z" fill="#fff"/>
+<path d="M30 180l100-44 110 44-110 44z" fill="#ffe3ec"/>
+<path d="M168 370v-52q17-24 34-14v54z" fill="#1c1413"/>
+<g fill="#fff">
+<circle cx="212.0" cy="364.0" r="4.5"/>
+<circle cx="227.2" cy="355.9" r="4.5"/>
+<circle cx="242.3" cy="348.3" r="4.5"/>
+<circle cx="257.5" cy="341.6" r="4.5"/>
+<circle cx="272.7" cy="336.2" r="4.5"/>
+<circle cx="287.8" cy="332.2" r="4.5"/>
+<circle cx="303.0" cy="330.0" r="4.5"/>
+<circle cx="318.2" cy="329.5" r="4.5"/>
+<circle cx="333.3" cy="330.8" r="4.5"/>
+<circle cx="348.5" cy="333.6" r="4.5"/>
+<circle cx="363.7" cy="337.6" r="4.5"/>
+<circle cx="378.8" cy="342.6" r="4.5"/>
+<circle cx="394.0" cy="348.0" r="4.5"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+---
+import type { Card } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import { trailPath } from '../../lib/paths';
+import SourceLinks from '../text/SourceLinks.astro';
+import PaperLink from '../PaperLink.astro';
+import Question from './Question.astro';
+
+type Props = { card: Card; trail: Trail; split?: boolean };
+const { card, trail, split = false } = Astro.props;
+const papers = trail.papers.filter((paper) => card.paperIds.includes(paper.id));
+const questions = trail.questions.filter((question) => card.questionIds.includes(question.id));
+const isCover = card.type === 'cover';
+---
+
+<section class:list={['card', `tone-${card.tone}`]} data-card>
+  <div class="card-inner">
+    <div class:list={['card-main', { 'is-split': split }]}>
+      <slot />
+      {card.conflict && <p class="conflict"><b>Conflict of interest:</b> {card.conflict}</p>}
+      {card.nextTrail && <p><a class="button is-solid" href={trailPath(card.nextTrail.trailId)}>{card.nextTrail.label}</a></p>}
+      {papers.length > 0 && <div>{papers.map((paper) => <PaperLink paper={paper} href={`#paper-${paper.id}`} />)}</div>}
+      {questions.map((question) => <Question question={question} trail={trail} />)}
+    </div>
+    <footer class="card-sources">
+      <b>{card.basis}</b>
+      {!isCover && <SourceLinks trail={trail} claimIds={card.claimIds} showKind />}
+    </footer>
+  </div>
+</section>

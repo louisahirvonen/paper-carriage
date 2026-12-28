@@ -1,0 +1,26 @@
+<script is:inline>
+  {
+    const times = ['sunrise', 'day', 'sunset', 'night'];
+    const root = document.documentElement;
+    const byClock = () => {
+      const hour = new Date().getHours();
+      return hour >= 5 && hour < 9 ? 'sunrise' : hour >= 9 && hour < 16 ? 'day' : hour >= 16 && hour < 20 ? 'sunset' : 'night';
+    };
+    let chosen = null;
+    try {
+      chosen = sessionStorage.getItem('time-of-day');
+    } catch {}
+    if (!times.includes(chosen)) chosen = null;
+    const paint = () => (root.dataset.time = chosen ?? byClock());
+    paint();
+    setInterval(paint, 60000);
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-next-time]')) return;
+      chosen = times[(times.indexOf(root.dataset.time) + 1) % times.length];
+      try {
+        sessionStorage.setItem('time-of-day', chosen);
+      } catch {}
+      paint();
+    });
+  }
+</script>

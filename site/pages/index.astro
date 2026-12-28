@@ -1,0 +1,23 @@
+---
+import Carriage from '../components/carriage/Carriage.astro';
+import Shelf from '../components/Shelf.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Base from '../layouts/Base.astro';
+import { library } from '../lib/content';
+import { siteName } from '../lib/site';
+
+const newest = library.editions[0];
+if (!newest) throw new Error('There are no days to show');
+---
+
+<Base title={siteName} description="Interactive stories about AI regulation and AI safety, built from primary documents.">
+  <Carriage edition={newest} />
+  <Shelf />
+  <SiteFooter />
+</Base>
+<script>
+  import { startProgress } from '../client/progress';
+  import { startShelf } from '../client/shelf';
+  startProgress();
+  startShelf();
+</script>

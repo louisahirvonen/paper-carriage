@@ -1,0 +1,84 @@
+---
+import { wallColour } from '../../lib/colours';
+import { library, paperCount } from '../../lib/content';
+import { longDate, weekday } from '../../lib/format';
+import { editionPath, path, trailPath } from '../../lib/paths';
+import { siteName } from '../../lib/site';
+import type { Edition } from '../../../schema/library';
+import ObjectArt from '../ObjectArt.astro';
+import Sky from './Sky.astro';
+import TimeOfDay from './TimeOfDay.astro';
+import '../../styles/scenery.css';
+import '../../styles/carriage.css';
+
+type Props = { edition: Edition };
+const { edition } = Astro.props;
+const { editions, trails } = library;
+const position = editions.indexOf(edition);
+const newest = editions[0];
+const previous = editions[position + 1];
+const following = editions[position - 1];
+const places = ['on-table', 'on-rack', 'on-table-far'];
+const suggestions = trails.slice(0, 10);
+---
+
+<TimeOfDay />
+<script is:inline>
+  if (document.referrer.startsWith(location.origin)) document.documentElement.dataset.arriving = '';
+</script>
+<main class="carriage" style={`--wall-colour:${wallColour(edition.date)}`} data-story-count={edition.trails.length}>
+  <div class="rack"></div>
+  <button class="window" type="button" data-next-time aria-label="Look at another time of day"><Sky /></button>
+  <div class="lamplight"></div>
+  <div class="floor"></div>
+  <div class="table"></div>
+  <svg class="seat" viewBox="0 0 380 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40q0-40 40-40h230q40 0 40 40v220H0z" fill="#7fbdf0"></path>
+    <path d="M0 170h350q30 0 30 34v56H0z" fill="#2f7fc4"></path>
+    <path d="M100 0h8v170h-8zM204 0h8v170h-8z" fill="#5aa3df"></path>
+  </svg>
+
+  <header class="carriage-title">
+    <h1>{siteName}</h1>
+    <p class="carriage-date"><span data-today={edition.date} hidden>Today, </span>{longDate(edition.date)}</p>
+    <p class="main-point">{edition.mainPoint}</p>
+  </header>
+
+  {
+    edition.trails.map((trail, index) => (
+      <a class={`object ${places[index]}`} href={trailPath(trail.id)} data-trail={trail.id} data-cards={trail.cards.length}>
+        <ObjectArt id={trail.object} />
+        <span class="tag">
+          <b>{trail.title}</b>
+          {trail.readingMinutes} minutes. <span data-status />
+        </span>
+      </a>
+    ))
+  }
+  {
+    edition === newest && (
+      <a class="object on-seat" href="#papers">
+        <ObjectArt id="papers" />
+        <span class="tag"><b>Papers</b><span data-papers-picked>0</span> of {paperCount} picked up</span>
+      </a>
+    )
+  }
+  {
+    edition.quiet && (
+      <div class="quiet-note" data-suggestions>
+        We checked the sources and nothing was worth your time.
+        {suggestions.map((trail, index) => (
+          <a href={trailPath(trail.id)} data-suggest={trail.id} hidden={index > 0}>Read “{trail.title}” instead</a>
+        ))}
+        <span data-nothing-left hidden>Enjoy the view.</span>
+      </div>
+    )
+  }
+
+  <nav class="doors" aria-label="Carriages">
+    <a class="button is-solid" href={path(`/train/#${edition.date}`)}>See the whole train</a>
+    {previous && <a class="button" href={editionPath(previous, newest)}>Back to {weekday(previous.date)}</a>}
+    {following && <a class="button" href={editionPath(following, newest)}>On to {weekday(following.date)}</a>}
+    <a class="button" href={edition === newest ? '#shelf' : path('/#shelf')}>The shelf</a>
+  </nav>
+</main>

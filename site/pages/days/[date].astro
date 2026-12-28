@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { Edition } from '../../../schema/library';
+import Carriage from '../../components/carriage/Carriage.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Base from '../../layouts/Base.astro';
+import { library } from '../../lib/content';
+import { longDate } from '../../lib/format';
+
+export const getStaticPaths = (() =>
+  library.editions.map((edition) => ({ params: { date: edition.date }, props: { edition } }))) satisfies GetStaticPaths;
+
+type Props = { edition: Edition };
+const { edition } = Astro.props;
+---
+
+<Base title={longDate(edition.date)} description={edition.mainPoint}>
+  <Carriage edition={edition} />
+  <SiteFooter />
+</Base>
+<script>
+  import { startProgress } from '../../client/progress';
+  startProgress();
+</script>

@@ -1,0 +1,35 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'dots'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { total, description, stages } = card.data;
+---
+
+<CardFrame card={card} trail={trail} split>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <Quote quote={card.quote} />
+  </div>
+  <div data-tabs data-dot-stages={JSON.stringify({ total, stages: stages.map((stage) => stage.groups) })}>
+    <div class="tabs needs-script">
+      {stages.map((stage) => <button class="button" type="button" data-tab aria-pressed="false">{stage.label}</button>)}
+    </div>
+    <canvas class="stage-dots needs-script" role="img" aria-label={description}></canvas>
+    <div class="stage-captions" aria-live="polite">
+      {
+        stages.map((stage) => (
+          <p data-tab-panel>
+            <b class="without-script">{stage.label}. </b>
+            {stage.caption}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</CardFrame>

@@ -1,0 +1,34 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Bars from '../Bars.astro';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'bars'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { items, unit, stats } = card.data;
+const isSplit = stats.length > 0;
+---
+
+<CardFrame card={card} trail={trail} split={isSplit}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <Quote quote={card.quote} />
+  </div>
+  <div class:list={{ 'single-chart': !isSplit }}>
+    <Bars items={items} unit={unit} />
+    {
+      isSplit && (
+        <div class="stats">
+          {stats.map((stat) => (
+            <div><b>{stat.value}</b>{stat.label}</div>
+          ))}
+        </div>
+      )
+    }
+    <div class="after-chart"><Prose paragraphs={card.after} /></div>
+  </div>
+</CardFrame>

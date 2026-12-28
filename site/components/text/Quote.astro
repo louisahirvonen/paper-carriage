@@ -1,0 +1,14 @@
+---
+type Props = { quote: { lead?: string | undefined; text: string; by?: string | undefined } | undefined };
+const { quote } = Astro.props;
+---
+
+{
+  quote && (
+    <>
+      {quote.lead && <p>{quote.lead}</p>}
+      <p class="quote"><q>{quote.text}</q></p>
+      {quote.by && <p class="quote-by">{quote.by}</p>}
+    </>
+  )
+}

@@ -1,0 +1,25 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import { profileSource } from '../../lib/profile';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'profile'>; trail: Trail };
+const { card, trail } = Astro.props;
+const guessCard = trail.cards.find((item) => item.type === 'guess');
+const guess = guessCard ? { unit: guessCard.data.unit, answerLabel: guessCard.data.answerLabel } : null;
+const data = JSON.stringify({ ...profileSource(trail), guess }).replaceAll('<', '\\u003c');
+---
+
+<CardFrame card={card} trail={trail} split>
+  <div class="split-pair is-top" data-profile>
+    <script is:inline type="application/json" data-profile-data set:html={data} />
+    <div>
+      <h2>{card.heading}</h2>
+      <div data-stance>
+        <p class="without-script">This page describes where you lean from your answers. It needs JavaScript, and nothing leaves your browser.</p>
+      </div>
+    </div>
+    <div data-recap></div>
+  </div>
+</CardFrame>

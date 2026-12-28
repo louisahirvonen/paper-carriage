@@ -1,0 +1,33 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import RichText from '../text/RichText.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'lanes'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { lanes, events } = card.data;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <div class="lane-headings" aria-hidden="true"><b>{lanes[0]}</b><b>{lanes[1]}</b></div>
+    <ol class="lanes">
+      {
+        events.map((event) => (
+          <li>
+            <b>{event.date}</b>
+            <div class={`lane is-${event.lane}`}>
+              {event.lane !== 'both' && <span class="lane-name">{lanes[event.lane === 'first' ? 0 : 1]}: </span>}
+              <RichText text={event.text} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <Prose paragraphs={card.after} />
+  </div>
+</CardFrame>

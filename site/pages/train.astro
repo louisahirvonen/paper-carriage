@@ -1,0 +1,43 @@
+---
+import engine from '../art/engine.svg?raw';
+import Sky from '../components/carriage/Sky.astro';
+import TimeOfDay from '../components/carriage/TimeOfDay.astro';
+import TrainCar from '../components/carriage/TrainCar.astro';
+import Base from '../layouts/Base.astro';
+import { library } from '../lib/content';
+import { path } from '../lib/paths';
+import '../styles/scenery.css';
+import '../styles/train.css';
+
+const visibleDays = 14;
+const editions = library.editions.slice(0, visibleDays);
+const hasOlder = library.editions.length > editions.length;
+---
+
+<Base title="The whole train" description="Each carriage is a day of stories about AI regulation and AI safety.">
+  <TimeOfDay />
+  <main class="train">
+    <Sky />
+    <header>
+      <h1>The whole train</h1>
+      <p>Each carriage is a day. Lit windows are stories you haven’t read.</p>
+      <a class="button is-solid" href={path('/')} data-seat>Back to your seat</a>
+    </header>
+    <div class="cars" tabindex="0" role="region" aria-label="Carriages, newest first">
+      <div class="engine"><Fragment set:html={engine} /></div>
+      {editions.map((edition) => <TrainCar edition={edition} />)}
+      <div class="older">
+        {hasOlder ? <a href={path('/#shelf')}>Older days are on the shelf</a> : 'Each new day adds a carriage at the front.'}
+      </div>
+    </div>
+  </main>
+</Base>
+<script>
+  import { startProgress } from '../client/progress';
+  startProgress();
+  const carriage = document.getElementById(location.hash.slice(1));
+  if (carriage instanceof HTMLAnchorElement) {
+    carriage.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+    document.querySelector<HTMLAnchorElement>('[data-seat]')!.href = carriage.href;
+  }
+</script>

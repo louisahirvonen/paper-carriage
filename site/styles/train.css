@@ -1,0 +1,29 @@
+.train { position: relative; height: max(100%, 680px); overflow: clip; }
+.train > .sky, .cars { animation: zoom-out 0.6s ease-out; }
+@keyframes zoom-out { from { transform: scale(1.7); } }
+.train .hills { height: 62%; width: max(200%, 1700px); }
+.train .stars { top: 26%; height: 60%; }
+.train header { position: absolute; z-index: 2; left: var(--edge); right: 18px; top: 28px; color: var(--on-sky); }
+.train h1 { font-size: clamp(32px, 4.8vw, 46px); margin-bottom: 6px; }
+.train header p { margin-bottom: 12px; }
+.train header .button { border-color: #fff; }
+
+.cars { position: absolute; inset: auto 0 0; display: flex; flex-direction: row-reverse; align-items: flex-end; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--edge) 34px; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 20px) / 100% 16px no-repeat; }
+.cars > * { flex: none; scroll-snap-align: center; position: relative; }
+.car { width: clamp(270px, 27vw, 350px); padding: 0 5px; color: var(--ink); text-decoration: none; }
+.car-body { display: block; width: 100%; transition: transform 0.2s; }
+.car:hover .car-body { transform: translateY(-5px); }
+.car:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.car-window { fill: #3a2a27; }
+[data-trail] .car-window { fill: #fff0b8; }
+[data-progress]:not([data-progress='unread']) .car-window { fill: #ffe3ec; }
+.car-caption { display: block; position: relative; background: #fff; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.35; }
+.car-caption::after { content: ''; position: absolute; left: 34px; bottom: -12px; border: 12px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.car-caption b { display: block; font: 400 22px/1.15 var(--serif); margin: 3px 0 6px; }
+.engine { width: clamp(120px, 15vw, 190px); }
+.engine svg { display: block; transform: scaleX(-1); }
+.older { width: 190px; margin: 0 14px 60px 0; padding: 12px 14px; background: var(--ink); color: #fff; font-size: 15px; }
+.older a { color: inherit; }
+@media (max-width: 760px) {
+  .car { width: 76vw; }
+}

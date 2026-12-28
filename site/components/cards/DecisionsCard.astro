@@ -1,0 +1,31 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'decisions'>; trail: Trail };
+const { card, trail } = Astro.props;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div data-decisions>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <ol class="decisions">
+      {
+        card.data.decisions.map((decision) => (
+          <li>
+            <div class="decision"><b>{decision.date}</b>{decision.text}</div>
+            <i />
+            <button type="button" data-choice data-date={decision.date} data-remark={decision.remark} aria-pressed="false">
+              {decision.alternative}
+              <small data-yours hidden>Your choice</small>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="decision-summary" data-summary aria-live="polite"></p>
+  </div>
+</CardFrame>

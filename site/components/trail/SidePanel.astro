@@ -1,0 +1,50 @@
+---
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import SourceLinks from '../text/SourceLinks.astro';
+import '../../styles/sidePanel.css';
+
+type Props = { trail: Trail };
+const { trail } = Astro.props;
+---
+
+<dialog class="side-panel" data-side-panel>
+  <div class="side-panel-inner">
+    <div class="side-panel-top needs-script">
+      <div class="crumbs" data-crumbs></div>
+      <button class="button" type="button" data-close>Put it back</button>
+    </div>
+    {
+      trail.asides.map((aside) => (
+        <article id={`aside-${aside.id}`} data-entry data-title={aside.title}>
+          <h2>{aside.title}</h2>
+          <Prose paragraphs={aside.body} />
+          {aside.note && <p>{aside.note}</p>}
+          <p class="entry-sources">Source: <SourceLinks trail={trail} claimIds={aside.claimIds} showKind /></p>
+        </article>
+      ))
+    }
+    {
+      trail.papers.map((paper) => (
+        <article id={`paper-${paper.id}`} data-entry data-title={paper.title}>
+          <h2>{paper.title}</h2>
+          <p class="our-summary">Our summary of a real document, linked below. This isn’t the original.</p>
+          <Prose paragraphs={paper.summary} />
+          {paper.quote && <Quote quote={{ text: paper.quote }} />}
+          <details>
+            <summary>{paper.contextFold.title}</summary>
+            <Prose paragraphs={paper.contextFold.body} />
+          </details>
+          {paper.laterNote && (
+            <div class="later-note" data-unlock-at={paper.laterNote.unlockAtCard} hidden>
+              <b>Since you picked this up</b>
+              <p>{paper.laterNote.text}</p>
+            </div>
+          )}
+          <p class="entry-sources">Source: <SourceLinks trail={trail} claimIds={paper.claimIds} showKind /></p>
+        </article>
+      ))
+    }
+  </div>
+</dialog>

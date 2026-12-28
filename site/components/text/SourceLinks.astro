@@ -1,0 +1,10 @@
+---
+import type { Trail } from '../../../schema/trail';
+
+type Props = { trail: Trail; claimIds: string[]; showKind?: boolean };
+const { trail, claimIds, showKind = false } = Astro.props;
+const sourceIds = new Set(claimIds.map((id) => trail.claims.find((claim) => claim.id === id)?.sourceId));
+const sources = [...sourceIds].flatMap((id) => trail.sources.find((source) => source.id === id) ?? []);
+---
+
+{sources.map((source) => <span class="source"><a href={source.url}>{source.title}</a>{showKind && ` (${source.kind})`}</span>)}

@@ -1,0 +1,32 @@
+---
+import type { Card } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import BarsCard from '../cards/BarsCard.astro';
+import CompareCard from '../cards/CompareCard.astro';
+import CoverCard from '../cards/CoverCard.astro';
+import DecisionsCard from '../cards/DecisionsCard.astro';
+import DotsCard from '../cards/DotsCard.astro';
+import FuturesCard from '../cards/FuturesCard.astro';
+import GuessCard from '../cards/GuessCard.astro';
+import LanesCard from '../cards/LanesCard.astro';
+import NarrativeCard from '../cards/NarrativeCard.astro';
+import ProfileCard from '../cards/ProfileCard.astro';
+import TimelineCard from '../cards/TimelineCard.astro';
+import TwoReadingsCard from '../cards/TwoReadingsCard.astro';
+
+type Props = { card: Card; trail: Trail };
+const { card, trail } = Astro.props;
+---
+
+{card.type === 'cover' && <CoverCard card={card} trail={trail} />}
+{card.type === 'narrative' && <NarrativeCard card={card} trail={trail} />}
+{card.type === 'guess' && <GuessCard card={card} trail={trail} />}
+{card.type === 'dots' && <DotsCard card={card} trail={trail} />}
+{card.type === 'bars' && <BarsCard card={card} trail={trail} />}
+{card.type === 'timeline' && <TimelineCard card={card} trail={trail} />}
+{card.type === 'lanes' && <LanesCard card={card} trail={trail} />}
+{card.type === 'compare' && <CompareCard card={card} trail={trail} />}
+{card.type === 'decisions' && <DecisionsCard card={card} trail={trail} />}
+{card.type === 'two-readings' && <TwoReadingsCard card={card} trail={trail} />}
+{card.type === 'futures' && <FuturesCard card={card} trail={trail} />}
+{card.type === 'profile' && <ProfileCard card={card} trail={trail} />}

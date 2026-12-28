@@ -1,0 +1,52 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'two-readings'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { questionId, readings } = card.data;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <Quote quote={card.quote} />
+    {
+      questionId ? (
+        <>
+          <Prose paragraphs={card.after} />
+          <div data-question={questionId}>
+            <div class="readings">
+              {readings.map((reading) => (
+                <button type="button" data-option aria-pressed="false">
+                  <b>{reading.title}</b>
+                  {reading.body}
+                </button>
+              ))}
+            </div>
+            <div class="objections" aria-live="polite">
+              <p class="needs-script" data-before-answer>Pick one to see the strongest objection to it.</p>
+              {readings.map((reading) => <p data-response hidden>{reading.objection}</p>)}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="panels is-contrast">
+            {readings.map((reading) => (
+              <div>
+                <h3>{reading.title}</h3>
+                <p>{reading.body}</p>
+              </div>
+            ))}
+          </div>
+          <Prose paragraphs={card.after} />
+        </>
+      )
+    }
+  </div>
+</CardFrame>

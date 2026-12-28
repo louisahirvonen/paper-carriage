@@ -1,0 +1,46 @@
+---
+import type { Edition } from '../../../schema/library';
+import { objectArt } from '../../lib/art';
+import { wallColour } from '../../lib/colours';
+import { library } from '../../lib/content';
+import { longDate, storyCount } from '../../lib/format';
+import { editionPath } from '../../lib/paths';
+
+type Props = { edition: Edition };
+const { edition } = Astro.props;
+const windowsPerCar = 3;
+const windows = Array.from({ length: windowsPerCar }, (_, index) => ({ x: 26 + index * 106, trail: edition.trails[index] }));
+const placed = (svg: string, x: number): string =>
+  svg.replace('<svg ', `<svg x="${x + 18}" y="52" width="60" height="50" `);
+---
+
+<a class="car" id={edition.date} href={editionPath(edition, library.editions[0])}>
+  <span class="car-caption">
+    <span><span data-today={edition.date} hidden>Today, </span>{longDate(edition.date)}</span>
+    <b>{edition.mainPoint}</b>
+    <span>{storyCount(edition.trails.length)}{edition.trails.length > 0 && <span data-unread-of={edition.trails.map((trail) => trail.id).join(' ')} />}</span>
+  </span>
+  <svg class="car-body" viewBox="0 0 360 190" aria-hidden="true">
+    <path d="M8 24h344v130H8z" fill={wallColour(edition.date)}></path>
+    <path d="M0 12h360v14H0z" fill="#1c1413"></path>
+    <path d="M8 122h344v10H8z" fill="#ff5533"></path>
+    {
+      windows.map(({ x, trail }) => (
+        <g data-trail={trail?.id} data-cards={trail?.cards.length}>
+          <path d={`M${x} 42h96v66h-96z`} fill="#fff" />
+          <path class="car-window" d={`M${x + 6} 48h84v54h-84z`} />
+          {trail && <Fragment set:html={placed(objectArt(trail.object), x)} />}
+        </g>
+      ))
+    }
+    <path d="M0 154h360v10H0z" fill="#1c1413"></path>
+    {
+      [60, 104, 256, 300].map((x) => (
+        <>
+          <circle cx={x} cy="168" r="16" fill="#1c1413" />
+          <circle cx={x} cy="168" r="6" fill="#ff5533" />
+        </>
+      ))
+    }
+  </svg>
+</a>

@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import { library } from '../lib/content';
+import { siteName } from '../lib/site';
+import { path } from '../lib/paths';
+
+const models = [...new Set(library.trails.flatMap((trail) => trail.modelsUsed.map((model) => `${model.name} (${model.maker})`)))];
+const sources = [
+  ...new Map(library.trails.flatMap((trail) => trail.sources).map((source) => [source.url, source])).values(),
+].sort((a, b) => a.publisher.localeCompare(b.publisher));
+---
+
+<Page title="About" description={`How ${siteName} is made, which models and sources it uses, and what is stored.`}>
+  <p>{siteName} publishes interactive stories about AI regulation and AI safety. Each story is a trail of cards built on regulation, research or primary documents.</p>
+
+  <h2>How trails are made</h2>
+  <p>The stories here now were drafted with AI from the sources they list. Each cover says whether a person has reviewed it.</p>
+  <p>The plan is for trails to be written by AI every day without human review. Automatic trails will say so near the top.</p>
+
+  <h2>Models</h2>
+  <p>Used so far: {models.join(', ')}. When a model’s maker is part of a story, the card says so.</p>
+
+  <h2>What is stored</h2>
+  <p>What you’ve read, answered and picked up stays in your browser. There are no cookies, trackers or analytics. The site is static and hosted on GitHub Pages, which logs visitors’ IP addresses for security.</p>
+
+  <h2>Something wrong?</h2>
+  <p>Changes to published stories are listed under <a href={path('/corrections/')}>Corrections</a>.</p>
+
+  <h2>Sources</h2>
+  <p>Every document cited so far, and what kind of source it is.</p>
+  <ul>
+    {sources.map((source) => <li>{source.publisher}: <a href={source.url}>{source.title}</a> ({source.kind})</li>)}
+  </ul>
+
+  <h2>Fonts</h2>
+  <p>
+    <a href={path('/licenses/young-serif.txt')}>Young Serif</a> and <a href={path('/licenses/instrument-sans.txt')}>Instrument Sans</a>, both under the SIL Open Font License.
+  </p>
+</Page>

@@ -1,0 +1,17 @@
+---
+import type { Source } from '../../../schema/trail';
+import { parseRichText } from '../../../schema/richText';
+
+type Props = { text: string; sources?: Source[] };
+const { text, sources = [] } = Astro.props;
+---
+
+{
+  parseRichText(text).map((token) => {
+    if (token.kind === 'strong') return <b>{token.text}</b>;
+    if (token.kind === 'strike') return <s>{token.text}</s>;
+    if (token.kind === 'aside') return <a class="hole" href={`#aside-${token.id}`}>{token.text}</a>;
+    if (token.kind === 'source') return <a href={sources.find((source) => source.id === token.id)?.url}>{token.text}</a>;
+    return token.text;
+  })
+}

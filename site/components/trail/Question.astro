@@ -1,0 +1,51 @@
+---
+import type { Question, Trail } from '../../../schema/trail';
+import Bars from '../Bars.astro';
+import RichText from '../text/RichText.astro';
+import SourceLinks from '../text/SourceLinks.astro';
+
+type Props = { question: Question; trail: Trail };
+const { question, trail } = Astro.props;
+---
+
+<section class="question" data-question={question.id}>
+  <h3>{question.text}</h3>
+  <div class="options">
+    {
+      question.options.map((option) => (
+        <button type="button" data-option aria-pressed="false">
+          <span>{option.text}</span>
+          <small><span data-share /> <span data-yours hidden>Your answer</span></small>
+        </button>
+      ))
+    }
+  </div>
+  <div aria-live="polite">
+    {
+      question.options.map(({ text, inYourCorner, againstYou }) => (
+        <div data-response hidden>
+          <p class="without-script"><b>If you chose “{text}”</b></p>
+          <div class="panels is-contrast">
+            {[['In your corner', inYourCorner] as const, ['The best case against you', againstYou] as const].map(([title, argument]) => argument && (
+              <div>
+                <h4>{title}</h4>
+                <p><RichText text={argument.text} sources={trail.sources} /></p>
+                <small class="argument-sources"><SourceLinks trail={trail} claimIds={argument.claimIds} /></small>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  {
+    question.context && (
+      <div class="question-context" data-after-answer hidden>
+        <Bars {...question.context} />
+        <p class="small">
+          <SourceLinks trail={trail} claimIds={question.context.claimIds} /> {question.context.note}
+        </p>
+      </div>
+    )
+  }
+</section>

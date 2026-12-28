@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-26-nine-days-before-the-deadline",
+  "date": "2026-12-26",
+  "title": "Nine days before the deadline, it moved",
+  "question": "What happened to the AI Act’s deadlines?",
+  "standfirst": "The EU’s rules for “high-risk” AI were due on 2 August 2026. The law postponing them was published on 24 July.",
+  "readingMinutes": 2,
+  "storylineId": "ai-act-enforcement",
+  "tier": "short",
+  "origin": "prepared",
+  "reviewedBy": null,
+  "modelsUsed": [{ "name": "Claude", "maker": "Anthropic" }],
+  "object": "calendar",
+  "sources": [
+    { "id": "usercentrics", "publisher": "Usercentrics", "title": "Usercentrics", "url": "https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "gibson-dunn", "publisher": "Gibson Dunn", "title": "Gibson Dunn", "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "ai-policy-desk", "publisher": "AI Policy Desk", "title": "AI Policy Desk", "url": "https://www.aipolicydesk.com/blog/eu-digital-omnibus-ai-act-deadline-extension-2026", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "analysis" },
+    { "id": "open-future", "publisher": "Open Future", "title": "Open Future", "url": "https://openfuture.eu/blog/open-joint-letter-against-the-delaying-and-reopening-of-the-ai-act/", "publishedAt": null, "fetchedAt": "2026-12-28", "kind": "advocacy" }
+  ],
+  "claims": [
+    { "id": "delay-published", "text": "High-risk rules were due on 2 August 2026. The law postponing them was published on 24 July 2026.", "sourceId": "usercentrics", "evidence": null, "status": "reported" },
+    { "id": "new-dates", "text": "High-risk uses move to 2 December 2027 and AI in regulated products to 2 August 2028. General-purpose AI enforcement and chatbot disclosure keep 2 August 2026.", "sourceId": "gibson-dunn", "evidence": null, "status": "reported" },
+    { "id": "passage", "text": "Political agreement came on 7 May, Parliament voted on 16 June, the Council on 29 June. The same law added new bans that started in December.", "sourceId": "ai-policy-desk", "evidence": null, "status": "reported" },
+    { "id": "pragmatic", "text": "Gibson Dunn reads the delay as pragmatic, because the structures needed to apply the rules weren’t in place.", "sourceId": "gibson-dunn", "evidence": null, "status": "analysis" },
+    { "id": "joint-letter", "text": "More than 50 organisations and experts, including EDRi, BEUC and CDT Europe, urged the Commission in 2025 to apply the Act and not reopen it.", "sourceId": "open-future", "evidence": null, "status": "confirmed" }
+  ],
+  "cards": [
+    {
+      "type": "cover",
+      "tone": "red",
+      "heading": "Nine days before the deadline, it moved",
+      "body": ["The EU’s rules for “high-risk” AI, such as software that screens job applicants or scores credit, were due on 2 August 2026. The law postponing them was published on 24 July."],
+      "basis": "Sources read 28 December 2026",
+      "claimIds": ["delay-published"],
+      "data": { "startLabel": "See what moved" }
+    },
+    {
+      "type": "compare",
+      "tone": "paper",
+      "heading": "What moved, and what didn’t",
+      "after": ["It took 78 days from deal to publication: political agreement on 7 May, Parliament on 16 June, the Council on 29 June, the Official Journal on 24 July. The same law added new bans that started this month."],
+      "basis": "Adopted law, as summarised by legal and compliance firms",
+      "claimIds": ["delay-published", "new-dates", "passage"],
+      "data": {
+        "layout": "case-rows",
+        "caseLabel": "Rules for",
+        "attributes": ["Was", "Now"],
+        "cases": [
+          { "name": "High-risk uses such as hiring and credit", "values": ["~~2 Aug 2026~~", "**2 Dec 2027**"] },
+          { "name": "AI built into regulated products", "values": ["~~2 Aug 2027~~", "**2 Aug 2028**"] },
+          { "name": "Enforcement against makers of general-purpose AI", "values": ["2 Aug 2026", "Unchanged"] },
+          { "name": "Telling people when they’re talking to a chatbot", "values": ["2 Aug 2026", "Unchanged"] }
+        ]
+      }
+    },
+    {
+      "type": "two-readings",
+      "tone": "pink",
+      "heading": "Two views of the delay",
+      "after": ["What stayed on schedule is what matters for the AI labs. The powers now being used to question OpenAI and Anthropic took effect on 2 August, as first planned."],
+      "nextTrail": { "label": "See how those powers are being used", "trailId": "2026-12-28-the-test-that-left-the-lab" },
+      "basis": "Positions from both sides",
+      "claimIds": ["pragmatic", "joint-letter", "new-dates"],
+      "data": {
+        "readings": [
+          { "title": "The machinery wasn’t ready", "body": "Law firm Gibson Dunn reads the delay as pragmatic: the structures needed to apply the rules weren’t in place." },
+          { "title": "Enforce what was agreed", "body": "More than 50 organisations and experts, including EDRi, BEUC and CDT Europe, had urged the Commission in 2025 to apply the Act and not reopen it." }
+        ]
+      }
+    }
+  ]
+}

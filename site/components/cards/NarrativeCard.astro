@@ -1,0 +1,32 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'narrative'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { panels } = card.data;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    {
+      panels && (
+        <div class={`panels is-${panels.layout}`}>
+          {panels.items.map((panel) => (
+            <div>
+              <h3>{panel.title}</h3>
+              <p>{panel.body}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    <Quote quote={card.quote} />
+    <Prose paragraphs={card.after} />
+  </div>
+</CardFrame>

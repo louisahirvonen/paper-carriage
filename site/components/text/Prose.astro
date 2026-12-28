@@ -1,0 +1,7 @@
+---
+import RichText from './RichText.astro';
+
+type Props = { paragraphs: string[] };
+---
+
+{Astro.props.paragraphs.map((paragraph) => <p><RichText text={paragraph} /></p>)}

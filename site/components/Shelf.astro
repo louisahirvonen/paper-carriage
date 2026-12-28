@@ -1,0 +1,56 @@
+---
+import { library } from '../lib/content';
+import { longDate } from '../lib/format';
+import { trailPath } from '../lib/paths';
+import ObjectArt from './ObjectArt.astro';
+import PaperLink from './PaperLink.astro';
+import '../styles/shelf.css';
+
+const filters = [
+  ['all', 'All'],
+  ['unread', 'Unread'],
+  ['started', 'Half read'],
+  ['read', 'Read'],
+] as const;
+---
+
+<section class="shelf" id="shelf" data-shelf>
+  <h2>The shelf</h2>
+  <p>What each day was about, and how far you got.</p>
+  <div class="tabs needs-script">
+    {filters.map(([id, label]) => <button class="button" type="button" data-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{label}</button>)}
+  </div>
+  {
+    library.editions.map((edition) => (
+      <section class="shelf-day" data-day>
+        <h3><span>{longDate(edition.date)}</span>{edition.mainPoint}</h3>
+        {edition.quiet && <p class="shelf-quiet">No new stories. We checked and found nothing worth publishing.</p>}
+        <ul>
+          {edition.trails.map((trail) => (
+            <li data-trail={trail.id} data-cards={trail.cards.length}>
+              <a href={trailPath(trail.id)}>
+                <ObjectArt id={trail.object} />
+                <span>
+                  <b>{trail.title}</b>
+                  <small>{trail.question} {trail.readingMinutes} minutes</small>
+                  <span class="reading-bar" data-bar hidden />
+                </span>
+                <em data-status />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="shelf-quiet" data-nothing hidden>Nothing here right now.</p>
+
+  <div id="papers">
+    <h2>Papers you’ve picked up</h2>
+    <p data-papers-note="some" hidden>Open any of them again. Some change once you’ve read further.</p>
+    <p data-papers-note="none">Some trails have papers lying around in them. The ones you open are kept here.</p>
+    {library.trails.map((trail) => trail.papers.map((paper) => (
+      <PaperLink paper={paper} href={`${trailPath(trail.id)}#paper-${paper.id}`} shelfKey={`${trail.id}/${paper.id}`} />
+    )))}
+  </div>
+</section>

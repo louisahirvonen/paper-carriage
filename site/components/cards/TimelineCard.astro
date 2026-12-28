@@ -1,0 +1,33 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import RichText from '../text/RichText.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'timeline'>; trail: Trail };
+const { card, trail } = Astro.props;
+---
+
+<CardFrame card={card} trail={trail}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    <ol class="timeline">
+      {
+        card.data.events.map((event) => (
+          <li>
+            <b>{event.date}</b>
+            <div>
+              <RichText text={event.text} />
+              <small>{event.status}</small>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <Quote quote={card.quote} />
+    <Prose paragraphs={card.after} />
+  </div>
+</CardFrame>

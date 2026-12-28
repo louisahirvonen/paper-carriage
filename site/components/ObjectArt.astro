@@ -1,0 +1,8 @@
+---
+import type { ObjectId } from '../../schema/trail';
+import { objectArt } from '../lib/art';
+
+type Props = { id: ObjectId | 'papers' };
+---
+
+<Fragment set:html={objectArt(Astro.props.id)} />

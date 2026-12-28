@@ -1,0 +1,13 @@
+---
+import { fullDate } from '../lib/format';
+import { path } from '../lib/paths';
+
+const updated = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+---
+
+<footer class="site-footer">
+  <span>Last updated {fullDate(updated)}</span>
+  <a href={path('/about/')}>About</a>
+  <a href={path('/corrections/')}>Corrections</a>
+  <span>What you’ve read and answered is remembered in this browser only.</span>
+</footer>

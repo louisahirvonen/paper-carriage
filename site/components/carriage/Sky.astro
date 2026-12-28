@@ -1,0 +1,24 @@
+---
+const stars = Array.from({ length: 60 }, (_, index) => ({
+  x: (index * 197) % 800,
+  y: (index * 83) % 390,
+  radius: index % 7 === 0 ? 3.2 : index % 3 === 0 ? 2.1 : 1.3,
+}));
+---
+
+<div class="sky" aria-hidden="true">
+  <i class="sky-middle"></i>
+  <i class="sky-low"></i>
+  <i class="sun"></i>
+  <i class="moon-shadow"></i>
+  <svg class="stars" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" fill="#fff">
+    {stars.map((star) => <circle cx={star.x} cy={star.y} r={star.radius} />)}
+  </svg>
+  <svg class="hills" viewBox="0 0 1600 300" preserveAspectRatio="none">
+    <path class="hills-far" d="M0 170q100-110 210-50t190-50q110-80 220 10t180 60v160H0zM800 170q100-110 210-50t190-50q110-80 220 10t180 60v160H800z"></path>
+    <g class="hills-near">
+      <path d="M0 220q200-50 400 0t400 0v80H0zM800 220q200-50 400 0t400 0v80H800z"></path>
+      <path class="trees" d="M110 222l22-66 22 66zM160 226l16-48 16 48zM470 230l24-74 24 74zM690 216l20-60 20 60zM910 222l22-66 22 66zM960 226l16-48 16 48zM1270 230l24-74 24 74zM1490 216l20-60 20 60z"></path>
+    </g>
+  </svg>
+</div>

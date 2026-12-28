@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { Trail } from '../../../schema/trail';
+import SidePanel from '../../components/trail/SidePanel.astro';
+import TrailCard from '../../components/trail/TrailCard.astro';
+import Base from '../../layouts/Base.astro';
+import { library } from '../../lib/content';
+import { editionPath, path } from '../../lib/paths';
+import '../../styles/deck.css';
+import '../../styles/cards.css';
+
+export const getStaticPaths = (() =>
+  library.trails.map((trail) => ({ params: { id: trail.id }, props: { trail } }))) satisfies GetStaticPaths;
+
+type Props = { trail: Trail };
+const { trail } = Astro.props;
+const edition = library.editions.find((item) => item.date === trail.date)!;
+---
+
+<Base title={trail.title} description={trail.standfirst} image={path(`/trails/${trail.id}/share.png`)} bodyClass="trail">
+  <main class="deck" data-deck={trail.id} tabindex="0" aria-label="Story cards">
+    {trail.cards.map((card) => <TrailCard card={card} trail={trail} />)}
+  </main>
+  <nav class="card-nav" aria-label="Cards">
+    <a class="button" href={editionPath(edition, library.editions[0])} data-leave>Carriage</a>
+    <button class="button needs-script" type="button" data-back>Back</button>
+    <div class="segments needs-script">
+      {trail.cards.map((_, index) => <button type="button" data-segment data-go-to={index} aria-label={`Card ${index + 1} of ${trail.cards.length}`} />)}
+    </div>
+    <button class="button needs-script" type="button" data-next>Next</button>
+  </nav>
+  <SidePanel trail={trail} />
+</Base>
+<script>
+  import '../../client/trail';
+</script>

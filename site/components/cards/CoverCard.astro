@@ -1,0 +1,39 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import escape from '../../art/scenes/escape.svg?raw';
+import { minutesInWords } from '../../lib/format';
+import ObjectArt from '../ObjectArt.astro';
+import Prose from '../text/Prose.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'cover'>; trail: Trail };
+const { card, trail } = Astro.props;
+const scenes = { escape };
+const makers = trail.modelsUsed.map((model) => model.name).join(' and ');
+const byline =
+  trail.origin === 'automatic'
+    ? `Written by AI (${makers}) from the listed sources and checked automatically.`
+    : `Drafted with AI (${makers}). ${trail.reviewedBy ? `Reviewed by ${trail.reviewedBy}.` : 'Not yet reviewed by a person.'}`;
+---
+
+<CardFrame card={card} trail={trail} split>
+  <div>
+    <p>
+      <b>{trail.question}</b><br />
+      {trail.tier === 'short' ? 'A short trail' : 'A full trail'}, about {minutesInWords(trail.readingMinutes)}
+    </p>
+    <h1>{card.heading}</h1>
+    <Prose paragraphs={card.body} />
+    <p class="small">{byline}</p>
+    {trail.corrections.map((correction) => <p class="small"><b>Corrected {correction.date}:</b> {correction.text}</p>)}
+    <button class="button is-solid needs-script" type="button" data-go-to="1">{card.data.startLabel}</button>
+  </div>
+  {
+    card.data.scene ? (
+      <div class="cover-scene"><Fragment set:html={scenes[card.data.scene]} /></div>
+    ) : (
+      <div class="cover-object"><ObjectArt id={trail.object} /></div>
+    )
+  }
+</CardFrame>

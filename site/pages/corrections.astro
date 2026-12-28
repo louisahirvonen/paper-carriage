@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import { library } from '../lib/content';
+import { fullDate } from '../lib/format';
+import { trailPath } from '../lib/paths';
+
+const corrections = library.trails
+  .flatMap((trail) => trail.corrections.map((correction) => ({ ...correction, trail })))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Page title="Corrections" description="Every change made to a published story because something in it was wrong.">
+  {
+    corrections.length === 0 ? (
+      <p>Nothing has been corrected yet.</p>
+    ) : (
+      <ul>
+        {corrections.map(({ date, text, trail }) => (
+          <li>{fullDate(date)}, <a href={trailPath(trail.id)}>{trail.title}</a>: {text}</li>
+        ))}
+      </ul>
+    )
+  }
+</Page>

@@ -1,0 +1,19 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import { path } from '../lib/paths';
+import { siteName } from '../lib/site';
+import Base from './Base.astro';
+import '../styles/page.css';
+
+type Props = { title: string; description: string };
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description} bodyClass="page">
+  <main>
+    <p><a href={path('/')}>{siteName}</a></p>
+    <h1>{title}</h1>
+    <slot />
+  </main>
+  <SiteFooter />
+</Base>

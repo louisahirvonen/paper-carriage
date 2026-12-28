@@ -1,0 +1,6 @@
+.page { background: #fff; }
+.page main { max-width: 760px; margin: auto; padding: clamp(24px, 5vh, 56px) 18px; }
+.page main h2 { font-size: 30px; margin: 36px 0 10px; }
+.page main a { color: inherit; }
+.page main ul { padding-left: 20px; }
+.page main li { margin-bottom: 6px; }

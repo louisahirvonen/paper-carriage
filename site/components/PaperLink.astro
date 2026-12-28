@@ -1,0 +1,10 @@
+---
+import type { Paper } from '../../schema/trail';
+
+type Props = { paper: Paper; href: string; shelfKey?: string };
+const { paper, href, shelfKey } = Astro.props;
+---
+
+<a class="paper-link" href={href} data-paper={shelfKey} hidden={shelfKey !== undefined}>
+  <b>{paper.title}</b><span>{paper.dateline}</span>
+</a>

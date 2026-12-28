@@ -1,0 +1,76 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import Prose from '../text/Prose.astro';
+import Quote from '../text/Quote.astro';
+import RichText from '../text/RichText.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'compare'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { layout, caseLabel, attributes, cases, sidebar } = card.data;
+const byCase = layout === 'case-rows';
+const columns = byCase ? attributes : cases.map((item) => item.name);
+const rows = byCase
+  ? cases.map((item) => ({ name: item.name, values: item.values }))
+  : attributes.map((name, index) => ({ name, values: cases.map((item) => item.values[index]!) }));
+---
+
+<CardFrame card={card} trail={trail} split={layout === 'tabs' && sidebar !== undefined}>
+  <div>
+    <h2>{card.heading}</h2>
+    <Prose paragraphs={card.body} />
+    {
+      layout === 'tabs' ? (
+        <div data-tabs>
+          <div class="tabs needs-script">
+            {cases.map((item) => <button class="button" type="button" data-tab aria-pressed="false">{item.name}</button>)}
+          </div>
+          <div class="case" aria-live="polite">
+            {cases.map((item) => (
+              <div data-tab-panel>
+                <h3 class="without-script">{item.name}</h3>
+                <dl>
+                  {attributes.map((attribute, index) => (
+                    <>
+                      <dt>{attribute}</dt>
+                      <dd><RichText text={item.values[index]!} /></dd>
+                    </>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <table class="comparison">
+          <thead>
+            <tr>
+              <th scope="col">{byCase ? caseLabel : <span class="visually-hidden">{caseLabel}</span>}</th>
+              {columns.map((column) => <th scope="col">{column}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                {row.values.map((value) => <td><RichText text={value} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+    <Prose paragraphs={card.after} />
+  </div>
+  {
+    sidebar && (
+      <div>
+        <h3>{sidebar.title}</h3>
+        <Prose paragraphs={sidebar.body} />
+        <Quote quote={sidebar.quote} />
+        <Prose paragraphs={sidebar.after} />
+      </div>
+    )
+  }
+</CardFrame>

@@ -1,0 +1,41 @@
+---
+import type { CardOf } from '../../../schema/cards';
+import type { Trail } from '../../../schema/trail';
+import { formatNumber } from '../../lib/guess';
+import Bars from '../Bars.astro';
+import Prose from '../text/Prose.astro';
+import CardFrame from '../trail/CardFrame.astro';
+
+type Props = { card: CardOf<'guess'>; trail: Trail };
+const { card, trail } = Astro.props;
+const { answer, answerLabel, unit, series, dotsCaption } = card.data;
+let upTo = 0;
+const groups = series.map(({ value, mark }) => ({ upTo: (upTo += value), mark }));
+---
+
+<CardFrame card={card} trail={trail} split>
+  <div class="split-pair" data-guess={JSON.stringify({ answer, groups })}>
+    <div>
+      <h2>{card.heading}</h2>
+      <Prose paragraphs={card.body} />
+      <div class="needs-script" data-ask>
+        <output class="big-number" for="guess">1,000</output>
+        <input id="guess" type="range" min="0" max="100" value="40" aria-label={`Your guess, number of ${unit}`} />
+        <button class="button is-solid" type="button" data-submit>Show me</button>
+      </div>
+      <div data-reveal hidden aria-live="polite">
+        <p class="big-number">{answerLabel}</p>
+        <p data-verdict></p>
+        <Bars items={series} unit={unit} />
+        <div class="after-chart"><Prose paragraphs={card.after} /></div>
+      </div>
+    </div>
+    <figure class="needs-script">
+      <canvas class="guess-dots" role="img" aria-label={`${formatNumber(answer)} dots, one for each of the ${unit}`}></canvas>
+      <figcaption>
+        <span data-caption-before>Each dot will be one of the {unit}.</span>
+        <span data-caption-after hidden>{dotsCaption}</span>
+      </figcaption>
+    </figure>
+  </div>
+</CardFrame>
