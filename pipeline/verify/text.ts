@@ -3,7 +3,7 @@ export const comparable = (text: string): string =>
     .normalize('NFKC')
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/[–—]/g, '-')
+    .replace(/[\u2010-\u2015]/g, '-')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();
@@ -12,7 +12,7 @@ export const wordCount = (text: string): number => text.trim().split(/\s+/).leng
 
 const withoutQuoteMarks = (text: string): string => comparable(text).replace(/"|(?<![\p{L}\p{N}])'|'(?![\p{L}\p{N}])/gu, '');
 
-export const contains = (text: string, passage: string): boolean => withoutQuoteMarks(text).includes(withoutQuoteMarks(passage));
+export const contains = (text: string, passage: string): boolean => withoutQuoteMarks(text).includes(withoutQuoteMarks(passage).replace(/[.\u2026]+$/, ''));
 
 const wordsIn = (text: string): string[] => comparable(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 

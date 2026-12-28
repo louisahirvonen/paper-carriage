@@ -5,7 +5,7 @@ import { extractClaims, type SourceDocuments } from '../pipeline/write/extract';
 import { sentenceCase } from '../pipeline/verify/copy';
 import { headingWords } from '../pipeline/verify/headingWords';
 import { findUnsupported } from '../pipeline/verify/support';
-import { closestExcerpt } from '../pipeline/verify/text';
+import { closestExcerpt, contains } from '../pipeline/verify/text';
 import { trimDocument } from '../pipeline/write/trim';
 import { loadStories } from '../evals/stories';
 
@@ -83,4 +83,10 @@ test('a name in the story stays a name in a heading, even when it is also a word
   const words = headingWords(['The agency questioned Anthropic about its test.'], new Set());
   expect(words.has('evolution')).toBe(true);
   expect(words.has('anthropic')).toBe(false);
+});
+
+test('a quote matches despite its hyphens or a final full stop, but not different words', () => {
+  const source = 'It uses a third-party review, which began in May.';
+  expect(contains(source, 'a third\u2011party review.')).toBe(true);
+  expect(contains(source, 'a third-party audit.')).toBe(false);
 });
