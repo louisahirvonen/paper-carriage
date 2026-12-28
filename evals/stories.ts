@@ -6,7 +6,7 @@ const storySchema = z.object({
   id: slug,
   topic: text,
   tests: text,
-  documents: z.array(z.object({ id: slug, kind: z.enum(sourceKinds), publishedAt: z.iso.date().nullable(), url: z.url() })).min(1),
+  documents: z.array(z.object({ id: slug, publisher: text, kind: z.enum(sourceKinds), publishedAt: z.iso.date().nullable(), url: z.url() })).min(1),
 });
 
 export type EvalStory = z.infer<typeof storySchema>;

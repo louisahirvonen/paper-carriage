@@ -1,8 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Ask } from '../pipeline/model';
-import type { Documents } from '../pipeline/verify/claims';
 import { writeDraft } from '../pipeline/write/draft';
-import { extractClaims } from '../pipeline/write/extract';
+import { extractClaims, type SourceDocuments } from '../pipeline/write/extract';
 import { sentenceCase } from '../pipeline/verify/copy';
 import { headingWords } from '../pipeline/verify/headingWords';
 import { findUnsupported } from '../pipeline/verify/support';
@@ -11,9 +10,9 @@ import { trimDocument } from '../pipeline/write/trim';
 import { loadStories } from '../evals/stories';
 
 const replying = (replies: unknown[]): Ask => async ({ schema }) => schema.parse(replies.shift());
-const documents: Documents = new Map([['report', { text: 'The agency found three faults on 4 May.', publishedAt: null }]]);
+const documents: SourceDocuments = new Map([['report', { text: 'The agency found three faults on 4 May.', publishedAt: null, publisher: 'Agency' }]]);
 const claim = { id: 'report-1', sourceId: 'report', text: 'The agency found three faults.', evidence: 'found three faults' };
-const card = (body: string) => ({ heading: 'Three faults', body: [body], claimIds: ['report-1'] });
+const card = (body: string) => ({ heading: 'Three faults', body: [body] });
 const good = card('The agency found three faults.');
 
 test('the test set is valid', async () => {
@@ -38,24 +37,33 @@ test('claims without real evidence are rejected', async () => {
 
 const verdicts = (...supported: boolean[]) => ({ verdicts: supported.map((value) => ({ added: value ? '' : 'a cause', supported: value })) });
 
-test('a draft with problems is rewritten once', async () => {
+const plan = { opening: 'Three faults', contrast: 'None', cards: [1, 2, 3].map(() => ({ purpose: 'Purpose', claimIds: ['report-1', 'invented-9'] })) };
+const allSupported = [1, 2, 3].map(() => verdicts(true, true));
+const draft = (replies: unknown[]) => writeDraft(replying(replies), 'Topic', [claim], new Set());
+
+test('a draft is planned, written, checked and edited', async () => {
   const wrong = card('The agency found nine faults.');
-  const allSupported = verdicts(true, true, true, true, true, true);
-  const replies = [{ cards: [good, good, wrong] }, allSupported, { cards: [good, good, good] }, allSupported];
-  const { first, final } = await writeDraft(replying(replies), 'Topic', [claim], new Set());
+  const { first, final } = await draft([plan, { cards: [good, good, wrong] }, ...allSupported, { cards: [good, good, good] }, ...allSupported]);
   expect(first.map(({ problems }) => problems.length)).toEqual([0, 0, 1]);
   expect(final.every(({ problems }) => problems.length === 0)).toBe(true);
+  expect(final[0]!.card.claimIds).toEqual(['report-1']);
+});
+
+test('an edit that makes a card worse is not used', async () => {
+  const worse = card('The agency found nine faults.');
+  const { final } = await draft([plan, { cards: [good, good, good] }, ...allSupported, { cards: [good, worse, good] }, ...allSupported]);
+  expect(final.map(({ card }) => card.body[0])).toEqual([good.body[0], good.body[0], good.body[0]]);
 });
 
 test('a sentence that goes beyond its claims is reported on its own card', async () => {
   const passages = [{ sentences: ['Three faults were found.'], claims: [claim.text] }, { sentences: ['Three faults.', 'Haste caused them.'], claims: [claim.text] }];
-  expect(await findUnsupported(replying([verdicts(true, true, false)]), passages)).toEqual([[], ['Goes beyond its claims: “Haste caused them.” (a cause)']]);
-  expect(findUnsupported(replying([verdicts(true, true)]), passages)).rejects.toThrow();
+  expect(await findUnsupported(replying([verdicts(true), verdicts(true, false)]), passages)).toEqual([[], ['Goes beyond its claims: “Haste caused them.” (a cause)']]);
+  expect(findUnsupported(replying([verdicts(true), verdicts(true)]), passages)).rejects.toThrow();
 });
 
 test('long evidence is checked whole and stored short', async () => {
   const sentence = `${'Some opening words come first here. '.repeat(5)}The agency found three faults on 4 May.`;
-  const long: Documents = new Map([['report', { text: sentence, publishedAt: null }]]);
+  const long: SourceDocuments = new Map([['report', { text: sentence, publishedAt: null, publisher: 'Agency' }]]);
   const { accepted } = await extractClaims(replying([{ claims: [{ text: claim.text, evidence: sentence }] }]), 'Topic', long);
   expect(accepted[0]!.evidence.split(' ')).toHaveLength(25);
   expect(accepted[0]!.evidence).toContain('The agency found three faults');

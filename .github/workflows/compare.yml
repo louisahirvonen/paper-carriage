@@ -6,6 +6,9 @@ on:
       stories:
         description: JSON list of story ids, or empty for all
         default: ''
+      models:
+        description: JSON list of models
+        default: '["gemma", "qwen"]'
 
 permissions:
   contents: read
@@ -26,11 +29,11 @@ jobs:
   story:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        model: [gemma, qwen]
+        model: ${{ fromJSON(inputs.models) }}
         story: ${{ fromJSON(needs.list.outputs.stories) }}
     steps:
       - uses: actions/checkout@v7
@@ -48,7 +51,7 @@ jobs:
         if: matrix.story == 'hidden-actions'
         run: bun evals/support.ts
       - if: failure()
-        run: tail -50 "$RUNNER_TEMP/server.log"
+        run: tail -50 "$RUNNER_TEMP/server.log"; free -h
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.model }}-${{ matrix.story }}

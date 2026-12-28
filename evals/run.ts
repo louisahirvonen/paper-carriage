@@ -1,21 +1,21 @@
 import { mkdir } from 'node:fs/promises';
 import { createModel, type Reply } from '../pipeline/model';
 import { readDocument } from '../pipeline/sources/document';
-import { type Documents, findOutdated } from '../pipeline/verify/claims';
+import { findOutdated } from '../pipeline/verify/claims';
 import { ordinaryWordsIn } from '../pipeline/verify/facts';
 import { writeDraft } from '../pipeline/write/draft';
-import { extractClaims } from '../pipeline/write/extract';
+import { extractClaims, type SourceDocuments } from '../pipeline/write/extract';
 import { type EvalStory, loadStories } from './stories';
 
 const { MODEL_URL: url = 'http://127.0.0.1:8080', MODEL_NAME: model = 'unnamed' } = process.env;
 const output = 'evals/output';
 
-async function readAll(story: EvalStory): Promise<{ documents: Documents; unread: string[] }> {
-  const documents: Documents = new Map();
+async function readAll(story: EvalStory): Promise<{ documents: SourceDocuments; unread: string[] }> {
+  const documents: SourceDocuments = new Map();
   const unread: string[] = [];
-  for (const { id, url: address, publishedAt } of story.documents) {
+  for (const { id, publisher, url: address, publishedAt } of story.documents) {
     try {
-      documents.set(id, { text: await readDocument(address), publishedAt });
+      documents.set(id, { text: await readDocument(address), publishedAt, publisher });
     } catch (error) {
       unread.push(`${id}: ${error instanceof Error ? error.message : error}`);
     }
@@ -35,7 +35,7 @@ const claims = await extractClaims(ask, story.topic, documents);
 const outdated = findOutdated(claims.accepted, documents);
 const extractionReplies = replies.length;
 const ordinaryWords = ordinaryWordsIn([...documents.values()].map((document) => document.text));
-const draft = claims.accepted.length ? await writeDraft(ask, story.topic, claims.accepted, ordinaryWords) : { first: [], final: [] };
+const draft = claims.accepted.length ? await writeDraft(ask, story.topic, claims.accepted, ordinaryWords) : { plan: null, first: [], final: [] };
 
 await mkdir(output, { recursive: true });
 await Bun.write(

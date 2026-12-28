@@ -3,7 +3,7 @@ description: Downloads a pinned open model and serves it on port 8080
 
 inputs:
   model:
-    description: qwen or gemma
+    description: gemma, qwen, gemma-large or qwen-large
     required: true
 
 runs:
@@ -15,6 +15,7 @@ runs:
         LLAMA_VERSION: b13745
         LLAMA_SHA256: faa70f6bcc7fbe3c4682aa8a584fe9a5d77d3f43d37617eb3d7c8652f7d423a3
       run: |
+        context=16384
         case "$MODEL" in
           qwen)
             name='Qwen3.5 9B'
@@ -24,6 +25,16 @@ runs:
             name='Gemma 4 12B'
             file=unsloth/gemma-4-12b-it-GGUF/resolve/fc034cfff751157913579611efad8462ac1be606/gemma-4-12b-it-Q4_K_M.gguf
             sha256=0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42 ;;
+          gemma-large)
+            name='Gemma 4 26B'
+            file=unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
+            sha256=811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052
+            context=8192 ;;
+          qwen-large)
+            name='Qwen3.8 27B'
+            file=unsloth/Qwen3.8-27B-GGUF/resolve/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-IQ3_S.gguf
+            sha256=d847e2c1e4aa276e4b7b8e9ad7628050e61e165d49ab995407bc36677a6f3864
+            context=8192 ;;
           *) echo "Unknown model: $MODEL" >&2; exit 1 ;;
         esac
         cd "$RUNNER_TEMP"
@@ -31,6 +42,7 @@ runs:
         curl -fsSL --retry 3 -o model.gguf "https://huggingface.co/$file"
         printf '%s  %s\n' "$LLAMA_SHA256" llama.tar.gz "$sha256" model.gguf | sha256sum -c
         mkdir llama && tar -xzf llama.tar.gz -C llama --strip-components=1
-        nohup llama/llama-server -m model.gguf --host 127.0.0.1 --port 8080 -c 16384 --parallel 1 --jinja > server.log 2>&1 &
-        timeout 180 sh -c 'until curl -fs http://127.0.0.1:8080/health; do sleep 2; done'
+        nohup llama/llama-server -m model.gguf --host 127.0.0.1 --port 8080 -c "$context" --cache-ram 0 --parallel 1 --jinja > server.log 2>&1 &
+        timeout 600 sh -c 'until curl -fs http://127.0.0.1:8080/health; do sleep 2; done'
+        free -h; df -h "$RUNNER_TEMP"
         echo "MODEL_NAME=$name" >> "$GITHUB_ENV"

@@ -6,26 +6,31 @@ import { type OrdinaryWords, ordinaryWordsIn } from '../verify/facts';
 import { headingWords } from '../verify/headingWords';
 import { findUnsupported, sentencesOf } from '../verify/support';
 import { checkVoice } from '../verify/voice';
+import { type Plan, planStory } from './plan';
+import { voice } from './voice';
 
-const cardSchema = z.object({ heading: z.string().max(90), body: z.array(z.string().max(500)).min(1).max(3), claimIds: z.array(z.string()).min(1).max(8) });
-const draftSchema = z.object({ cards: z.array(cardSchema).min(3).max(5) });
+const textSchema = z.object({ heading: z.string().max(90), body: z.array(z.string().max(500)).min(1).max(3) });
 
-const voice = `Write for a smart reader who does not know this story.
-Open on a specific detail: a time, a number, a decision someone made. Say how something is known, and what is not known. Let contrast do the work. Use plain, exact words, and explain a term through what it does in the story.
-Do not state the moral or say why something matters. Do not use "It's not X, it's Y", a question followed by its answer, or a neat closing line. Do not hype or reassure.
-Rejected: "A chatbot answers. An agent acts. A bad answer is only text."
-Preferred: "The systems in this story are language models that run in a loop: read the situation, choose a command, run it, read the result, repeat."
-Rejected: "That is a ceiling, not a forecast."
-Preferred: "For each €1 billion in worldwide turnover, the ceiling is €30 million."`;
+const rules = `Use only the facts listed for a card on that card: every name, number and date must come from them. Do not calculate new figures, add background, quote anyone or mention what is missing.
+Attribute allegations, findings and company statements to whoever made them, by name. Once a card has made clear who is speaking, do not repeat it in every sentence.
+Headings are in sentence case.`;
 
-const instructions = `You write a short story as 3 to 5 cards, using only the numbered claims you are given.
-Each card has a heading in sentence case, 1 to 3 short paragraphs and the ids of every claim it uses. Every name, number and date on a card must appear in a claim listed on that card. Do not calculate new figures, add background or quote anyone. Do not write about what the claims leave out.
-Attribute allegations and company statements to whoever made them.
+const writeInstructions = `You write a short story from a plan. Write one card for each step of the plan, in order: a heading and 1 to 3 short paragraphs.
+Tell it as one story, so that each card picks up where the last one ended. Do not list the facts one after another: connect them, choose what comes first, and leave out words that carry nothing.
+${rules}
+
 ${voice}`;
 
-export type Card = z.infer<typeof cardSchema>;
+const editInstructions = `You edit a short story before it is printed. Return every card, in order.
+First fix the problems listed for a card, by removing or rewording whatever its facts do not support. Then make the prose better: merge sentences that only list facts, cut repeated attributions and filler, replace vague words with the exact detail, and make each card follow from the last. Leave a sentence alone if it already works.
+${rules}
+
+${voice}`;
+
+type CardText = z.infer<typeof textSchema>;
+export type Card = CardText & { claimIds: string[] };
 export type CheckedCard = { card: Card; problems: string[] };
-export type Draft = { first: CheckedCard[]; final: CheckedCard[] };
+export type Draft = { plan: Plan | null; first: CheckedCard[]; final: CheckedCard[] };
 
 const linkedClaims = (card: Card, claims: Map<string, Claim>): Claim[] => card.claimIds.flatMap((id) => claims.get(id) ?? []);
 
@@ -37,7 +42,6 @@ function check(card: Card, claims: Map<string, Claim>, words: Words): CheckedCar
   return {
     card: { ...card, heading },
     problems: [
-      ...card.claimIds.filter((id) => !claims.has(id)).map((id) => `Unknown claim ${id}`),
       ...checkCopy(heading, linked, words.heading),
       ...card.body.flatMap((text) => checkCopy(text, linked, words.body)),
       ...[heading, ...card.body].flatMap(checkVoice),
@@ -58,16 +62,26 @@ async function checkAll(ask: Ask, cards: Card[], claims: Map<string, Claim>, ord
 
 export async function writeDraft(ask: Ask, topic: string, claims: Claim[], ordinaryWords: OrdinaryWords): Promise<Draft> {
   const byId = new Map(claims.map((claim) => [claim.id, claim]));
-  const material = `Topic: ${topic}\n\nClaims:\n${claims.map((claim) => `${claim.id}: ${claim.text}`).join('\n')}`;
-  const write = async (request: string) =>
-    checkAll(ask, (await ask({ schema: draftSchema, instructions, material: request })).cards, byId, ordinaryWords);
+  const plan = await planStory(ask, topic, claims);
+  const schema = z.object({ cards: z.array(textSchema).length(plan.cards.length) });
+  const factsFor = (claimIds: string[]) => `Facts:\n${claimIds.map((id) => `- ${byId.get(id)!.text}`).join('\n')}`;
+  const checkCards = (cards: CardText[]) =>
+    checkAll(ask, cards.map((card, index) => ({ ...card, claimIds: plan.cards[index]!.claimIds })), byId, ordinaryWords);
 
-  const first = await write(material);
-  const failing = first.filter(({ problems }) => problems.length);
-  if (!failing.length) return { first, final: first };
-  const complaints = failing.map(({ card, problems }) => `“${card.heading}”: ${problems.join('; ')}`).join('\n');
-  const final = await write(
-    `${material}\n\nYour earlier version:\n${JSON.stringify(first.map(({ card }) => card))}\n\nFix only these problems, by linking the right claim or removing what goes beyond the claims:\n${complaints}`,
-  );
-  return { first, final };
+  const written = await ask({
+    schema,
+    instructions: writeInstructions,
+    material: `Topic: ${topic}\nOpen on: ${plan.opening}\nThe tension to follow: ${plan.contrast}\n\n${plan.cards.map(({ purpose, claimIds }, index) => `Card ${index + 1}: ${purpose}\n${factsFor(claimIds)}`).join('\n\n')}`,
+  });
+  const first = await checkCards(written.cards);
+
+  const edited = await ask({
+    schema,
+    instructions: editInstructions,
+    material: first
+      .map(({ card, problems }, index) => `Card ${index + 1}\n${factsFor(card.claimIds)}\nText:\n[${card.heading}]\n${card.body.join('\n')}\nProblems: ${problems.join('; ') || 'none'}`)
+      .join('\n\n'),
+  });
+  const second = await checkCards(edited.cards);
+  return { plan, first, final: second.map((card, index) => (card.problems.length <= first[index]!.problems.length ? card : first[index]!)) };
 }

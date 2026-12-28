@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const attempts = 2;
-const timeoutMs = 20 * 60_000;
+const timeoutMs = 60 * 60_000;
 const maximumTokens = 2_500;
 
 const replySchema = z.object({
@@ -11,11 +11,11 @@ const replySchema = z.object({
 
 export type Reply = { seconds: number; tokensRead: number; tokensWritten: number; valid: boolean };
 
-export type Ask = <Schema extends z.ZodType>(request: { schema: Schema; instructions: string; material: string }) => Promise<z.infer<Schema>>;
+export type Ask = <Schema extends z.ZodType>(request: { schema: Schema; instructions: string; material: string; temperature?: number }) => Promise<z.infer<Schema>>;
 
 export const createModel =
   (baseUrl: string, onReply: (reply: Reply) => void = () => {}): Ask =>
-  async ({ schema, instructions, material }) => {
+  async ({ schema, instructions, material, temperature = 0.7 }) => {
     let failure: unknown;
     for (let attempt = 1; attempt <= attempts; attempt++) {
       const startedAt = Date.now();
@@ -29,7 +29,7 @@ export const createModel =
             { role: 'system', content: instructions },
             { role: 'user', content: material },
           ],
-          temperature: 0.7,
+          temperature,
           max_tokens: maximumTokens,
           chat_template_kwargs: { enable_thinking: false },
           response_format: { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema: z.toJSONSchema(schema) } },
