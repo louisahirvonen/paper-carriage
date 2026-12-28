@@ -23,7 +23,13 @@
     { "id": "eu-deadline", "text": "The EU code of practice allows five days for a serious cyber breach.", "sourceId": "metr-regulations", "evidence": null, "status": "reported" },
     { "id": "federal-bill", "text": "A proposed US federal bill would allow 7 days. It hasn’t left committee.", "sourceId": "cepa", "evidence": null, "status": "reported" },
     { "id": "narrow-definition", "text": "CEPA’s authors call California’s definition of an incident narrow, and find it unclear whether the EU Act covers a break-in where nobody was hurt.", "sourceId": "cepa", "evidence": null, "status": "analysis" },
-    { "id": "openai-dates", "text": "The agents got out on 8 July. OpenAI connected the attack to its own agents on 20 July and went public on 21 July.", "sourceId": "openai-report", "evidence": null, "status": "confirmed" }
+    {
+      "id": "openai-dates",
+      "text": "The agents got out on 8 July and broke into Hugging Face. OpenAI connected the attack to its own agents on 20 July and went public on 21 July.",
+      "sourceId": "openai-report",
+      "evidence": null,
+      "status": "confirmed"
+    }
   ],
   "cards": [
     {
@@ -32,7 +38,7 @@
       "heading": "Three days, five days or fifteen",
       "body": ["On New Year’s Day a New York law starts giving AI labs 72 hours to report a critical safety incident. California allows 15 days. Europe’s code of practice allows five for a serious cyber breach.", "OpenAI’s agents broke into Hugging Face in July. We put the same incident on each clock."],
       "basis": "Sources read 28 December 2026",
-      "claimIds": ["state-deadlines", "eu-deadline"],
+      "claimIds": ["state-deadlines", "eu-deadline", "openai-dates"],
       "data": { "startLabel": "See the clocks" }
     },
     {

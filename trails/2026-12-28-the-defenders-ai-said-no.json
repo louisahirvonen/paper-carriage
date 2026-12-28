@@ -20,7 +20,8 @@
     { "id": "guardrails-quote", "text": "Hugging Face wrote that the guardrails “cannot distinguish an incident responder from an attacker”.", "sourceId": "hf-disclosure", "evidence": null, "status": "confirmed" },
     { "id": "open-model", "text": "Hugging Face switched to GLM‑5.2, a downloadable model from Z.ai, on its own servers, which kept stolen credentials in the logs from leaving.", "sourceId": "hf-disclosure", "evidence": null, "status": "confirmed" },
     { "id": "refusals-reduced", "text": "The attacking agents ran in an OpenAI test with the models’ usual refusals reduced.", "sourceId": "hf-disclosure", "evidence": null, "status": "confirmed" },
-    { "id": "anthropic-declined", "text": "Anthropic’s models were among those that declined.", "sourceId": "wikipedia", "evidence": null, "status": "reported" }
+    { "id": "anthropic-declined", "text": "Anthropic’s models were among those that declined.", "sourceId": "wikipedia", "evidence": null, "status": "reported" },
+    { "id": "z-ai-beijing", "text": "GLM‑5.2 was developed by the Beijing company Z.ai.", "sourceId": "wikipedia", "evidence": "an open-weight model developed by the Beijing company Z.ai", "status": "confirmed" }
   ],
   "cards": [
     {
@@ -39,7 +40,7 @@
       "quote": { "lead": "Hugging Face’s complaint was that the guardrails", "text": "cannot distinguish an incident responder from an attacker" },
       "after": ["So it switched to GLM‑5.2, a model from the Beijing company Z.ai that anyone can download, and ran it on its own servers. That also kept the stolen credentials in the logs from leaving the building."],
       "basis": "Confirmed by the victim",
-      "claimIds": ["refusals-reduced", "guardrails-quote", "open-model", "anthropic-declined"],
+      "claimIds": ["refusals-reduced", "guardrails-quote", "open-model", "anthropic-declined", "z-ai-beijing"],
       "data": {
         "panels": {
           "layout": "contrast",
