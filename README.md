@@ -16,6 +16,7 @@ bun run dev
 | Folder | What it holds |
 |---|---|
 | `trails/`, `days/` | All content, as JSON |
+| `queue/` | Reviewed stories waiting for a release date |
 | `sources.yaml` | Where stories are looked for |
 | `storylines.json` | Ongoing topics and the words that mark them |
 | `parallels.json` | Other fields that already faced an AI question, used for deep dives |
@@ -37,6 +38,7 @@ Every evening a workflow reads the sources, groups items about the same event, s
 | Command | What it does |
 |---|---|
 | `bun run daily` | One run. Does nothing if the edition is already done |
+| `bun run release` | Publishes the next story in the queue if one is due |
 | `bun run backtest` | Replays the last two weeks without saving anything |
 | `bun run sources:check` | Tests every source |
 | `bun run ideas` | Asks for new parallels. Needs a llama.cpp server at `MODEL_URL` |
@@ -64,6 +66,16 @@ A source in `sources.yaml` has a `kind` (official, research, company, press, adv
 1. Add `trails/YYYY-MM-DD-slug.json`.
 2. List its id in `days/YYYY-MM-DD.json`.
 3. Run `bun run check`. It reports unknown sources, claims and links.
+
+## Queue a story
+
+A story that isn't tied to one day waits in `queue/NN-slug.json`, and the lowest number goes first. Each morning a workflow publishes the next one if three days have passed since the last story. An empty queue changes nothing.
+
+```json
+{ "mainPoint": "…", "claimIds": [], "useBy": null, "trail": { "…": "a story without id or date" } }
+```
+
+`reviewedBy` must name the person who checked it. Set `useBy` when the facts could go out of date: the story is skipped after that day.
 
 Text may use `**bold**`, `~~struck~~`, `[label](aside:id)` and `[label](source:id)`. HTML is always shown as plain text.
 

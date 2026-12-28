@@ -1,0 +1,29 @@
+name: Report the result
+description: Opens an issue when a run fails and closes it after the next good one
+inputs:
+  title:
+    description: Title of the failure issue
+    required: true
+  status:
+    description: Status of the job
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TITLE: ${{ inputs.title }}
+        STATUS: ${{ inputs.status }}
+      run: |
+        run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        issue=$(gh issue list --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+        if [ "$STATUS" = success ]; then
+          [ -z "$issue" ] || gh issue close "$issue" --comment 'The latest run worked.'
+        elif [ "$STATUS" = failure ]; then
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again: $run_url"
+          else
+            gh issue create --title "$TITLE" --body "$run_url"
+          fi
+        fi

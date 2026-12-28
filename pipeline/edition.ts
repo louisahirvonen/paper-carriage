@@ -10,8 +10,10 @@ export function shiftDate(date: string, days: number): string {
   return shifted.toISOString().slice(0, 10);
 }
 
+export const localDate = (now: Date): string => now.toLocaleDateString('sv-SE', { timeZone });
+
 export function editionFor(now: Date): string {
-  const today = now.toLocaleDateString('sv-SE', { timeZone });
+  const today = localDate(now);
   const hour = Number(now.toLocaleTimeString('sv-SE', { timeZone, hour: '2-digit' }));
   return hour >= middayHour ? shiftDate(today, 1) : today;
 }

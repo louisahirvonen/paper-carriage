@@ -11,6 +11,7 @@
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build",
     "daily": "bun pipeline/commands/daily.ts",
+    "release": "bun pipeline/commands/release.ts",
     "backtest": "bun pipeline/commands/backtest.ts",
     "sources:check": "bun pipeline/commands/checkSources.ts",
     "ideas": "bun pipeline/commands/ideas.ts"

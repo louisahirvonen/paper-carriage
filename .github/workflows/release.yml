@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run release
+      - id: changes
+        run: |
+          git add --all queue trails days
+          git diff --cached --quiet || echo "found=true" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.found
+        run: bun run check
+      - name: Publish the story
+        if: steps.changes.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Release a story'
+          git pull --rebase
+          git push
+          gh workflow run site.yml --ref main
+      - if: always()
+        uses: ./.github/actions/report-result
+        with:
+          title: Release failed
+          status: ${{ job.status }}
