@@ -3,7 +3,8 @@ import type { Idea } from '../../schema/idea';
 import type { MemoryItem } from '../../schema/memory';
 import type { Ask } from '../model';
 import { isCommentary, mentionsAny } from '../story/relevance';
-import { contains, wordCount } from '../verify/text';
+import { closestExcerpt, contains, wordCount } from '../verify/text';
+import { rankParallels } from './rank';
 import type { Reference } from './wikipedia';
 
 const questionsAsked = 6;
@@ -41,21 +42,18 @@ const parallelInstructions = (avoid: string[]) => `Name ${parallelsAsked} real i
 Leave out atrocities, wars and anything that only illustrates the problem without having tried to solve it.
 Do not use: ${avoid.join(', ')}.`;
 
-const reviewSchema = z.object({ objection: z.string().max(300), quote: z.string().max(300), fit: z.number().int().min(1).max(5) });
+const reviewSchema = z.object({ objection: z.string().max(300), quote: z.string().max(400), fit: z.number().int().min(1).max(5) });
 
 const reviewInstructions = `You are a sceptical historian checking a comparison before it is printed. You get a problem, a claimed lesson and an encyclopedia article.
 "objection": the strongest reason the comparison fails or the lesson is wrong, in one sentence.
 "quote": copy one passage of at most 25 words from the article, exactly, that shows how the institution dealt with the problem. Leave it empty if there is none.
-"fit": 5 if the article shows this institution was created to deal with this very problem, 3 if the link needs explaining, 1 if it is unrelated or the lesson is not in the article. Most comparisons deserve 3 or less.`;
+"fit": 5 if the article shows this institution was created to deal with this very problem, 3 if the link needs explaining, 1 if it is unrelated or the article contradicts the lesson.`;
 
-const fitNeeded = 4;
+const unrelatedFit = 1;
 const shortestQuoteWords = 5;
 const longestQuoteWords = 25;
 
-export function isQuotedFrom(article: string, quote: string): boolean {
-  const words = wordCount(quote);
-  return words >= shortestQuoteWords && words <= longestQuoteWords && contains(article, quote);
-}
+export const isQuotedFrom = (article: string, quote: string): boolean => wordCount(quote) >= shortestQuoteWords && contains(article, quote);
 
 const aboutTechnology = /\b(AI|artificial|algorithms?|models?|software|computers?|data|digital|technolog\w*|chatbots?)\b/i;
 
@@ -84,17 +82,17 @@ async function findParallels(question: string, problem: string, { ask, findRefer
       instructions: reviewInstructions,
       material: `Problem: ${problem}\nInstitution: ${reference.title}\nClaimed lesson: ${parallel.lesson}\n\nArticle:\n${article}`,
     });
-    if (review.fit < fitNeeded || !isQuotedFrom(article, review.quote)) {
-      console.log(`Dropped ${reference.title} (fit ${review.fit}): ${review.objection}`);
-      continue;
-    }
+    const isQuoted = isQuotedFrom(article, review.quote);
     checked.push({
       ...parallel,
       institution: reference.title,
       limits: review.objection,
-      evidence: review.quote,
+      evidence: isQuoted ? closestExcerpt(review.quote, parallel.lesson, longestQuoteWords) : null,
       reference: reference.url,
       officialLinks: reference.officialLinks,
+      fit: review.fit,
+      dropped: review.fit <= unrelatedFit ? 'Unrelated, or contradicted by its article' : isQuoted ? null : 'No exact quote from its article',
+      rank: null,
     });
   }
   return checked;
@@ -125,5 +123,5 @@ export async function suggestIdeas(memory: MemoryItem[], tools: Tools): Promise<
       console.error(`Skipped “${question}”:`, error instanceof Error ? error.message : error);
     }
   }
-  return ideas.sort((a, b) => b.specialistPublishers - b.pressItems - (a.specialistPublishers - a.pressItems));
+  return rankParallels(ideas, tools.ask);
 }

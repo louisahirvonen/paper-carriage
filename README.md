@@ -50,7 +50,7 @@ Every week a second workflow asks a small open model, running on GitHub's own ma
 3. Code rejects any institution without a matching Wikipedia article and an official link, and compares specialist with press attention.
 4. The model argues against each parallel using the article. It is dropped unless the fit is strong and the supporting quote is really in the text.
 
-Suggestions land in `ideas/`. None is used until someone checks it and adds it to `parallels.json`.
+Suggestions land in `ideas/`, with the best three ranked and every objection kept. None is used until someone checks it and adds it to `parallels.json`.
 
 Scoring weights are in `pipeline/story/score.ts` and relevance words in `pipeline/story/relevance.ts`.
 

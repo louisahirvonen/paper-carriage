@@ -9,16 +9,20 @@ import { escapeMarkdown, summarise } from './summary';
 
 const { MODEL_URL: url = 'http://127.0.0.1:8080', MODEL_NAME: model = 'unnamed' } = process.env;
 
-const describe = (idea: Idea): string =>
+type Parallel = Idea['parallels'][number];
+
+const describe = ({ idea, parallel }: { idea: Idea; parallel: Parallel }): string =>
   [
-    `### ${escapeMarkdown(idea.question)}`,
+    `### ${parallel.rank}. ${escapeMarkdown(idea.question)}`,
     `**The problem without AI:** ${escapeMarkdown(idea.problem)}`,
-    `Raised by ${idea.specialistPublishers} specialist publishers, in ${idea.pressItems} press headlines we have seen: ${idea.seenIn.map((item) => `[${escapeMarkdown(item.title)}](${item.url})`).join('; ')}`,
-    ...idea.parallels.map(
-      (parallel) =>
-        `- **${escapeMarkdown(parallel.field)}: [${escapeMarkdown(parallel.institution)}](${parallel.reference}).** ${escapeMarkdown(parallel.lesson)} *From the article:* “${escapeMarkdown(parallel.evidence)}” *Against it:* ${escapeMarkdown(parallel.limits)} [Official source](${parallel.officialLinks[0]})`,
-    ),
+    `**${escapeMarkdown(parallel.field)}: [${escapeMarkdown(parallel.institution)}](${parallel.reference}).** ${escapeMarkdown(parallel.lesson)}`,
+    `*From the article:* “${escapeMarkdown(parallel.evidence ?? '')}”`,
+    `**Against it:** ${escapeMarkdown(parallel.limits)}`,
+    `[Official source](${parallel.officialLinks[0]}). Raised by ${idea.specialistPublishers} specialist publishers, in ${idea.pressItems} press headlines we have seen: ${idea.seenIn.map((item) => `[${escapeMarkdown(item.title)}](${item.url})`).join('; ')}`,
   ].join('\n\n');
+
+const describeOther = ({ parallel }: { parallel: Parallel }): string =>
+  `- [${escapeMarkdown(parallel.institution)}](${parallel.reference}), fit ${parallel.fit}${parallel.dropped ? `, dropped: ${parallel.dropped}` : ''}. ${escapeMarkdown(parallel.limits)}`;
 
 const edition = editionFor(new Date());
 const ideas = await suggestIdeas(await loadMemory(edition), {
@@ -29,4 +33,15 @@ const ideas = await suggestIdeas(await loadMemory(edition), {
 });
 const result = ideasSchema.parse({ edition, model, ideas });
 await Bun.write(`ideas/${edition}.json`, `${JSON.stringify(result, null, 2)}\n`);
-await summarise([`## Ideas for deep dives, ${edition} (${model})`, 'Unchecked suggestions from a model.', ...ideas.map(describe)].join('\n\n'));
+
+const all = ideas.flatMap((idea) => idea.parallels.map((parallel) => ({ idea, parallel })));
+const best = all.filter(({ parallel }) => parallel.rank).sort((a, b) => a.parallel.rank! - b.parallel.rank!);
+const others = all.filter(({ parallel }) => !parallel.rank);
+await summarise(
+  [
+    `## Ideas for deep dives, ${edition} (${model})`,
+    'Unchecked suggestions from a model.',
+    ...best.map(describe),
+    ...(others.length ? ['### The rest', others.map(describeOther).join('\n')] : []),
+  ].join('\n\n'),
+);

@@ -3,9 +3,11 @@ import type { MemoryItem } from '../schema/memory';
 import type { Run } from '../schema/run';
 import { chooseDeepDive } from '../pipeline/deepDive/choose';
 import { loadParallels } from '../pipeline/deepDive/parallels';
+import { rankParallels } from '../pipeline/deepDive/rank';
 import { isQuotedFrom, suggestIdeas } from '../pipeline/deepDive/suggest';
 import { isSameName } from '../pipeline/deepDive/wikipedia';
 import type { Ask } from '../pipeline/model';
+import type { Idea } from '../schema/idea';
 
 const headline = (title: string, publisher: string, rest: Partial<MemoryItem> = {}): MemoryItem => ({
   title,
@@ -75,21 +77,47 @@ describe('suggesting ideas', () => {
       { problem: 'Inspectors are paid by those they inspect.' },
       { parallels: [suggestion('Invented Council'), suggestion('Real Board')] },
       review('pays its own inspectors, so that owners'),
+      { picks: [{ reason: 'Reason', number: 1 }] },
     ]);
     expect(rest).toEqual([]);
     expect(idea).toMatchObject({ specialistPublishers: 2, pressItems: 1 });
-    expect(idea?.parallels.map((item) => item.institution)).toEqual(['Real Board']);
+    expect(idea?.parallels).toMatchObject([{ institution: 'Real Board', limits: 'Objection', rank: 1, dropped: null }]);
   });
 
-  test('drops a parallel with a weak fit or a quote that is not in the article', async () => {
+  test('saves but never ranks an unrelated parallel or one with an invented quote', async () => {
     const start = [{ questions: [question] }, { problem: 'Inspectors are paid by those they inspect.' }, { parallels: [suggestion('Real Board')] }];
-    expect(await suggest([...start, review('pays its own inspectors, so that owners', 2)])).toEqual([]);
-    expect(await suggest([...start, review('It abolished every conflict of interest')])).toEqual([]);
+    const [unrelated] = await suggest([...start, review('pays its own inspectors, so that owners', 1)]);
+    expect(unrelated?.parallels).toMatchObject([{ rank: null, dropped: 'Unrelated, or contradicted by its article' }]);
+    const [invented] = await suggest([...start, review('It abolished every conflict of interest')]);
+    expect(invented?.parallels).toMatchObject([{ rank: null, evidence: null, dropped: 'No exact quote from its article' }]);
   });
 
   test('drops questions from one publisher and problems that still mention AI', async () => {
     expect(await suggest([{ questions: [{ ...question, headlines: [1] }] }])).toEqual([]);
     expect(await suggest([{ questions: [question] }, { problem: 'AI models are hard to inspect.' }])).toEqual([]);
+  });
+});
+
+describe('ranking ideas', () => {
+  const candidate = (institution: string, fit: number, dropped: string | null = null) => ({
+    field: 'Field', institution, lesson: 'Lesson', limits: 'Objection', evidence: 'Evidence', reference: 'https://example.org', officialLinks: ['https://example.gov'], fit, dropped, rank: null,
+  });
+  const idea = (parallels: Idea['parallels']): Idea => ({ question: 'Question?', problem: 'Problem', seenIn: [headline('A', 'a')], specialistPublishers: 1, pressItems: 0, parallels });
+  const ideas = [idea([candidate('A', 2), candidate('B', 3)]), idea([candidate('Dropped', 5, 'Reason'), candidate('A', 4), candidate('C', 3), candidate('D', 2)])];
+  const picking = (...numbers: number[]): Ask => async ({ schema }) => schema.parse({ picks: numbers.map((number) => ({ reason: 'Reason', number })) });
+  const ranked = (result: Idea[]) =>
+    result.flatMap(({ parallels }) => parallels).filter(({ rank }) => rank).sort((a, b) => a.rank! - b.rank!).map(({ institution, fit }) => `${institution}${fit}`);
+
+  test('follows the comparison and leaves dropped parallels out', async () => {
+    expect(ranked(await rankParallels(ideas, picking(5, 2, 1)))).toEqual(['D2', 'B3', 'A2']);
+  });
+
+  test('replaces a repeated institution with the next best fit', async () => {
+    expect(ranked(await rankParallels(ideas, picking(1, 3, 2)))).toEqual(['A2', 'B3', 'C3']);
+  });
+
+  test('ranks by fit when the comparison fails', async () => {
+    expect(ranked(await rankParallels(ideas, picking(99)))).toEqual(['A4', 'B3', 'C3']);
   });
 });
 
