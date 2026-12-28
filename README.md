@@ -48,6 +48,7 @@ Every week a second workflow asks a small open model, running on GitHub's own ma
 1. It reads the specialist headlines in `memory/` and names questions that several of them share.
 2. It restates each question without mentioning AI, then names institutions in other fields that dealt with it.
 3. Code rejects any institution without a matching Wikipedia article and an official link, and compares specialist with press attention.
+4. The model argues against each parallel using the article. It is dropped unless the fit is strong and the supporting quote is really in the text.
 
 Suggestions land in `ideas/`. None is used until someone checks it and adds it to `parallels.json`.
 

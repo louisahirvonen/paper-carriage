@@ -11,7 +11,7 @@ export const ideaSchema = z.object({
   specialistPublishers: z.number().int().positive(),
   pressItems: z.number().int().nonnegative(),
   parallels: z
-    .array(z.object({ field: text, institution: text, lesson: text, limits: text, reference: link, officialLinks: z.array(link).min(1) }))
+    .array(z.object({ field: text, institution: text, lesson: text, limits: text, evidence: text, reference: link, officialLinks: z.array(link).min(1) }))
     .min(1),
 });
 

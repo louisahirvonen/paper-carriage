@@ -7,8 +7,8 @@ on:
     inputs:
       model:
         type: choice
-        options: [qwen, gemma]
-        default: qwen
+        options: [gemma, qwen]
+        default: gemma
       save:
         type: boolean
         default: false
@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  MODEL: ${{ inputs.model || 'qwen' }}
+  MODEL: ${{ inputs.model || 'gemma' }}
   LLAMA_VERSION: b13745
   LLAMA_SHA256: faa70f6bcc7fbe3c4682aa8a584fe9a5d77d3f43d37617eb3d7c8652f7d423a3
 

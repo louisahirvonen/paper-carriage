@@ -1,7 +1,7 @@
 import { type Idea, ideasSchema } from '../../schema/idea';
 import { loadParallels } from '../deepDive/parallels';
 import { suggestIdeas } from '../deepDive/suggest';
-import { findReference } from '../deepDive/wikipedia';
+import { findReference, readArticle } from '../deepDive/wikipedia';
 import { editionFor } from '../edition';
 import { loadMemory } from '../memory';
 import { createModel } from '../model';
@@ -16,7 +16,7 @@ const describe = (idea: Idea): string =>
     `Raised by ${idea.specialistPublishers} specialist publishers, in ${idea.pressItems} press headlines we have seen: ${idea.seenIn.map((item) => `[${escapeMarkdown(item.title)}](${item.url})`).join('; ')}`,
     ...idea.parallels.map(
       (parallel) =>
-        `- **${escapeMarkdown(parallel.field)}: [${escapeMarkdown(parallel.institution)}](${parallel.reference}).** ${escapeMarkdown(parallel.lesson)} *Limits:* ${escapeMarkdown(parallel.limits)} [Official source](${parallel.officialLinks[0]})`,
+        `- **${escapeMarkdown(parallel.field)}: [${escapeMarkdown(parallel.institution)}](${parallel.reference}).** ${escapeMarkdown(parallel.lesson)} *From the article:* “${escapeMarkdown(parallel.evidence)}” *Against it:* ${escapeMarkdown(parallel.limits)} [Official source](${parallel.officialLinks[0]})`,
     ),
   ].join('\n\n');
 
@@ -24,6 +24,7 @@ const edition = editionFor(new Date());
 const ideas = await suggestIdeas(await loadMemory(edition), {
   ask: createModel(url),
   findReference,
+  readArticle,
   avoid: (await loadParallels()).map((parallel) => parallel.precedent),
 });
 const result = ideasSchema.parse({ edition, model, ideas });

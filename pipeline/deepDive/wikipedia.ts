@@ -4,6 +4,7 @@ import { fetchText } from '../sources/http';
 const api = 'https://en.wikipedia.org/w/api.php';
 const officialHost = /(\.|^)(gov|mil|int|europa\.eu)$|\.(gov|gouv|govt|gob|go)\.[a-z]{2}$/;
 const linksKept = 4;
+const articleLength = 6_000;
 const titleMatchNeeded = 0.75;
 
 const responseSchema = z.object({
@@ -22,7 +23,17 @@ const responseSchema = z.object({
     .optional(),
 });
 
+const articleSchema = z.object({ query: z.object({ pages: z.array(z.object({ extract: z.string() })).min(1) }) });
+
 export type Reference = { title: string; url: string; officialLinks: string[] };
+
+const request = async (parameters: Record<string, string>): Promise<unknown> =>
+  JSON.parse(await fetchText(`${api}?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', ...parameters })}`, { ignoreRobots: true }));
+
+export async function readArticle(title: string): Promise<string> {
+  const { query } = articleSchema.parse(await request({ prop: 'extracts', explaintext: '1', titles: title }));
+  return query.pages[0]!.extract.slice(0, articleLength);
+}
 
 const wordsOf = (name: string): string[] => name.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)?.filter((word) => !['the', 'and', 'for'].includes(word)) ?? [];
 
@@ -39,8 +50,7 @@ function officialLinksIn(urls: string[]): string[] {
 }
 
 export async function findReference(name: string): Promise<Reference | null> {
-  const query = new URLSearchParams({
-    action: 'query',
+  const response = await request({
     generator: 'search',
     gsrsearch: name.replace(/\(.*?\)/g, ''),
     gsrlimit: '3',
@@ -48,10 +58,8 @@ export async function findReference(name: string): Promise<Reference | null> {
     inprop: 'url',
     ppprop: 'disambiguation',
     ellimit: 'max',
-    format: 'json',
-    formatversion: '2',
   });
-  const { query: found } = responseSchema.parse(JSON.parse(await fetchText(`${api}?${query}`, { ignoreRobots: true })));
+  const { query: found } = responseSchema.parse(response);
   const page = found?.pages
     .sort((a, b) => a.index - b.index)
     .find((candidate) => !candidate.pageprops && isSameName(name.replace(/\(.*?\)/g, ''), candidate.title));
