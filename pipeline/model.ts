@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const attempts = 2;
+const attempts = 3;
 const timeoutMs = 60 * 60_000;
 const longestWaitSeconds = 120;
 const waits = 5;
@@ -21,11 +21,17 @@ export const localServer = (url = 'http://127.0.0.1:8080'): ModelServer => ({
   settings: { max_tokens: 2_500, chat_template_kwargs: { enable_thinking: false } },
 });
 
-export const groqServer = (model: string, key: string): ModelServer => ({
-  url: 'https://api.groq.com/openai',
-  key,
-  settings: { model, max_completion_tokens: 4_000, reasoning_effort: 'medium', include_reasoning: false },
-});
+// Groq's free plan refuses a request that could pass a model's limit per minute: 1,000 written tokens for Qwen, 8,000 in all for GPT-OSS.
+const groqSettings: Record<string, Record<string, unknown>> = {
+  'openai/gpt-oss-120b': { max_completion_tokens: 4_800, reasoning_effort: 'medium', include_reasoning: false },
+  'qwen/qwen3.8-27b': { max_completion_tokens: 1_000, reasoning_effort: 'none' },
+};
+
+export function groqServer(model: string, key: string): ModelServer {
+  const settings = groqSettings[model];
+  if (!settings) throw new Error(`No Groq settings for ${model}`);
+  return { url: 'https://api.groq.com/openai', key, settings: { model, ...settings } };
+}
 
 export function serverFrom({ GROQ_MODEL, GROQ_API_KEY, MODEL_URL }: Record<string, string | undefined>): ModelServer {
   if (!GROQ_MODEL) return localServer(MODEL_URL);
@@ -62,16 +68,22 @@ export const createModel =
         temperature,
         response_format: { type: 'json_schema', json_schema: { name: 'reply', strict: true, schema: z.toJSONSchema(schema) } },
       });
-      if (!response.ok) throw new Error(`The model server answered ${response.status}: ${(await response.text()).slice(0, 300)}`);
-      const { choices, usage } = replySchema.parse(await response.json());
-      const report = (valid: boolean) =>
+      const report = (valid: boolean, usage?: z.infer<typeof replySchema>['usage']) =>
         onReply({ seconds: (Date.now() - startedAt) / 1000, tokensRead: usage?.prompt_tokens ?? 0, tokensWritten: usage?.completion_tokens ?? 0, valid });
+      if (!response.ok) {
+        const answer = await response.text();
+        failure = new Error(`The model server answered ${response.status}: ${answer.slice(0, 300)}`);
+        if (response.status !== 400 || !answer.includes('failed_generation')) throw failure;
+        report(false);
+        continue;
+      }
+      const { choices, usage } = replySchema.parse(await response.json());
       try {
         const reply = schema.parse(JSON.parse(choices[0]!.message.content));
-        report(true);
+        report(true, usage);
         return reply;
       } catch (error) {
-        report(false);
+        report(false, usage);
         failure = error;
       }
     }

@@ -33,6 +33,14 @@ test('a used-up daily limit stops the run', async () => {
   expect(headers).toHaveLength(1);
 });
 
+test('a reply that breaks the format is asked for again, and other errors are not', async () => {
+  const broken = answering([() => new Response('see failed_generation', { status: 400 }), good]);
+  expect(await broken.ask(request)).toEqual({ answer: 'yes' });
+  server?.stop(true);
+  const refused = answering([() => new Response('bad request', { status: 400 }), good]);
+  await expect(refused.ask(request)).rejects.toThrow('400');
+});
+
 test('a hosted model needs its key', () => {
   expect(() => serverFrom({ GROQ_MODEL: 'some-model' })).toThrow('GROQ_API_KEY');
   expect(serverFrom({ GROQ_API_KEY: 'test-key' }).key).toBeUndefined();
