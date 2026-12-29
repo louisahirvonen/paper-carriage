@@ -1,0 +1,124 @@
+{
+  "edition": "2026-12-29",
+  "startedAt": "2026-12-29T02:30:56.688Z",
+  "finishedAt": "2026-12-29T02:31:01.724Z",
+  "itemsCollected": 87,
+  "failedSources": [],
+  "chosen": {
+    "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+    "storylineId": "access-to-powerful-models",
+    "score": 8.67,
+    "reasons": {
+      "source": 0,
+      "publishers": 1.67,
+      "relevance": 4,
+      "storyline": 1.5,
+      "figure": 0.5,
+      "dispute": 1,
+      "commentary": 0,
+      "cyberattack": 0
+    },
+    "items": [
+      {
+        "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+        "publisher": "The Verge",
+        "kind": "press",
+        "publishedAt": "2026-12-28"
+      },
+      {
+        "title": "Trump says he will not veto bill to toughen controls on AI chip exports",
+        "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+        "publisher": "The Guardian",
+        "kind": "press",
+        "publishedAt": "2026-12-28"
+      },
+      {
+        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+        "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+        "publisher": "BBC",
+        "kind": "press",
+        "publishedAt": "2026-12-28"
+      }
+    ]
+  },
+  "deepDive": null,
+  "runnersUp": [
+    {
+      "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+      "storylineId": null,
+      "score": 3.33,
+      "reasons": {
+        "source": 0,
+        "publishers": 0.83,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0,
+        "dispute": 1,
+        "commentary": 0,
+        "cyberattack": 0
+      },
+      "items": [
+        {
+          "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+          "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+          "publisher": "The Guardian",
+          "kind": "press",
+          "publishedAt": "2026-12-28"
+        },
+        {
+          "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
+          "publisher": "NPR",
+          "kind": "press",
+          "publishedAt": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "title": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+      "storylineId": null,
+      "score": 1.67,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "Kinatico Cyber Incident: Personal Information of 320 Individuals Accessed After AI-Agent Activity",
+          "url": "https://www.threatintel.co.nz/kinatico-cyber-incident-personal-information-of-320-individuals-accessed-after-ai-agent-activity/",
+          "publisher": "threatintel.co.nz",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Kinatico response to cyber incident",
+          "url": "https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf",
+          "publisher": "announcements.asx.com.au",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Kinatico closes investigation into cyber incident",
+          "url": "https://announcements.asx.com.au/asxpdf/20261202/pdf/077d1y0h51fk4p.pdf",
+          "publisher": "announcements.asx.com.au",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Australian companies grapple with cyber breaches in 2026",
+          "url": "https://www.reuters.com/legal/litigation/australian-cyber-breaches-mount-2026-2026-12-18/",
+          "publisher": "reuters.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    }
+  ]
+}
