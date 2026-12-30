@@ -3,7 +3,7 @@ import type { Trail } from '../../schema/trail';
 import { checkClaims, type Documents, findOutdated } from './claims';
 import { checkCopy } from './copy';
 import { ordinaryWordsIn } from './facts';
-import { checkQuotes, type Quote } from './quotes';
+import { checkQuotes, findRepeatedSources, type Quote } from './quotes';
 import { contains } from './text';
 import { checkVoice } from './voice';
 
@@ -86,6 +86,6 @@ export function checkTrail(trail: Trail, documents: Documents): Findings {
       ...passages.flatMap(({ name, texts }) => texts.flatMap(checkVoice).map((problem) => `${name}: ${problem}`)),
       ...undisclosedMakers(trail, passages),
     ],
-    toConfirm: [...claimProblems.filter(isMissingName), ...unlinked.filter((problem) => !isFigure(problem)), ...findOutdated(claims, documents)],
+    toConfirm: [...claimProblems.filter(isMissingName), ...unlinked.filter((problem) => !isFigure(problem)), ...findOutdated(claims, documents), ...findRepeatedSources(quotes)],
   };
 }

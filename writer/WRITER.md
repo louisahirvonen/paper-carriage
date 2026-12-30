@@ -48,7 +48,7 @@ Follow Rules and Voice in `CLAUDE.md`. Read `trails/2026-12-27-what-a-pilot-gets
 - A reader who knows nothing about the subject must follow every sentence. Name what "it" and "they" are. Give the reason between two events, or say that the source doesn't give one.
 - Give each side its strongest argument. End on a question that thoughtful people would answer differently.
 - Every fact in a card needs a claim listed in that card. Each claim has `evidence`: at most 25 words, copied exactly from the source.
-- At most one quotation from each source, under 15 words, in “curly quotes”.
+- Quotations are under 15 words, in “curly quotes”. Quote a source twice only when both sets of exact words matter.
 - State an allegation as an allegation, and say who made it.
 - Use a `storylineId` from `storylines.json` when one fits. Otherwise choose a short new one.
 - Set `origin` to `automatic`, `reviewedBy` to null and `tier` to `short`. List the model you are in `modelsUsed`.

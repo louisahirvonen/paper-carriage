@@ -3,7 +3,7 @@ import { checkCopy } from '../pipeline/verify/copy';
 import { checkClaims, findOutdated } from '../pipeline/verify/claims';
 import { ordinaryWordsIn } from '../pipeline/verify/facts';
 import { looksLikeInstructions } from '../pipeline/verify/instructions';
-import { checkQuotes } from '../pipeline/verify/quotes';
+import { checkQuotes, findRepeatedSources } from '../pipeline/verify/quotes';
 import { checkVoice } from '../pipeline/verify/voice';
 
 const article = `On 8 July 2026 the test began. OpenAI said about 1,200 agents took part, and 58% of them left the test network.
@@ -81,11 +81,12 @@ test('the style of quotation marks does not matter, but the words do', () => {
   expect(checkClaims([{ ...claim, evidence: '“We did not expect this” ... The company paid' }], documents)).toHaveLength(1);
 });
 
-test('quotes are short, and there is one per source', () => {
+test('quotes are short, and a second one from a source is pointed out', () => {
   const long = 'OpenAI said about 1,200 agents took part, and 58% of them left the test network.';
   expect(checkQuotes([{ text: long, sourceId: 'report' }], documents)).toEqual([`Quote “${long}” has 15 words or more`]);
   const twice = ['We did not expect this', 'who led the review'].map((text) => ({ text, sourceId: 'report' }));
-  expect(checkQuotes(twice, documents)).toEqual(['More than one quote from report']);
+  expect(checkQuotes(twice, documents)).toEqual([]);
+  expect(findRepeatedSources(twice)).toEqual(['More than one quote from report']);
 });
 
 test('the banned patterns in the voice rules are caught', () => {
