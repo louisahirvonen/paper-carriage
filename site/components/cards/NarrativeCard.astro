@@ -1,16 +1,17 @@
 ---
 import type { CardOf } from '../../../schema/cards';
 import type { Trail } from '../../../schema/trail';
+import ObjectArt from '../ObjectArt.astro';
 import Prose from '../text/Prose.astro';
 import Quote from '../text/Quote.astro';
 import CardFrame from '../trail/CardFrame.astro';
 
 type Props = { card: CardOf<'narrative'>; trail: Trail };
 const { card, trail } = Astro.props;
-const { panels } = card.data;
+const { panels, picture } = card.data;
 ---
 
-<CardFrame card={card} trail={trail}>
+<CardFrame card={card} trail={trail} split={Boolean(picture)}>
   <div>
     <h2>{card.heading}</h2>
     <Prose paragraphs={card.body} />
@@ -29,4 +30,5 @@ const { panels } = card.data;
     <Quote quote={card.quote} />
     <Prose paragraphs={card.after} />
   </div>
+  {picture && <div class="card-object"><ObjectArt id={picture} /></div>}
 </CardFrame>

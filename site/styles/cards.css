@@ -8,8 +8,8 @@
 .after-chart { margin-top: 16px; }
 
 .cover-scene svg { width: 100%; max-height: 56vh; display: block; }
-.cover-object { width: 70%; max-width: 320px; justify-self: center; }
-.cover-object svg { display: block; width: 100%; height: auto; }
+.card-object { width: 70%; max-width: 320px; justify-self: center; }
+.card-object svg { display: block; width: 100%; height: auto; }
 
 .bars { display: grid; gap: 7px; }
 .bar { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr); gap: 12px; align-items: center; font-size: 15px; line-height: 1.3; }

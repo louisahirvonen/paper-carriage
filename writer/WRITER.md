@@ -42,9 +42,9 @@ If you can't answer 1 to 4 from the sources, read more or choose another story. 
 
 ## 4. Write
 
-Follow Rules and Voice in `CLAUDE.md`. Read `trails/2026-12-27-what-a-pilot-gets-for-owning-up.json` in full first: it sets the standard for depth, pace and use of cards. The format is in `schema/trail.ts` and `schema/cards.ts`.
+Follow Rules and Voice in `CLAUDE.md`. Read `trails/2026-12-28-the-test-that-left-the-lab.json` in full first: it sets the standard for explanations, questions, visuals and pace. A daily story is shorter, but should feel just as rich to use. The format is in `schema/trail.ts` and `schema/cards.ts`.
 
-- Five to eight cards, each making one point in at most 150 words, tables and labels included. Aim for about 100. A table cell holds a few words, not sentences. When a reader needs more explanation, cut something less important or split the card. Choose each card type because it suits what it explains: a before-and-after table for a change, bars for amounts, a timeline only when the order itself is the story.
+- Six to nine cards, each making one point in at most 150 words, tables and labels included. Aim for about 100. A table cell holds a few words, not sentences. When a reader needs more explanation, cut something less important or split the card. Choose each card type because it suits what it explains: a before-and-after table for a change, bars for amounts, a timeline only when the order itself is the story.
 - A reader who knows nothing about the subject must follow every sentence. Name what "it" and "they" are. Give the reason between two events, or say that the source doesn't give one.
 - Give each side its strongest argument. End on a question that thoughtful people would answer differently.
 - Every fact in a card needs a claim listed in that card. Each claim has `evidence`: at most 25 words, copied exactly from the source.
@@ -54,6 +54,33 @@ Follow Rules and Voice in `CLAUDE.md`. Read `trails/2026-12-27-what-a-pilot-gets
 - Set `origin` to `automatic`, `reviewedBy` to null and `tier` to `short`. List the model you are in `modelsUsed`.
 - If the model's maker is part of the story, say so in `conflict` on the first and last cards.
 
+A reader should be able to do something on most cards, and see the story as well as read it.
+
+**Explanations.** Link words a reader might want to know more about with `[the words](aside:id)`, and write an entry in `asides` for each. Make eight to twelve.
+
+- Explain people, organisations, laws, technical terms and earlier events. Go past the definition to something surprising: how it works, how it began, what went wrong with it before.
+- Link explanations to each other, so that a curious reader can follow a trail of their own.
+- The cards must still make sense to someone who opens none of them.
+- Move background out of the cards and into explanations. They have two or three short paragraphs, and need claims like everything else.
+
+**Questions.** Add three to five in `questions`, each on the card that gives the reader enough to answer it.
+
+- Every option gets `inYourCorner` and `againstYou`: the best evidence for the choice and the strongest case against it. A question used by a `two-readings` card has its objections there instead.
+- Set `dimensions` where an answer shows a leaning, and add a few `tensions` between answers that pull against each other.
+- When two sides disagree, use a `two-readings` card with a `questionId` and an `objection` to each, so that the reader has to choose.
+- End on a `profile` card, which shows readers where their answers put them.
+
+**Visuals.** Use at least two of these, and more when the sources allow it. Look for the figures while you read, because a search for data often finds the best card.
+
+- `guess`: one striking whole number from about 50 to 20,000. The reader guesses before seeing it. It goes early.
+- `dots`: a few among many, such as the people refused out of everyone checked.
+- `bars`: three to seven comparable amounts from one source.
+- `lanes` or `timeline`: two sides acting at the same time, or an order that matters.
+- `compare` with the `tabs` layout: cases to flip between. Use it in place of a wide table.
+- `picture` on a `narrative` card: a drawing of a thing in the scene. The choices are in `objectIds`.
+
+Never invent, round or combine figures to fill a visual. Say in `basis` when a calculation is ours.
+
 Save `trails/<edition>-<slug>.json`, and `days/<edition>.json` with the day's main point, in the drafts repository.
 
 ## 5. Check the facts
@@ -62,13 +89,13 @@ Save `trails/<edition>-<slug>.json`, and `days/<edition>.json` with the day's ma
 
 ## 6. Ask two readers
 
-Give each of them the output of `bun run draft:check <file> --text` and nothing else. They must be separate agents that have not seen your sources or notes.
+Give each of them the output of `bun run draft:check <file> --text`, which leaves out the explanations. They must be separate agents that have not seen your sources or notes.
 
-The newcomer gets: "You have not followed this news. Using only this text, say what happened, what the situation was before, who wanted it and why, and who objects and why. Then list, most serious first, every sentence that confused you, assumed something you weren't told or left out a reason. Quote the words."
+The newcomer gets: "You have not followed this news. Using only this text, say what happened, what the situation was before, who wanted it and why, and who objects and why. Then list, most serious first, every sentence that confused you, assumed something you weren't told or left out a reason. Quote the words. Last, name the words you would have clicked to learn more, and what you wanted to know."
 
-The sceptic gets the text, the claims and the sources' addresses: "Find every sentence that says more than its source does, leaves out something that would change a reader's mind, or treats one side less fairly. Read the sources with `bun run read`."
+The sceptic also gets the explanations, the questions, the claims and the sources' addresses: "Find every sentence that says more than its source does, leaves out something that would change a reader's mind, or treats one side less fairly. Read the sources with `bun run read`."
 
-If the newcomer gets one of the four answers wrong or can't give it, rewrite that part. Fix what you agree with, run the check again, and ask a new newcomer. Do this at most three times.
+If the newcomer gets one of the four answers wrong or can't give it, rewrite that part. Write an explanation for the words the newcomer wanted to click. Fix what you agree with, run the check again, and ask a new newcomer. Do this at most three times.
 
 ## 7. Save
 

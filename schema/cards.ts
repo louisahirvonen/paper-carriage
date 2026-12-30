@@ -8,6 +8,10 @@ export const claimIds = z.array(slug);
 export const tones = ['red', 'ink', 'sky', 'yellow', 'pink', 'paper'] as const;
 export const marks = ['red', 'ink', 'pink', 'rust', 'grey', 'white'] as const;
 
+export const objectIds = [
+  'suitcase', 'first-aid-box', 'clock', 'model-plane', 'calendar', 'vial', 'chip', 'gavel', 'key', 'telephone', 'letter', 'camera', 'server',
+] as const;
+
 const mark = z.enum(marks);
 const claimStatus = z.enum(['confirmed', 'reported', 'disputed', 'analysis']);
 
@@ -46,7 +50,7 @@ const card = <Type extends string, Data extends z.ZodType>(type: Type, data: Dat
 
 export const cardSchema = z.discriminatedUnion('type', [
   card('cover', z.object({ startLabel: text, scene: z.enum(['escape']).optional() })),
-  card('narrative', z.object({ panels: panels.optional() })),
+  card('narrative', z.object({ panels: panels.optional(), picture: z.enum(objectIds).optional() })),
   card(
     'guess',
     z.object({
@@ -126,6 +130,7 @@ export const cardSchema = z.discriminatedUnion('type', [
 export { claimStatus };
 export type Card = z.infer<typeof cardSchema>;
 export type CardOf<Type extends Card['type']> = Extract<Card, { type: Type }>;
+export type ObjectId = (typeof objectIds)[number];
 export type Tone = (typeof tones)[number];
 export type Mark = (typeof marks)[number];
 export type BarItem = z.infer<typeof barsData>['items'][number];

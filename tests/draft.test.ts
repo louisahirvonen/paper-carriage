@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { trailSchema } from '../schema/trail';
+import { checkDepth } from '../pipeline/verify/depth';
 import { checkTrail, textOf } from '../pipeline/verify/trail';
 
 const article = 'The regulator fined Acme €30 million on 8 July. “We will appeal,” said its lawyer. Anthropic supported the rule.';
@@ -35,10 +36,6 @@ describe('a whole draft', () => {
     expect(problemsIn('It was a stunning fine.')).toEqual(['What happened: Hype: “stunning”']);
   });
 
-  test('fails on a card too long to read on a phone', () => {
-    expect(problemsIn('Acme was fined. '.repeat(60))).toEqual(['What happened: 182 words, and the limit is 150']);
-  });
-
   test('fails when a source could not be read', () => {
     expect(checkTrail(trailWith('Acme was fined.'), new Map()).problems).toContain('Claim fine: report was not fetched');
   });
@@ -54,5 +51,28 @@ describe('a whole draft', () => {
     expect(text).toContain('Card 2\nWhat happened\nAcme was fined.');
     expect(text).not.toContain('narrative');
     expect(text).not.toContain('Press report');
+  });
+});
+
+const prototype = trailSchema.parse(await Bun.file('trails/2026-12-28-the-test-that-left-the-lab.json').json());
+
+describe('the depth of a draft', () => {
+  test('the hand-made story has enough explanations, questions and visuals', () => {
+    expect(checkDepth(prototype).filter((problem) => !problem.includes('the limit is'))).toEqual([]);
+  });
+
+  test('fails on a story that is only text', () => {
+    expect(checkDepth(trailWith('Acme was fined.'))).toEqual([
+      '0 explanations linked from the cards, and at least 6 are needed',
+      '0 explanations that link to another one, and at least 3 are needed',
+      '0 questions for the reader, and at least 3 are needed',
+      '0 visual cards, and at least 2 are needed',
+    ]);
+  });
+
+  test('fails on a card too long to read on a phone, and on an explanation nobody can open', () => {
+    expect(checkDepth(trailWith('Acme was fined. '.repeat(60)))).toContain('What happened: 182 words, and the limit is 150');
+    const orphan = { id: 'orphan', title: 'Acme', body: ['A maker of anvils.'], claimIds: ['fine'] };
+    expect(checkDepth({ ...prototype, asides: [...prototype.asides, orphan] })).toContain('Nothing links to the explanation “Acme”');
   });
 });

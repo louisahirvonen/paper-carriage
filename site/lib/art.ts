@@ -1,4 +1,4 @@
-import type { ObjectId } from '../../schema/trail';
+import type { ObjectId } from '../../schema/cards';
 
 const files = import.meta.glob<string>('../art/objects/*.svg', { eager: true, query: '?raw', import: 'default' });
 

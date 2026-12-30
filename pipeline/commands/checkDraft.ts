@@ -1,6 +1,7 @@
 import { trailSchema } from '../../schema/trail';
 import { readDocument } from '../sources/document';
 import type { Documents } from '../verify/claims';
+import { checkDepth } from '../verify/depth';
 import { checkTrail, textOf } from '../verify/trail';
 
 const [file, option] = process.argv.slice(2);
@@ -29,7 +30,8 @@ await Promise.all(
   }),
 );
 
-const { problems, toConfirm } = checkTrail(trail, documents);
+const { problems: factProblems, toConfirm } = checkTrail(trail, documents);
+const problems = [...factProblems, ...checkDepth(trail)];
 const list = (lines: string[]): string => lines.map((line) => `- ${line}`).join('\n') || 'None';
 console.log(`Problems\n${list(problems)}\n\nConfirm by hand\n${list(toConfirm)}`);
 process.exit(problems.length ? 1 : 0);

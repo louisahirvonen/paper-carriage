@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { barsData, cardSchema, claimIds, claimStatus, prose, slug, text } from './cards';
+import { barsData, cardSchema, claimIds, claimStatus, objectIds, prose, slug, text } from './cards';
 import { dimensionIds } from './dimensions';
 import { parseRichText } from './richText';
 
@@ -7,8 +7,6 @@ const isoDate = z.iso.date();
 const maxEvidenceWords = 25;
 
 export const sourceKinds = ['official', 'research', 'company', 'press', 'advocacy', 'analysis'] as const;
-
-export const objectIds = ['suitcase', 'first-aid-box', 'clock', 'model-plane', 'calendar'] as const;
 
 const source = z.object({
   id: slug,
@@ -90,7 +88,7 @@ const trailShape = z.object({
 
 type TrailShape = z.infer<typeof trailShape>;
 
-function* stringsIn(value: unknown): Generator<string> {
+export function* stringsIn(value: unknown): Generator<string> {
   if (typeof value === 'string') yield value;
   else if (value && typeof value === 'object') for (const child of Object.values(value)) yield* stringsIn(child);
 }
@@ -170,4 +168,3 @@ export type Trail = z.infer<typeof trailSchema>;
 export type Source = Trail['sources'][number];
 export type Question = Trail['questions'][number];
 export type Paper = Trail['papers'][number];
-export type ObjectId = (typeof objectIds)[number];

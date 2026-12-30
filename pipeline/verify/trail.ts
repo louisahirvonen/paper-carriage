@@ -4,10 +4,8 @@ import { checkClaims, type Documents, findOutdated } from './claims';
 import { checkCopy } from './copy';
 import { ordinaryWordsIn } from './facts';
 import { checkQuotes, findRepeatedSources, type Quote } from './quotes';
-import { contains, wordCount } from './text';
+import { contains } from './text';
 import { checkVoice } from './voice';
-
-const cardWordLimit = 150;
 
 export type Findings = { problems: string[]; toConfirm: string[] };
 
@@ -15,7 +13,7 @@ type Passage = { name: string; texts: string[]; claimIds: string[] };
 
 const notCopy = new Set(['id', 'type', 'tone', 'mark', 'layout', 'basis', 'conflict', 'claimIds', 'questionId', 'questionIds', 'startLabel', 'paperIds', 'nextTrail', 'inYourCorner', 'againstYou']);
 
-function textsIn(value: unknown): string[] {
+export function textsIn(value: unknown): string[] {
   if (typeof value === 'string') return [plainText(value)];
   if (!value || typeof value !== 'object') return [];
   return Object.entries(value).flatMap(([key, child]) => (notCopy.has(key) ? [] : textsIn(child)));
@@ -65,13 +63,6 @@ function undisclosedMakers(trail: Trail, passages: Passage[]): string[] {
     .map(({ maker }) => `${maker} is part of the story, so a card must disclose the conflict`);
 }
 
-function longCards(trail: Trail): string[] {
-  return trail.cards.flatMap((card) => {
-    const words = wordCount(textsIn(card).join(' '));
-    return words > cardWordLimit ? [`${card.heading}: ${words} words, and the limit is ${cardWordLimit}`] : [];
-  });
-}
-
 export function checkTrail(trail: Trail, documents: Documents): Findings {
   const passages = passagesOf(trail);
   const ordinaryWords = ordinaryWordsIn([...documents.values()].map((document) => document.text));
@@ -93,7 +84,6 @@ export function checkTrail(trail: Trail, documents: Documents): Findings {
       ...unknown,
       ...checkQuotes(quotes, documents),
       ...passages.flatMap(({ name, texts }) => texts.flatMap(checkVoice).map((problem) => `${name}: ${problem}`)),
-      ...longCards(trail),
       ...undisclosedMakers(trail, passages),
     ],
     toConfirm: [...claimProblems.filter(isMissingName), ...unlinked.filter((problem) => !isFigure(problem)), ...findOutdated(claims, documents), ...findRepeatedSources(quotes)],
