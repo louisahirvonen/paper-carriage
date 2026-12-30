@@ -44,7 +44,7 @@ If you can't answer 1 to 4 from the sources, read more or choose another story. 
 
 Follow Rules and Voice in `CLAUDE.md`. Read `trails/2026-12-27-what-a-pilot-gets-for-owning-up.json` in full first: it sets the standard for depth, pace and use of cards. The format is in `schema/trail.ts` and `schema/cards.ts`.
 
-- Five to eight cards. Choose each card type because it suits what it explains: a before-and-after table for a change, bars for amounts, a timeline only when the order itself is the story.
+- Five to eight cards, each making one point in at most 150 words, tables and labels included. Aim for about 100. A table cell holds a few words, not sentences. When a reader needs more explanation, cut something less important or split the card. Choose each card type because it suits what it explains: a before-and-after table for a change, bars for amounts, a timeline only when the order itself is the story.
 - A reader who knows nothing about the subject must follow every sentence. Name what "it" and "they" are. Give the reason between two events, or say that the source doesn't give one.
 - Give each side its strongest argument. End on a question that thoughtful people would answer differently.
 - Every fact in a card needs a claim listed in that card. Each claim has `evidence`: at most 25 words, copied exactly from the source.

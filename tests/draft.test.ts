@@ -35,6 +35,10 @@ describe('a whole draft', () => {
     expect(problemsIn('It was a stunning fine.')).toEqual(['What happened: Hype: “stunning”']);
   });
 
+  test('fails on a card too long to read on a phone', () => {
+    expect(problemsIn('Acme was fined. '.repeat(60))).toEqual(['What happened: 182 words, and the limit is 150']);
+  });
+
   test('fails when a source could not be read', () => {
     expect(checkTrail(trailWith('Acme was fined.'), new Map()).problems).toContain('Claim fine: report was not fetched');
   });
