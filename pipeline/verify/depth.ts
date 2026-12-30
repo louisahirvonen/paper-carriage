@@ -13,6 +13,19 @@ function linkedAsides(value: unknown): Set<string> {
   return new Set(tokens.flatMap((token) => (token.kind === 'aside' ? [token.id] : [])));
 }
 
+function plainFieldsOf(card: Card): unknown {
+  switch (card.type) {
+    case 'lanes':
+    case 'timeline':
+    case 'futures':
+      return card.heading;
+    case 'compare':
+      return [card.heading, card.data.attributes, card.data.cases.map((item) => item.name)];
+    default:
+      return [card.heading, card.data];
+  }
+}
+
 export function checkDepth(trail: Trail): string[] {
   const fromCards = linkedAsides(trail.cards);
   const reachable = new Set([...fromCards, ...linkedAsides(trail.asides)]);
@@ -31,6 +44,9 @@ export function checkDepth(trail: Trail): string[] {
       found < needed ? [`${found} ${name}, and at least ${needed} are needed`] : [],
     ),
     ...trail.asides.filter(({ id }) => !reachable.has(id)).map(({ title }) => `Nothing links to the explanation “${title}”`),
+    ...trail.cards.flatMap((card) =>
+      [...linkedAsides(plainFieldsOf(card))].map((id) => `${card.heading}: the link to ${id} is in a place that can’t show links`),
+    ),
     ...trail.cards.flatMap((card) => {
       const words = wordCount(textsIn(card).join(' '));
       return words > cardWordLimit ? [`${card.heading}: ${words} words, and the limit is ${cardWordLimit}`] : [];

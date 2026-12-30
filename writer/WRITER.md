@@ -61,6 +61,7 @@ A reader should be able to do something on most cards, and see the story as well
 - Explain people, organisations, laws, technical terms and earlier events. Go past the definition to something surprising: how it works, how it began, what went wrong with it before.
 - Link explanations to each other, so that a curious reader can follow a trail of their own.
 - The cards must still make sense to someone who opens none of them.
+- Links work in `body`, `after`, timeline and lane events, and table values. They don't work in headings, panels or the boxes of a `two-readings` card.
 - Move background out of the cards and into explanations. They have two or three short paragraphs, and need claims like everything else.
 
 **Questions.** Add three to five in `questions`, each on the card that gives the reader enough to answer it.

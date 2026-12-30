@@ -70,6 +70,11 @@ describe('the depth of a draft', () => {
     ]);
   });
 
+  test('fails on a link inside a box that can only show plain text', () => {
+    const cards = prototype.cards.map((card) => (card.type === 'two-readings' ? { ...card, heading: '[Two](aside:test) sentences' } : card));
+    expect(checkDepth({ ...prototype, cards })).toContain('[Two](aside:test) sentences: the link to test is in a place that can’t show links');
+  });
+
   test('fails on a card too long to read on a phone, and on an explanation nobody can open', () => {
     expect(checkDepth(trailWith('Acme was fined. '.repeat(60)))).toContain('What happened: 182 words, and the limit is 150');
     const orphan = { id: 'orphan', title: 'Acme', body: ['A maker of anvils.'], claimIds: ['fine'] };
