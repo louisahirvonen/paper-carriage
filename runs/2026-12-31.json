@@ -1,0 +1,42 @@
+{
+  "edition": "2026-12-31",
+  "startedAt": "2026-12-31T00:30:17.383Z",
+  "finishedAt": "2026-12-31T00:30:22.468Z",
+  "itemsCollected": 88,
+  "failedSources": [],
+  "chosen": null,
+  "deepDive": null,
+  "runnersUp": [
+    {
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "storylineId": null,
+      "score": 3.83,
+      "reasons": {
+        "source": 0,
+        "publishers": 0.83,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0,
+        "cyberattack": 0
+      },
+      "items": [
+        {
+          "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "publisher": "The Verge",
+          "kind": "press",
+          "publishedAt": "2026-12-30"
+        },
+        {
+          "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+          "publisher": "The Guardian",
+          "kind": "press",
+          "publishedAt": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}
