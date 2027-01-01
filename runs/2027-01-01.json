@@ -1,0 +1,42 @@
+{
+  "edition": "2027-01-01",
+  "startedAt": "2027-01-01T00:47:25.548Z",
+  "finishedAt": "2027-01-01T00:47:31.038Z",
+  "itemsCollected": 99,
+  "failedSources": [],
+  "chosen": null,
+  "deepDive": null,
+  "runnersUp": [
+    {
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "storylineId": null,
+      "score": -0.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 0.83,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 0,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+          "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+          "publisher": "thehackernews.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "29-Year-Old Video Game ROM Site Gets Taken Offline By AI Malware Attack",
+          "url": "https://kotaku.com/29-year-old-video-game-rom-site-gets-taken-offline-by-ai-malware-attack-2001012935",
+          "publisher": "kotaku.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    }
+  ]
+}
