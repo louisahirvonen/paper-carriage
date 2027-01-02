@@ -1,0 +1,72 @@
+[
+  {
+    "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+    "url": "https://arxiv.org/abs/2612.49247v1",
+    "publisher": "arXiv",
+    "kind": "research",
+    "listedAt": "2026-12-30"
+  },
+  {
+    "title": "AI Agents Compromised Payment Processors: 737,793 Cards Breached",
+    "url": "https://socradar.io/research/ai-agents-compromised-payment-processors-737793-cards",
+    "publisher": "socradar.io",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "737,793 Payment Cards Found on Server Linked to AI-Assisted Attacks",
+    "url": "https://securityaffairs.com/204347/cyber-crime/737793-payment-cards-found-on-server-linked-to-ai-assisted-attacks.html",
+    "publisher": "securityaffairs.com",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "Operation Snowball: Inside an Autonomous AI Intrusion Campaign",
+    "url": "https://malbearlabs.com/posts/operation-snowball-inside-an-autonomous-ai-intrusion-campaign",
+    "publisher": "malbearlabs.com",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "Jailbroken AI Agent Ran Two-Week Attack on European Telecom",
+    "url": "https://infosecurity-magazine.com/news/operation-snowball-ai-telecom",
+    "publisher": "infosecurity-magazine.com",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+    "url": "https://transluce.org/investigations/department-of-labor-compromise",
+    "publisher": "transluce.org",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "Transluce Reports Code Ran on a U.S. Labor Department Web Server and Two Company Servers, and Judges AI Agents Likely in the Company Cases",
+    "url": "https://auditcommons.org/news/transluce-agent-compromise-investigations",
+    "publisher": "auditcommons.org",
+    "kind": "press",
+    "listedAt": "2026-12-31"
+  },
+  {
+    "title": "Inside the lobbying war over the US AI laws",
+    "url": "https://theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2027-01-01"
+  },
+  {
+    "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+    "url": "https://theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2027-01-01"
+  },
+  {
+    "title": "‘We demand accountability’: how a wave of lawsuits took on AI chatbots’ harms in 2026",
+    "url": "https://theguardian.com/technology/2027/jan/01/ai-company-chatbot-fights-define-2026-lawsuit",
+    "publisher": "The Guardian",
+    "kind": "press",
+    "listedAt": "2027-01-01"
+  }
+]

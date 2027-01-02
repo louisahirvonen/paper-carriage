@@ -1,0 +1,181 @@
+{
+  "edition": "2027-01-02",
+  "startedAt": "2027-01-02T00:48:06.198Z",
+  "finishedAt": "2027-01-02T00:48:11.681Z",
+  "itemsCollected": 144,
+  "failedSources": [],
+  "chosen": null,
+  "deepDive": {
+    "parallelId": "finding-the-cause",
+    "because": [
+      {
+        "title": "AI containment failures are cyber incidents",
+        "url": "https://cesia.org/en/publications/ai-loss-of-control-cyber-incidents",
+        "publisher": "CeSIA",
+        "kind": "advocacy",
+        "listedAt": "2026-12-22"
+      },
+      {
+        "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
+        "url": "https://arxiv.org/abs/2612.48235v1",
+        "publisher": "arXiv",
+        "kind": "research",
+        "listedAt": "2026-12-30"
+      },
+      {
+        "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+        "url": "https://transluce.org/investigations/department-of-labor-compromise",
+        "publisher": "transluce.org",
+        "kind": "press",
+        "listedAt": "2026-12-31"
+      }
+    ]
+  },
+  "runnersUp": [
+    {
+      "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+      "storylineId": null,
+      "score": 1.67,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 1,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents",
+          "url": "https://transluce.org/investigations/department-of-labor-compromise",
+          "publisher": "transluce.org",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Transluce Reports Code Ran on a U.S. Labor Department Web Server and Two Company Servers, and Judges AI Agents Likely in the Company Cases",
+          "url": "https://auditcommons.org/news/transluce-agent-compromise-investigations/",
+          "publisher": "auditcommons.org",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Attacker used encoded pages to enter French gift-card back office",
+          "url": "https://rogueaitracker.com/incidents/transluce-french-gift-card-server-intrusion/",
+          "publisher": "rogueaitracker.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "AI Agents Compromised Payment Processors: 737,793 Cards Breached",
+      "storylineId": null,
+      "score": 1.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 2,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 0,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "AI Agents Compromised Payment Processors: 737,793 Cards Breached",
+          "url": "https://socradar.io/research/ai-agents-compromised-payment-processors-737793-cards/",
+          "publisher": "socradar.io",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "737,793 Payment Cards Found on Server Linked to AI-Assisted Attacks",
+          "url": "https://securityaffairs.com/204347/cyber-crime/737793-payment-cards-found-on-server-linked-to-ai-assisted-attacks.html",
+          "publisher": "securityaffairs.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+          "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+          "publisher": "theregister.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "Operation Snowball: Inside an Autonomous AI Intrusion Campaign",
+      "storylineId": null,
+      "score": 1.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 1.67,
+        "relevance": 2,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 0,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "Operation Snowball: Inside an Autonomous AI Intrusion Campaign",
+          "url": "https://malbearlabs.com/posts/operation-snowball-inside-an-autonomous-ai-intrusion-campaign",
+          "publisher": "malbearlabs.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "Jailbroken AI Agent Ran Two-Week Attack on European Telecom",
+          "url": "https://www.infosecurity-magazine.com/news/operation-snowball-ai-telecom/",
+          "publisher": "infosecurity-magazine.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "CISA flags Cisco BroadWorks flaw as actively exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-flags-cisco-broadworks-flaw-as-actively-exploited-in-attacks/",
+          "publisher": "bleepingcomputer.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "storylineId": null,
+      "score": -0.17,
+      "reasons": {
+        "source": 0,
+        "publishers": 0.83,
+        "relevance": 1.5,
+        "storyline": 0,
+        "figure": 0.5,
+        "dispute": 0,
+        "commentary": 0,
+        "cyberattack": -3
+      },
+      "items": [
+        {
+          "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+          "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+          "publisher": "thehackernews.com",
+          "kind": "press",
+          "publishedAt": null
+        },
+        {
+          "title": "29-Year-Old Video Game ROM Site Gets Taken Offline By AI Malware Attack",
+          "url": "https://kotaku.com/29-year-old-video-game-rom-site-gets-taken-offline-by-ai-malware-attack-2001012935",
+          "publisher": "kotaku.com",
+          "kind": "press",
+          "publishedAt": null
+        }
+      ]
+    }
+  ]
+}
